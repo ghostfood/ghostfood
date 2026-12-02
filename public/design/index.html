@@ -217,7 +217,7 @@ h2.small {
  
 }
 .carousel > img {
- border-radius: 0 1rem 1rem 0;
+ border-radius: 0 0 1rem 1rem;
 
 }
 .modal-content {
@@ -251,7 +251,10 @@ h2.small {
     }
 @media screen and (min-width: 768px) {
 
+.carousel > img {
+ border-radius: 0 1rem 1rem 0;
 
+}
 }
 @media screen and (min-width: 992px) {
 .auto-grid-2 {
@@ -312,7 +315,7 @@ label.btn.end-0:hover {
 #toggleDialog03.hidden,
 #toggleDialog04.hidden,
 #toggleDialog05.hidden,
-#toggleDialog06.hidden{
+#toggleDialog06.hidden {
   opacity: 0;
 }
 #toggleDialog01 label,
@@ -320,7 +323,7 @@ label.btn.end-0:hover {
 #toggleDialog03 label,
 #toggleDialog04 label,
 #toggleDialog05 label,
-#toggleDialog06 label, {
+#toggleDialog06 label {
   display: block;
 }
 #toggleDialog01:checked ~ dialog,
@@ -629,6 +632,32 @@ h1 {
 .iso-item.item-knight1 img {
     filter: blur(0.5px);
 }
+
+.header-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.text-left-then-right {
+  text-align: right;
+}
+@media screen and (max-width: 480px) {
+header {
+  padding-top:.35em;
+}
+.header-details {
+    grid-template-columns: 1fr;
+}
+
+.hero-xl {
+    background-position: 75% top;
+}
+.hero-xl::after {
+  opacity:.85;
+}
+.text-left-then-right {
+  text-align: left;
+}
+}
 @media screen and (max-width: 767px) {
 
 .isowrap-placement2 {
@@ -637,7 +666,16 @@ h1 {
 }
 
 }
+@media screen and (min-width: 1200px) {
 
+.hero-xl {
+   height:600px;
+
+}
+header {
+  height: 580px;
+}
+}
 
 </style>
 </head>
@@ -829,12 +867,12 @@ h1 {
 <header>
 <div class="container clearfix">
  <div class="row">
-  <div class="col d-flex justify-content-between border-bottom p-2">
-    <div class="flex-fill justify-content-center text-uppercase">
+  <div class="col header-details p-2">
+    <div class="text-uppercase">
      <a href="/index.html" class="text-dark fw-bold">ghostfood.uk</a><span class="text-muted"><span class="mx-1">/</span>Design</span>
     </div>
-  <div class="flex-fill justify-content-end">
-    <div class="text-end">
+  <div>
+    <div class="text-left-then-right">
       <div class="small text-muted">mannionsteve121 @ protonmail.com
      </div> 
     </div> 
@@ -849,7 +887,7 @@ h1 {
 
  </div>
   <div class="d-flex w-100 p-3">
-  <sub class="sub text-sm text-dark">Image created without AI-assistance</sub>
+  <sub class="sub text-sm text-dark width-50-then-100">Image created without AI-assistance</sub>
  </div>
 </div>
 </div>

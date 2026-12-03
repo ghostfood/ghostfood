@@ -137,20 +137,22 @@ a.carousel-control:active {
   height:480px;
   background-image: url('../img/design/escherelative3.svg');
   background-size: cover;
-  background-position: 60% top;
+  background-position: 75% top;
   background-repeat: no-repeat;
   background-color: #ffa7c4;
 }
 .hero-xl::after {
-    position: absolute;
+position: absolute;
     content: '';
-    top: 0;
+    bottom: 0;
     left: 0;
     display: block;
     z-index: 0;
-    width: 50%;
-    height: 100%;
-    background-image: linear-gradient(90deg, #f29fba 50%, transparent);
+    width: 25%;
+    height: 85%;
+    background-image: linear-gradient(90deg, #ff99ba 50%, transparent);
+    transform: rotate(33deg);
+    border-radius: 50%;
 }
 
 .hero-box {

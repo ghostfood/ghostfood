@@ -169,13 +169,21 @@
         });
 
     const textRenderer = $.fn.dataTable.render.text();
+    const localPreview = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
 
     $('#playlist-tracks').DataTable({
         dom: '<flip<t>ip>',
         deferRender: true,
+        processing: true,
+        serverSide: !localPreview,
+        searchDelay: 500,
         ajax: {
-            url: 'array-playlist-tracks.json',
+            url: localPreview ? 'array-playlist-tracks.json' : 'tracks.php',
             dataType: 'json',
+            dataSrc: function(json) {
+                document.getElementById('playlist-error').hidden = true;
+                return json.data;
+            },
             error: function(xhr, status, error) {
                 console.error('Unable to load playlist tracks:', status, error);
                 document.getElementById('playlist-error').hidden = false;

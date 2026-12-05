@@ -18,6 +18,23 @@ It creates a JSON copy, a SQL dump and a compressed SQL dump in the ignored
 when it does not already contain a `playlist_tracks` table; the dump does not
 drop an existing table. The script refuses to overwrite existing export files.
 
+The deployed playlist table uses `public/music/playlists/tracks.php` with PHP 8.3
+and PDO MySQL. Configure the PHP process environment privately on the host:
+`PLAYLIST_DB_HOST`, `PLAYLIST_DB_NAME`, `PLAYLIST_DB_USER`, and
+`PLAYLIST_DB_PASSWORD`; `PLAYLIST_DB_PORT` is optional and defaults to 3306.
+Use a database user with only SELECT access to `playlist_tracks`. Never commit
+credentials or expose them in a public file. Make sure Hostinger passes these
+environment variables to PHP, and deploy the PHP file as part of the site.
+The imported table must match the schema produced by the SQL export script.
+
+On `localhost`, `127.0.0.1`, or `::1`, the page continues to load the JSON
+for Astro preview; the static Astro server cannot execute PHP. Other hostnames
+use the PHP endpoint, with errors shown on the page rather than falling back to
+the large JSON file. The endpoint accepts page sizes up to 100 and applies
+search and ordering in MySQL. Searches use case-insensitive database collation
+and substring matching; they can require a scan and should be monitored on the
+hosting plan. Server-side ordering follows MySQL's collation.
+
 The playlist page's background-image list is regenerated from `face-*.jpg`
 files in `public/img/music/faces/` when running `npm run dev` or `npm run build`.
 To refresh it without restarting the development server, run

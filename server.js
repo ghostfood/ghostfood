@@ -10,61 +10,31 @@ const app = express();
 const port = Number(process.env.PORT || 3000);
 
 const pool = mysql.createPool({
-  host: process.env.PLAYLIST_DB_HOST,
-  port: Number(process.env.PLAYLIST_DB_PORT || 3306),
-  user: process.env.PLAYLIST_DB_USER,
-  password: process.env.PLAYLIST_DB_PASSWORD,
-  database: process.env.PLAYLIST_DB_NAME,
+  host: process.env.DB_HOST,
+  port: Number(process.env.DB_PORT || 3306),
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
   waitForConnections: true,
   connectionLimit: 5,
   charset: "utf8mb4"
 });
 
 const columns = [
-  "Track URI",
-  "Playlist title",
-  "Order in list",
-  "Artist",
-  "Title",
-  "Duration",
-  "Parent release",
-  "Record label",
-  "Release date",
-  "Popularity",
-  "Added to playlist",
-  "Genres (from Spotify)",
-  "Loudness",
-  "Tempo",
-  "Notes"
+  "Track URI", "Playlist title", "Order in list", "Artist", "Title",
+  "Duration", "Parent release", "Record label", "Release date", "Popularity",
+  "Added to playlist", "Genres (from Spotify)", "Loudness", "Tempo", "Notes"
 ];
 
 const responseKeys = [
-  "track_uri",
-  "playlist_title",
-  "playlist_order",
-  "artist",
-  "title",
-  "duration",
-  "parent_release",
-  "record_label",
-  "release_date",
-  "popularity",
-  "added_at",
-  "genres",
-  "loudness",
-  "tempo",
-  "notes"
+  "track_uri", "playlist_title", "playlist_order", "artist", "title",
+  "duration", "parent_release", "record_label", "release_date", "popularity",
+  "added_at", "genres", "loudness", "tempo", "notes"
 ];
 
 const searchableColumns = [
-  "Track URI",
-  "Playlist title",
-  "Artist",
-  "Title",
-  "Parent release",
-  "Record label",
-  "Genres (from Spotify)",
-  "Notes"
+  "Track URI", "Playlist title", "Artist", "Title", "Parent release",
+  "Record label", "Genres (from Spotify)", "Notes"
 ];
 
 const selectSql = columns
@@ -121,11 +91,8 @@ async function handlePlaylistRequest(req, res) {
   }
 }
 
-// The existing DataTables page requests this path. No page change is required.
 app.get("/music/playlists/tracks.php", handlePlaylistRequest);
 app.get("/api/playlists", handlePlaylistRequest);
-
-// Serve the Astro build, including the existing public/music/playlists page.
 app.use(express.static(path.join(__dirname, "dist")));
 
 app.listen(port, "0.0.0.0", () => {

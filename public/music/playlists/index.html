@@ -60,7 +60,30 @@
 .dataTables_wrapper .dataTables_filter input::placeholder {
     color: rgba(255,255,255,.6);
 }
+.table tr td:nth-of-type(1), 
+.table tr td:nth-of-type(6),
+.table tr td:nth-of-type(7), 
+.table tr td:nth-of-type(10), 
+.table tr td:nth-of-type(13) {
+    text-align:center;
+}
 
+.table tr td:nth-of-type(2), 
+.table tr td:nth-of-type(4), 
+.table tr td:nth-of-type(5), 
+.table tr td:nth-of-type(7) {
+    text-align:left !important;
+}
+.table tr td:nth-of-type(6), 
+.table tr td:nth-of-type(9), 
+.table tr td:nth-of-type(14) {
+    text-align:right !important;
+}
+.table tr td:nth-of-type(12) {
+    font-size:9.5px !important;
+    text-transform: uppercase !important;
+    opacity: .75 !important;
+}
 </style>
 </head>
 <body id="background0009" class="music">
@@ -87,20 +110,20 @@
 <thead>
 <tr>
 <th style="width:60px;">Track URI</th>
-<th style="width:100px;">Playlist title and link</th>
-<th style="width:60px;">Playlist order</th>
-<th style="width:100px;">Artist</th>
-<th style="width:150px;">Title</th>
-<th style="width:60px;" class="align-center">Duration</th>
-<th style="width:100px;">Parent release</th>
-<th style="width:100px;">Record Label</th>
+<th style="width:150px;" class="text-start">Playlist title</th>
+<th style="width:60px;">Order in list</th>
+<th style="width:150px;" class="text-start">Artist</th>
+<th style="width:200px;" class="text-start">Title</th>
+<th style="width:80px;">Duration</th>
+<th style="width:150px;" class="text-start">Parent release</th>
+<th style="width:100px;" class="text-start">Record Label</th>
 <th style="width:100px;">Release date</th>
-<th style="width:60px;">Popularity</th>
+<th style="width:80px;">Popularity</th>
 <th style="width:100px;">Added to playlist</th>
-<th style="width:150px;">Genres</th>
-<th style="width:60px;">Loudness</th>
+<th style="width:200px;">Genres (from Spotify)</th>
+<th style="width:80px;">Loudness</th>
 <th style="width:60px;">Tempo</th>
-<th style="min-width:150px !important;">Notes</th>
+<th style="min-width:100px !important;">Notes</th>
 </tr>
 </thead>
 <tbody></tbody>
@@ -125,6 +148,26 @@
 <script src="../../js/jquery.dataTables.min.js"></script>
 <script type="text/javascript">
 (function() {
+    fetch('face-images.json')
+        .then(function(response) {
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            return response.json();
+        })
+        .then(function(images) {
+            if (!Array.isArray(images) || images.length === 0 ||
+                images.some(function(image) {
+                    return typeof image !== 'string' || !/^face-[^/\\]+\.jpg$/i.test(image);
+                })) {
+                throw new Error('Invalid or empty face image manifest');
+            }
+            const image = images[Math.floor(Math.random() * images.length)];
+            document.getElementById('background0009').style.backgroundImage =
+                'url("../../img/music/faces/' + encodeURIComponent(image) + '")';
+        })
+        .catch(function(error) {
+            console.error('Unable to load playlist background images:', error);
+        });
+
     const textRenderer = $.fn.dataTable.render.text();
 
     $('#playlist-tracks').DataTable({
@@ -143,25 +186,34 @@
                 targets: 0,
                 render: function(data, type) {
                     if (type !== 'display') return data;
-                    if (!/^spotify:track:[A-Za-z0-9]+$/.test(data)) return textRenderer.display(data);
-                    return '<a href="' + data + '">Open</a>';
+                    if (!/^spotify:(?:(?:track|episode):[A-Za-z0-9]+|local:[^\s<>"']+)$/.test(data)) {
+                        return textRenderer.display(data);
+                    }
+                    return '<a href="' + textRenderer.display(data) + '">Open</a>';
+                }
+            },
+            {
+                targets: 12,
+                render: function(data, type) {
+                    if (type !== 'display' && type !== 'filter') return data;
+                    if (data === null || data === undefined || String(data).trim() === '') return '';
+                    const value = Number(data);
+                    return Number.isFinite(value) ? value.toFixed(1) : textRenderer.display(data);
                 }
             },
             { targets: '_all', render: textRenderer }
         ],
         order: [[1, 'asc'], [2, 'asc']],
-        iDisplayLength: 25,
+        iDisplayLength: 50,
         aLengthMenu: [
-            [25, 50, 100, -1],
-            [25, 50, 100, 'All']
+            [25, 50, 100],
+            [25, 50, 100]
         ],
         language: {
             emptyTable: 'No playlist tracks available yet.'
         }
     });
 
-var images = ['face-beyonce.jpg', 'face-beyonce.jpg', 'face-kendrick.jpg', 'face-laurelhalo.jpg', 'face-saintetienne.jpg', 'face-beyonce.jpg', 'face-daftpunk01.jpg', 'face-theknife.jpg'];
- $('#background0009').css({'background-image': 'url(../../img/music/faces/' + images[Math.floor(Math.random() * images.length)] + ')'});
 })();
 </script>
 </body>

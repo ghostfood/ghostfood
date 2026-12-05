@@ -6,7 +6,9 @@
     "node": ">=22.12.0"
   },
   "scripts": {
+    "predev": "node scripts/generate-face-images.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/generate-face-images.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro"

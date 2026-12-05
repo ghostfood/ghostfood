@@ -27,6 +27,26 @@ credentials or expose them in a public file. Make sure Hostinger passes these
 environment variables to PHP, and deploy the PHP file as part of the site.
 The imported table must match the schema produced by the SQL export script.
 
+If PHP cannot read the environment variables, create `playlist-db.php` on
+Hostinger in the directory immediately above PHP's document root (for example,
+beside `public_html`, not inside it). This file is private server configuration:
+do not place it in the repository or a publicly served directory.
+
+```php
+<?php
+return [
+    'host' => 'your-database-host',
+    'database' => 'your-database-name',
+    'user' => 'your-read-only-database-user',
+    'password' => 'your-database-password',
+    // 'port' => 3306, // optional
+];
+```
+
+Environment variables take precedence when all four required values are set.
+After deploying, check the page and the server's private PHP error log; the
+public endpoint intentionally does not expose database errors or credentials.
+
 On `localhost`, `127.0.0.1`, or `::1`, the page continues to load the JSON
 for Astro preview; the static Astro server cannot execute PHP. Other hostnames
 use the PHP endpoint, with errors shown on the page rather than falling back to

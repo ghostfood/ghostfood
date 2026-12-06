@@ -70,54 +70,6 @@ function whereTerms(array $terms, array $columns, array &$params): array
     return $conditions;
 }
 
-function databaseSettings(): array
-{
-    $settings = [
-        'host' => getenv('PLAYLIST_DB_HOST'),
-        'database' => getenv('PLAYLIST_DB_NAME'),
-        'user' => getenv('PLAYLIST_DB_USER'),
-        'password' => getenv('PLAYLIST_DB_PASSWORD'),
-        'port' => getenv('PLAYLIST_DB_PORT'),
-    ];
-    if ($settings['host'] !== false && $settings['host'] !== '' &&
-        $settings['database'] !== false && $settings['database'] !== '' &&
-        $settings['user'] !== false && $settings['user'] !== '' &&
-        $settings['password'] !== false) {
-        return $settings;
-    }
-
-    $documentRoot = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
-    if ($documentRoot === false || $documentRoot === DIRECTORY_SEPARATOR) {
-        throw new RuntimeException('Cannot locate a private playlist database configuration.');
-    }
-    $path = dirname($documentRoot) . DIRECTORY_SEPARATOR . 'playlist-db.php';
-    $resolvedPath = realpath($path);
-    if ($resolvedPath === false || dirname($resolvedPath) !== dirname($documentRoot) ||
-        !is_file($resolvedPath) || !is_readable($resolvedPath)) {
-        throw new RuntimeException('Playlist database environment variables or private configuration are missing.');
-    }
-    $private = require $resolvedPath;
-    if (!is_array($private)) {
-        throw new RuntimeException('Invalid private playlist database configuration.');
-    }
-    foreach (['host', 'database', 'user', 'password'] as $key) {
-        if (!isset($private[$key]) || !is_string($private[$key]) ||
-            ($key !== 'password' && $private[$key] === '')) {
-            throw new RuntimeException('Private playlist database configuration is incomplete.');
-        }
-    }
-    if (isset($private['port']) && !is_string($private['port']) && !is_int($private['port'])) {
-        throw new RuntimeException('Invalid playlist database port.');
-    }
-    return [
-        'host' => $private['host'],
-        'database' => $private['database'],
-        'user' => $private['user'],
-        'password' => $private['password'],
-        'port' => $private['port'] ?? false,
-    ];
-}
-
 try {
     $draw = requestInteger($_GET['draw'] ?? null, 0, 2147483647);
     $start = requestInteger($_GET['start'] ?? null, 0, 2147483647);
@@ -157,12 +109,21 @@ try {
     }
     $order[] = '`id` ASC';
 
-    $settings = databaseSettings();
-    $host = $settings['host'];
-    $database = $settings['database'];
-    $user = $settings['user'];
-    $password = $settings['password'];
-    $port = $settings['port'];
+    $config = require __DIR__ . '/../../../playlist-db.php';
+    if (!is_array($config)) {
+        throw new RuntimeException('Invalid private playlist database configuration.');
+    }
+    foreach (['host', 'database', 'user', 'password'] as $key) {
+        if (!isset($config[$key]) || !is_string($config[$key]) ||
+            ($key !== 'password' && $config[$key] === '')) {
+            throw new RuntimeException('Private playlist database configuration is incomplete.');
+        }
+    }
+    $host = $config['host'];
+    $database = $config['database'];
+    $user = $config['user'];
+    $password = $config['password'];
+    $port = $config['port'] ?? false;
     if (strpbrk($host . $database, ";\r\n") !== false) {
         throw new RuntimeException('Invalid playlist database connection settings.');
     }

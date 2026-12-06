@@ -19,18 +19,11 @@ when it does not already contain a `playlist_tracks` table; the dump does not
 drop an existing table. The script refuses to overwrite existing export files.
 
 The deployed playlist table uses `public/music/playlists/tracks.php` with PHP 8.3
-and PDO MySQL. Configure the PHP process environment privately on the host:
-`PLAYLIST_DB_HOST`, `PLAYLIST_DB_NAME`, `PLAYLIST_DB_USER`, and
-`PLAYLIST_DB_PASSWORD`; `PLAYLIST_DB_PORT` is optional and defaults to 3306.
-Use a database user with only SELECT access to `playlist_tracks`. Never commit
-credentials or expose them in a public file. Make sure Hostinger passes these
-environment variables to PHP, and deploy the PHP file as part of the site.
-The imported table must match the schema produced by the SQL export script.
-
-If PHP cannot read the environment variables, create `playlist-db.php` on
-Hostinger in the directory immediately above PHP's document root (for example,
-beside `public_html`, not inside it). This file is private server configuration:
-do not place it in the repository or a publicly served directory.
+and PDO MySQL. Create `playlist-db.php` on Hostinger three directories above
+`tracks.php` (for example, beside `public_html`, not inside it). This file is
+private server configuration: do not place it in the repository or a publicly
+served directory. Use a database user with only SELECT access to
+`playlist_tracks`. The imported table must match the SQL export script's schema.
 
 ```php
 <?php
@@ -43,9 +36,10 @@ return [
 ];
 ```
 
-Environment variables take precedence when all four required values are set.
-After deploying, check the page and the server's private PHP error log; the
-public endpoint intentionally does not expose database errors or credentials.
+The private configuration file may retrieve its values from PHP environment
+variables. After deploying, check the page and the server's private PHP error
+log; the public endpoint intentionally does not expose database errors or
+credentials.
 
 On `localhost`, `127.0.0.1`, or `::1`, the page continues to load the JSON
 for Astro preview; the static Astro server cannot execute PHP. Other hostnames

@@ -10,9 +10,16 @@ header {
   color:rgba(255,255,255,.9);
 }
 
-footer {
+body footer {
+  margin: 0;
+  padding: 1em 0;
+  line-height: 1.6;
   background-color: #066;
   background-image: linear-gradient(to bottom, #066, #099); 
+}
+body footer::before,
+body footer::after {
+  content: none;
 }
 h1 {
   margin-top:1em;

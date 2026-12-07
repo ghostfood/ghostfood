@@ -18,7 +18,7 @@
 <body class="banner-music-home">
 <header class="band-dark header-lg">
 <div id="nav-inner" class="pad-ver-sm"><span>
-<a href="http://ghostfood.tv"><img src="../img/icon-ghostfood.png" class="swing"></a> </span>
+<a href="http://ghostfood.tv"><img src="/ultramix/img/icon-ghostfood.png" class="swing"></a> </span>
 <label for="show-menu" class="show-menu">Menu</label>
 <input type="checkbox" id="show-menu" role="button">
 <ul id="menu" class="box-arrowhead">
@@ -871,7 +871,7 @@
 
 <a onclick="topFunction()" id="top" href="#" class="align-right rotate90cc border-round-100" title="Go to top of page">&#10140;</a>
 <footer>
-<a href="http://ghostfood.tv"><img src="../img/icon-ghostfood.png" class="swing"></a><br/>
+<a href="http://ghostfood.tv"><img src="/ultramix/img/icon-ghostfood.png" class="swing"></a><br/>
  <small>
 © Ghost Food Productions
  </small>
@@ -879,6 +879,7 @@
 
 <script src="../js/jquery.min.js"></script>
 <script src="../js/bootstrap.min.js"></script>
+<script src="../js/functions-general.js"></script>
 <script src='../js/jquery.dataTables.min.js'></script>
 
 <!-- enables table with pagination, sorting and filtering -->
@@ -888,22 +889,14 @@
 // Get the video
 var video = document.getElementById("myVideo");
 
-// When the user scrolls down 20px from the top of the document, show the button
-window.onscroll = function() {scrollFunction()};
-function scrollFunction() {
+function updateVideoVisibility() {
 if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-document.getElementById("top").style.display = "block";
 document.getElementById("myVideo").style.display = "none";
 } else {
-document.getElementById("top").style.display = "none";
 document.getElementById("myVideo").style.display = "inherit";
 }
 }
-// When the user clicks on the button, scroll to the top of the document
-function topFunction() {
-document.body.scrollTop = 0; // For Safari
-document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
-}
+window.addEventListener("scroll", updateVideoVisibility, { passive: true });
 
 $('table').dataTable({
 aLengthMenu: [

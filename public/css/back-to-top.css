@@ -1,0 +1,51 @@
+#top {
+  display: none;
+  position: fixed;
+  bottom: 6px;
+  right: 6px;
+  z-index: 10000;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .66);
+  cursor: pointer;
+}
+
+#top.nav-arrow {
+  transform: rotate(45deg);
+}
+
+#top[hidden] {
+  display: none;
+}
+
+#top:hover {
+  text-decoration: none;
+}
+
+#top.nav-arrow::before, #top.nav-arrow::after {
+  position: absolute;
+  display: block;
+  content: '';
+}
+
+#top.nav-arrow::before {
+  top: 7px;
+  left: 7px;
+  width: 8px;
+  height: 8px;
+  border-left: 2px solid #17E5BD;
+  border-top: 2px solid #17E5BD;
+  border-radius: 1px;
+}
+
+#top.nav-arrow::after {
+  top: 11px;
+  left: 6px;
+  width: 12px;
+  height: 2px;
+  border-radius: 2px;
+  background: #17E5BD;
+  transform: rotate(45deg);
+}

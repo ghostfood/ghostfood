@@ -434,7 +434,7 @@ section:nth-of-type(1) {
 <header class="header-lg">
 <div id="nav-inner" class="pvs">
 <span>
-<a href="https://ghostfood.uk"><img src="../img/icon-ghostfood.png" class="swing"></a>
+<a href="https://ghostfood.uk"><img src="/ultramix/img/icon-ghostfood.png" class="swing"></a>
 </span>
 <label for="show-menu" class="show-menu"></label>
 <input type="checkbox" id="show-menu" role="button">
@@ -2368,7 +2368,7 @@ section:nth-of-type(1) {
 </div>
 </div>
 </div>
-<a href="https://ghostfood.uk"><img src="../img/icon-ghostfood.png" class="swing"></a><br/>
+<a href="https://ghostfood.uk"><img src="/ultramix/img/icon-ghostfood.png" class="swing"></a><br/>
    <span class="small">  
 © Ghost Food Productions
    </span>
@@ -2401,18 +2401,15 @@ section:nth-of-type(1) {
 // Get the video
 var video = document.getElementById("myVideo");
 
-// When we scroll down 20px from the top of the document, show the button
-window.onscroll = function() {scrollFunction()};
-function scrollFunction() {
+function updateVideoVisibility() {
 if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
-document.getElementById("top").style.display = "block";
 document.getElementById("myVideo").style.display = "none";
 }
 else {
-document.getElementById("top").style.display = "none";
 document.getElementById("myVideo").style.display = "inherit";
 }
 }
+window.addEventListener("scroll", updateVideoVisibility, { passive: true });
 function newSrc() {
 var e = document.getElementById("plistmenu");
 var newSrc = e.options[e.selectedIndex].value;

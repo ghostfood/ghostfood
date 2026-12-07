@@ -1,6 +1,49 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import PromoCards from "../components/PromoCards.astro";
 const title = "Home";
+const cardImages: Record<string, ({ src: string; alt: string } | null)[]> = {
+  home: [
+    null,
+    { src: '/img/gfp-heart.svg', alt: 'Ghost Food heart artwork' },
+    null,
+    { src: '/img/gfp-eye.svg', alt: 'Ghost Food eye artwork' },
+    null,
+    { src: '/img/gfp-hand.svg', alt: 'Ghost Food hand artwork' },
+  ],
+  statjam: [
+    null,
+    { src: '/img/design/ataglance/statjam-worldcup.png', alt: '2026 FIFA World Cup results and statistics' },
+    null,
+    { src: '/img/design/ataglance/statjam-starwars.png', alt: 'Star Wars stories and media' },
+    null,
+    { src: '/img/design/ataglance/statjam-brands.png', alt: 'Corporate brands by size' },
+  ],
+  design: [
+    null,
+    { src: 'https://live.staticflickr.com/964/28259403018_dabd442d6e_3k.jpg', alt: 'Business beermats and commerce coasters' },
+    null,
+    { src: '/img/design/design-home.png', alt: 'Ghost Food design website' },
+    null,
+    { src: '/img/design/graphics/port-selfportrait.png', alt: 'Digital self-portrait artwork' },
+  ],
+  music: [
+    null,
+    { src: '/img/music/music-faves-instrumentals-avatar.png', alt: 'Favourite instrumental music artwork' },
+    null,
+    { src: '/img/music/playlists/gfm-uk-chart-hits-of-1992.png', alt: 'UK chart hits of 1992 playlist artwork' },
+    null,
+    { src: '/img/music/music-videos-screen.jpg', alt: 'Ghost Food music video playlists' },
+  ],
+  ultramix: [
+    null,
+    { src: '/ultramix/images/header06.png', alt: 'Ultramix 2006 header' },
+    null,
+    { src: '/ultramix/images/ultra90mag.jpg', alt: 'Ultramix 90 artwork' },
+    null,
+    { src: '/ultramix/images/ultramix98-screen.png', alt: 'Ultramix 98 microsite' },
+  ],
+};
 ---
 <Layout title={title}>
 	<style type="text/css">
@@ -21,7 +64,7 @@ h1:first-line {
   letter-spacing: -0.025em;
   line-height: .75;
 }
-h2 {
+h2, p.lead {
   line-height: 1.2;
   letter-spacing: -0.025em;
   padding:.5em 0;
@@ -35,14 +78,19 @@ h2 {
   height: 100%;
 }
 .promotion-carousel .promotion {
+  --promo-line-duration: 700ms;
+  --promo-fade-duration: 400ms;
   width: 100%;
-  height: 100vh;
-  min-height: 600px;
+  min-height: max(600px, 100vh);
+  min-height: max(600px, 100svh);
   position: relative;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   overflow: hidden;
+}
+#section2 {
+  background-image: linear-gradient(30deg, #f98f3e 0%, #f94b7d 50%, #17e5bd 100%);
 }
 .shade {
   position: absolute;
@@ -78,22 +126,92 @@ h2 {
 .promo-text {
   color: #fff;
   position: relative;
-  border-left: 3px solid #0cc;
+  border-left: 3px solid transparent;
   padding: .5em 1em 0;
+  flex: 1 1 20rem;
+  min-width: 400px;
 }
-.promo-text .copy {
-  display: block;
+.promo-text::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -3px;
+  width: 3px;
+  background: #0cc;
+  transform-origin: top;
+}
+.promotion.line-controlled .promo-text::before {
+  opacity: 0;
+  transform: scaleY(0);
+}
+.promotion.line-controlled.line-visible .promo-text::before {
+  opacity: 1;
+  transform: scaleY(1);
+  transition: transform var(--promo-line-duration) ease, opacity var(--promo-line-duration) ease;
+}
+.promotion.line-controlled .promo-text > * {
+  opacity: 0;
+}
+.promotion.line-controlled.text-revealed .promo-text > * {
+  opacity: var(--scroll-opacity, 1);
+  animation: promo-text-reveal var(--promo-fade-duration) ease var(--promo-line-duration) backwards;
+}
+@keyframes promo-text-reveal {
+  from { opacity: 0; }
+  to { opacity: var(--scroll-opacity, 1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .promotion.line-controlled.line-visible .promo-text::before {
+    transition: none;
+  }
+  .promotion.line-controlled .promo-text > *,
+  .promotion.line-controlled.text-revealed .promo-text > * {
+    opacity: 1;
+    animation: none;
+  }
+}
+.promo-text h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  overflow-wrap: anywhere;
 }
 
 .promo-detail {
-  position: absolute;
-  left: 0;
-  top: 50%;
+  position: relative;
   z-index: 100;
-  width: 85%;
-  margin-left: 5%;
-  padding: 10% 10% 10% 0;
-  transform: translate(0, -50%);
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  min-height: max(600px, 100vh);
+  min-height: max(600px, 100svh);
+  padding: 4rem 12% 4rem 5%;
+}
+.promo-detail .social-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem;
+}
+
+.promo-detail .social-buttons .button {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .promo-detail {
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 4rem 15% 4rem 5%;
+  }
+
+  .promo-text {
+    flex: 0 1 auto;
+  }
+
+  .promo-detail .headline {
+    font-size: clamp(3rem, 12vw, 5rem);
+    overflow-wrap: anywhere;
+  }
 }
 
 .promo-detail .body {
@@ -128,24 +246,14 @@ h2 {
 
 .promo-detail .headline {
 font-weight: 900;
-    font-size: 5em;
+    font-size: clamp(3rem, 5vw, 5rem);
+    overflow-wrap: anywhere;
     line-height: 1;
     margin-bottom: 5px;
     text-transform: uppercase;
     padding: 0;
     margin: 0 0 0.2em 0;
 }
-
-.promo-detail .promo-flag {
-  background: 0 0;
-  font-size: 14px;
-  line-height: 14px;
-  margin-bottom: 8px;
-  position: relative;
-  text-transform: uppercase;
-  display: inline-block;
-}
-
 
 .navigation {
   position: fixed;
@@ -156,12 +264,14 @@ font-weight: 900;
 }
 .navigation ul {
   list-style: none;
-  padding: 0;
+padding: .25rem .75rem;
+    background-color: rgba(0, 0, 0, .5);
+    border-radius: 2rem;
 }
 .navigation li {
   position: relative;
-    width: 16px;
-    height: 16px;
+    width: 20px;
+    height: 20px;
     margin: 16px 0;
 }
 .navigation li a {
@@ -178,8 +288,8 @@ font-weight: 900;
     display: block;
     top: 3px;
     left: 3px;
-    width: 10px;
-    height: 10px;
+    width: 14px;
+    height: 14px;
     content: '';
     border-radius: 100%;
 }
@@ -192,47 +302,56 @@ font-weight: 900;
   filter:blur(2px);
   transform: scale(1.25);
 }
-.img-wrapper img {
-  width:auto;
-  height:100%;
-  object-fit:cover;
-      transform: scale(1.5);
-    filter: blur(2px);
-}
-	  
     @keyframes animate-fade {
 	    0% { opacity: 0; }
 	    100% { opacity: 1; }
       }
 
 	  #fwall {
-		display: flex;
-		flex-wrap: wrap;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+		display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: min-content;
+    grid-auto-flow: row dense;
+    align-content: start;
+    gap: 0;
 		padding: 0;
 	  }
-	  #fwall div {
-		height: 200px;
-		flex-grow: 1;
+	  #fwall :global(div) {
+    aspect-ratio: 1;
+    min-width: 0;
+    overflow: hidden;
 	  }
-	  
-	  #fwall img {
-		max-height: 100%;
-		min-width: 100%;
+    #fwall :global(div.landscape) {
+    grid-column: span 2;
+    aspect-ratio: 2;
+    }
+
+	  #fwall :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
 		object-fit: cover;
-		vertical-align: bottom;
 		
         animation-duration: 1s;
         animation-name: animate-fade;
         animation-delay: .3s;
         animation-fill-mode: backwards;
 	  }
+    @media (max-width: 600px) {
+      #fwall {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
   </style>
 <div class="promotion-carousel">
   <div class="promotions">
     <div>
 
     	<div class="promotion" id="section1"> 
-        <div class="position-absolute img-wrapper" style="background-image: url(img/bg-ghostfoodformat.jpg);filter:saturate(2);transform:scale(1);"></div>
+        <div class="position-absolute img-wrapper" style="background-image: url(img/bg-ghostfoodformat.jpg);filter:saturate(2.5);transform:scale(1);"></div>
         <div class="shade"></div>
         <div class="promo-detail cycle-overlay">
           <div class="promo-text">
@@ -240,10 +359,11 @@ font-weight: 900;
             <h1>GHOST FOOD<br/>PRODUCTIONS</h1>
             <h2>Adventures in sound and vision<br/>with Steve Mannion</h2>
         </div>
+        <PromoCards images={cardImages.home} />
       </div>
     </div>
     <div class="promotion" id="section2"> 
-      <div class="position-absolute img-wrapper" style="background-image: url(img/backgrounds/ataglance-home-banner.svg)"></div>
+      <div class="position-absolute img-wrapper" style="background-image: url('https://statjam.org/img/backgrounds/ataglance-home-banner.svg')"></div>
       <div class="shade"></div>
       <div class="promo-detail cycle-overlay">
         <div class="promo-text">
@@ -254,10 +374,11 @@ font-weight: 900;
             <a class="button info-button" href="https://statjam.org/ataglance">GO THERE</a>
           </div>
         </div>
+        <PromoCards images={cardImages.statjam} />
       </div>
     </div>
     <div class="promotion" id="section3">
-      <div class="position-absolute img-wrapper" style="background-image: url('img/hires/28259403018_b9194e7cce_o.jpg');"></div>
+      <div class="position-absolute img-wrapper" style="background-image: url('/img/design/escherelative3.svg');"></div>
       <div class="shade"></div>
       <div class="promo-detail cycle-overlay">
         <div class="promo-text">
@@ -266,12 +387,13 @@ font-weight: 900;
             <p class="body long">From UX to UI to front-end web development</p>
           <div class="buttons">
             <a class="button" href="/design/">GO THERE</a>
+          </div>
+        </div>
+        <PromoCards images={cardImages.design} />
       </div>
     </div>
-  </div>
-</div>
 <div class="promotion" id="section4">
-  <div class="position-absolute img-wrapper" style="background-image: url(img/music/gfmusic-mobile-screenshots1.jpg)"></div>
+  <div class="position-absolute img-wrapper" style="background-image: url('/img/music/faces/face-madonna.jpg')"></div>
   <div class="shade"></div>
   <div class="promo-detail cycle-overlay">
     <div class="promo-text">
@@ -280,22 +402,24 @@ font-weight: 900;
         <p class="body long">Playlists, mixes, videos and more</p>
       <div class="buttons">
         <a class="button" href="/music/">GO THERE</a>
+      </div>
     </div>
+    <PromoCards images={cardImages.music} />
   </div>
 </div>
-</div>
 <div class="promotion" id="section5">
-  <div class="position-absolute img-wrapper" style="background-image: url(ultramix/graphics/mixbank-ultramix90.png)"></div> 
+  <div class="position-absolute img-wrapper" style="background-image: url('/ultramix/img/bg-home-panel-faces.png')"></div>
   <div class="shade"></div>
   <div class="promo-detail cycle-overlay">
     <div class="promo-text">
       
         <h2 class="headline">ULTRAMIX</h2>
-        <p class="body long">Epic music mixes from 1990 to 2009</p>
+        <p class="body long">An epic series of year-by-year mixes featuring dance music between 1990 and 2009</p>
       <div class="buttons">
         <a class="button" href="/ultramix/">GO THERE</a>
     </div>
   </div>
+  <PromoCards images={cardImages.ultramix} />
 </div>
 </div>
 
@@ -322,178 +446,167 @@ font-weight: 900;
   <div class="promo-detail cycle-overlay">
     <div class="promo-text">
         <h2 class="headline">MORE</h2>
-    </div>
-<a href="https://youtube.com/c/ghostfood/playlists" class="button m-3">
+    <div class="social-buttons">
+<a href="https://youtube.com/c/ghostfood/playlists" class="button">
     YouTube
-</a><br>
-<a href="https://mixcloud.com/ghostfood/" class="button m-3">
+</a>
+<a href="https://mixcloud.com/ghostfood/" class="button">
     Mixcloud
-</a><br>
-<a href="https://soundcloud.com/ghostfood"  class="button m-3">
+</a>
+<a href="https://soundcloud.com/ghostfood" class="button">
     Soundcloud
-</a><br>
-<a href="https://last.fm/user/b1ue5ki" class="button m-3">
+</a>
+<a href="https://last.fm/user/b1ue5ki" class="button">
     last.fm
 </a>
+    </div>
+    </div>
     </div>  
 </div>
 
 </div>
 </div>
 </div>
-<div class="navigation">
+<nav class="navigation" aria-label="Homepage sections">
   <ul>
 
-    <li><a href="#section1" data-number="1"></a></li>
+    <li><a href="#section1" aria-label="Ghost Food"></a></li>
 
-    <li><a href="#section2" data-number="2"></a></li>
+    <li><a href="#section2" aria-label="Statjam"></a></li>
 
-    <li><a href="#section3" data-number="3"></a></li>
+    <li><a href="#section3" aria-label="Design"></a></li>
 
-    <li><a href="#section4" data-number="4"></a></li>
+    <li><a href="#section4" aria-label="Music"></a></li>
 
-    <li><a href="#section5" data-number="5"></a></li>
+    <li><a href="#section5" aria-label="Ultramix"></a></li>
 
-    <li><a href="#section6" data-number="6"></a></li>
+    <li><a href="#section6" aria-label="Pictures"></a></li>
 
-    <li><a href="#section7" data-number="7"></a></li>
+    <li><a href="#section7" aria-label="More"></a></li>
 
   </ul>
-</div>
-    <footer class="pad-top-lg">
-<a href="http://ghostfood.tv"><img src="img/icon-ghostfood.png" class="swing"></a><br/>
+</nav>
+<a id="top" href="#section1" class="nav-arrow top" title="Go to top of page" aria-label="Go to top of page" hidden></a>
+    <footer>
+<a href="http://ghostfood.tv"><img src="/ultramix/img/icon-ghostfood.png" class="swing"></a><br/>
    <span class="small">  
 © Ghost Food Productions
    </span>
    </footer>
 
- <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js'></script>
- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js" integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf" crossorigin="anonymous"></script>
+  <script is:inline src="/js/functions-general.js" defer></script>
   <script>
-  const ele = '.promotion-carousel';
-	const $window = $(window);
-	const viewportHeight = $window.height();
+    const sections = [...document.querySelectorAll('.promotion')];
+    const navigation = [...document.querySelectorAll('.navigation a')];
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let animation;
+    let scrollUpdatePending = false;
+    sections.forEach((section) => section.classList.add('line-controlled'));
 
-let ui = {
-  promo: ele + ' .promotion',
-  promoText: ele + ' .promo-text',
-  navigationItems: '.navigation a'
-};
-function isOnScreen(el) {
-  const viewport = {
-    top : $window.scrollTop()
-  };
+    function updateScrollState() {
+      const midpoint = window.innerHeight / 2;
+      sections.forEach((section, index) => {
+        const bounds = section.getBoundingClientRect();
+        const active = bounds.top <= midpoint && bounds.bottom > midpoint;
+        const visibleHeight = Math.max(0, Math.min(bounds.bottom, window.innerHeight) - Math.max(bounds.top, 0));
+        const lineVisible = active && (
+          section.classList.contains('line-visible') ||
+          visibleHeight >= Math.min(bounds.height, window.innerHeight) * 0.75
+        );
+        section.classList.toggle('line-visible', lineVisible);
+        if (lineVisible) section.classList.add('text-revealed');
+        else if (active || visibleHeight === 0) section.classList.remove('text-revealed');
+        navigation[index].classList.toggle('active', active);
+        if (active) navigation[index].setAttribute('aria-current', 'location');
+        else navigation[index].removeAttribute('aria-current');
 
-  viewport.bottom = viewport.top + viewportHeight;
+        const textBounds = section.querySelector('.promo-text').getBoundingClientRect();
+        const fadeDistance = window.innerHeight * 0.25;
+        const entering = (window.innerHeight - textBounds.top) / fadeDistance;
+        const leaving = textBounds.bottom / fadeDistance;
+        section.style.setProperty('--scroll-opacity', reducedMotion.matches
+          ? '1'
+          : String(Math.max(0, Math.min(1, entering, leaving))));
 
-  const bounds = el.offset();
-  bounds.bottom = el.offset().top + el.outerHeight();
-
-  return (!(viewport.bottom < bounds.top || viewport.top > bounds.bottom));
-}
-
-class ScrollEvents {
-
-  run() {
-    const $promo = $('.promotion');
-    const $promoText = $('.promo-text');
-
-    function smoothScroll(target) {
-      $('body, html').animate({'scrollTop':target.offset().top}, 600);
-    }
-
-    $(ui.navigationItems).on('click', e => {
-      e.preventDefault();
-      smoothScroll($(e.currentTarget.hash));
-    });
-
-    $window.on('scroll', () => {
-
-      $(ui.promo).toArray().forEach(el => {
-        const $el = $(el);
-        if (isOnScreen($el)) {
-          this.scrolly($el);
+        const cards = section.querySelector('.promo-cards');
+        if (cards) {
+          const cardBounds = cards.getBoundingClientRect();
+          const cardsVisible = cardBounds.top < window.innerHeight && cardBounds.bottom > 0;
+          const visibleCardHeight = Math.max(0, Math.min(cardBounds.bottom, window.innerHeight) - Math.max(cardBounds.top, 0));
+          if (cardsVisible) section.classList.add('cards-revealed');
+          if (active && visibleCardHeight >= Math.min(cardBounds.height, window.innerHeight) * 0.75) {
+            section.classList.add('reels-spinning');
+          }
+          if (visibleHeight === 0) {
+            section.classList.remove('cards-revealed', 'reels-spinning');
+          }
+          const cardsEntering = (window.innerHeight - cardBounds.top) / fadeDistance;
+          const cardsLeaving = cardBounds.bottom / fadeDistance;
+          section.style.setProperty('--cards-scroll-opacity', reducedMotion.matches
+            ? '1'
+            : String(Math.max(0, Math.min(1, cardsEntering, cardsLeaving))));
         }
       });
-      this.updateNavigation();
-      this.fadeAtTop($(ui.promoText));
-    });
+      scrollUpdatePending = false;
+    }
 
-    this.updateNavigation();
-  }
-
-  scrolly(el) {
-    const topOffset = el.offset().top;
-    const height = el.height();
-    let scrollTop = $window.scrollTop();
-    const maxPixels = height / 4;
-    const percentageScrolled = (scrollTop - topOffset) / height;
-    let backgroundOffset = maxPixels * percentageScrolled;
-
-    backgroundOffset = Math.round(Math.min(maxPixels, Math.max(0, backgroundOffset)));
-
-  }
-
-  fadeAtTop(el) {
-    const startPos = 0.25;
-
-    el.toArray().forEach(el => {
-      const $el = $(el);
-      let position = $el.offset().top - $window.scrollTop() + viewportHeight / 7;
-      let opacity = position < viewportHeight * startPos ? position / (viewportHeight * startPos) * 1 : 1;
-
-      $el.css('opacity', opacity);
-    });
-  }
-
-  updateNavigation() {
-    $(ui.promo).toArray().forEach((el) => {
-      let $el = $(el);
-      let activeSection = $(`.navigation a[href="#${$el.attr('id')}"]`).data('number') - 1;
-
-      if ( ( $el.offset().top - $window.height()/2 < $window.scrollTop() ) && ( $el.offset().top + $el.height() - $window.height()/2 > $window.scrollTop() ) ) {
-        $(ui.navigationItems).eq(activeSection).addClass('active');
-      } else {
-        $(ui.navigationItems).eq(activeSection).removeClass('active');
+    function scrollToSection(target) {
+      cancelAnimationFrame(animation);
+      const start = window.scrollY;
+      const distance = target.getBoundingClientRect().top;
+      if (reducedMotion.matches) {
+        window.scrollTo({ top: start + distance, behavior: 'instant' });
+        return;
       }
+      const started = performance.now();
+      function step(now) {
+        const progress = Math.min((now - started) / 600, 1);
+        const eased = 0.5 - Math.cos(progress * Math.PI) / 2;
+        window.scrollTo({ top: start + distance * eased, behavior: 'instant' });
+        if (progress < 1) animation = requestAnimationFrame(step);
+      }
+      animation = requestAnimationFrame(step);
+    }
+
+    navigation.forEach((link) => {
+      link.addEventListener('click', (event) => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        event.preventDefault();
+        scrollToSection(target);
+      });
     });
-  }
-};
-const scrollEvents = new ScrollEvents();
-scrollEvents.run();
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((event) => {
+      window.addEventListener(event, () => cancelAnimationFrame(animation), { passive: true });
+    });
+    window.addEventListener('scroll', () => {
+      if (!scrollUpdatePending) {
+        scrollUpdatePending = true;
+        requestAnimationFrame(updateScrollState);
+      }
+    }, { passive: true });
+    window.addEventListener('resize', updateScrollState);
+    reducedMotion.addEventListener('change', updateScrollState);
+    updateScrollState();
 
-
-let fwitems = null;
-	function flickrWall() {
-	  if (fwitems) {
-		let fwall = document.getElementById('fwall');
-		fwitems.forEach(function(item) {
-		  let elem = document.createElement('div');
-		  let link = document.createElement('a');
-		  // link.setAttribute('href', item.link);
-		  link.setAttribute('title', item.title + " by " + item.author.match(/\("(.+)"\)$/)[1]);
-		  elem.appendChild(link);
-		  let image = document.createElement('img');
-		  image.setAttribute('src', item.media.m.replace('_m.','.')); // Default photos in feed are 240px wide XXXX_m.jpg photos, but I want the 500px wide XXXX.jpg photos.
-		  image.setAttribute('alt', ' [Image: ' + item.title + '] ');
-		  image.setAttribute('loading', 'lazy');
-		  link.appendChild(image);
-		  fwall.appendChild(elem);
-		});
-	  }
-	}
-	function flickrWallEndAdjust() {
-	  let fwall = document.getElementById('fwall');
-	  if (fwall.offsetWidth === fwall.lastChild.offsetWidth || fwall.lastChild.offsetWidth < 75) {
-		fwall.lastChild.style.display = 'none'; 
-		// if last (empty) item fills a full line -
-	  }
-	}
-	function jsonFlickrFeed(photos) {
-	  fwitems = photos.items;
-	  window.addEventListener('DOMContentLoaded', flickrWall, false);
-	  window.addEventListener('load', flickrWallEndAdjust, false);
-	}
-</script>
-<script defer src="https://www.flickr.com/services/feeds/photos_public.gne?id=25465614@N00&lang=en-us&format=json&nojsoncallback=0"></script>
+    window.jsonFlickrFeed = (photos) => {
+      const wall = document.querySelector('#fwall');
+      photos.items.forEach((item) => {
+        const container = document.createElement('div');
+        const image = document.createElement('img');
+        image.addEventListener('load', () => {
+          container.classList.toggle('landscape', image.naturalWidth > image.naturalHeight);
+        });
+        image.src = item.media.m.replace('_m.', '.');
+        image.alt = item.title;
+        image.loading = 'lazy';
+        container.appendChild(image);
+        wall.appendChild(container);
+      });
+    };
+    const feed = document.createElement('script');
+    feed.src = 'https://www.flickr.com/services/feeds/photos_public.gne?id=25465614@N00&lang=en-us&format=json&nojsoncallback=0';
+    feed.addEventListener('error', () => console.error('Unable to load the Flickr photo feed.'));
+    document.body.appendChild(feed);
+  </script>
 </Layout>

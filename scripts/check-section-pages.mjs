@@ -61,6 +61,26 @@ async function checkBuild() {
     }
   }
 
+  const logoPath = '/img/icon-ghostfood.png';
+  const pages = [
+    ['home', await readFile(path.join(root, 'dist', 'index.html'), 'utf8')],
+    ...['music', 'design'].map((section) => [section, sourcePages.get(section).toString()]),
+  ];
+  for (const [section, html] of pages) {
+    const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0];
+    if (!footer?.includes(`src="${logoPath}"`)) {
+      throw new Error(`${section} footer does not reference the shared logo`);
+    }
+  }
+  const logo = await readFile(path.join(root, 'public', logoPath.slice(1)));
+  const builtLogo = await readFile(path.join(root, 'dist', logoPath.slice(1)));
+  if (!builtLogo.equals(logo)) {
+    throw new Error(`Built footer logo does not match ${logoPath}`);
+  }
+  console.log(`OK built section pages and shared footer logo ${logoPath}`);
+}
+
+async function checkPreview() {
   const port = await availablePort();
   const preview = spawn(process.execPath, [
     path.join(root, 'node_modules', 'astro', 'bin', 'astro.mjs'),
@@ -73,16 +93,6 @@ async function checkBuild() {
   try {
     await checkRoutes(`http://127.0.0.1:${port}`, Date.now() + 15000);
     const logoPath = '/img/icon-ghostfood.png';
-    const pages = [
-      ['home', await readFile(path.join(root, 'dist', 'index.html'), 'utf8')],
-      ...['music', 'design'].map((section) => [section, sourcePages.get(section).toString()]),
-    ];
-    for (const [section, html] of pages) {
-      const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0];
-      if (!footer?.includes(`src="${logoPath}"`)) {
-        throw new Error(`${section} footer does not reference the shared logo`);
-      }
-    }
     const response = await fetch(`http://127.0.0.1:${port}${logoPath}`);
     const logo = await readFile(path.join(root, 'public', logoPath.slice(1)));
     if (!response.ok || !response.headers.get('content-type')?.startsWith('image/png') ||
@@ -103,7 +113,9 @@ try {
   if (process.argv.length > 3) {
     throw new Error('Usage: npm run check:routes -- [https://your-site.example]');
   }
-  if (process.argv[2]) {
+  if (process.argv[2] === '--build-only') {
+    await checkBuild();
+  } else if (process.argv[2]) {
     const url = new URL(process.argv[2]);
     if (!['http:', 'https:'].includes(url.protocol) || url.username || url.password ||
         url.pathname !== '/' || url.search || url.hash) {
@@ -112,6 +124,7 @@ try {
     await checkRoutes(url.origin, 0);
   } else {
     await checkBuild();
+    await checkPreview();
   }
 } catch (error) {
   console.error(`Section page check failed: ${error.message}`);

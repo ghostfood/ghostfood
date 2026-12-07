@@ -72,7 +72,7 @@ async function checkBuild() {
   const exited = new Promise((resolve) => preview.once('exit', resolve));
   try {
     await checkRoutes(`http://127.0.0.1:${port}`, Date.now() + 15000);
-    const logoPath = '/ultramix/img/icon-ghostfood.png';
+    const logoPath = '/img/icon-ghostfood.png';
     const pages = [
       ['home', await readFile(path.join(root, 'dist', 'index.html'), 'utf8')],
       ...['music', 'design'].map((section) => [section, sourcePages.get(section).toString()]),

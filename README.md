@@ -4,9 +4,10 @@
 
 Use Node.js 22.12.0 or newer and install the locked dependencies with `npm ci`.
 Run `npm run build` before deploying. Its post-build check verifies that the
-music, design and ultramix pages in `dist` match their public source files, then
-requests each section's directory and explicit `index.html` URLs from Astro's
-production preview. A mismatch or failed request makes the build fail.
+music, design and ultramix pages in `dist` match their public source files and
+that the shared footer logo is present. It does not start an HTTP server.
+Run `npm run check:routes` separately to check section URLs and the logo using
+Astro's production preview. A mismatch or failed request makes that check fail.
 
 After deploying, check the actual host too:
 

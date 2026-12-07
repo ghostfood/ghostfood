@@ -10,7 +10,7 @@
     "dev": "astro dev",
     "prebuild": "node scripts/generate-face-images.mjs",
     "build": "astro build",
-    "postbuild": "node scripts/check-section-pages.mjs",
+    "postbuild": "node scripts/check-section-pages.mjs --build-only",
     "check:routes": "node scripts/check-section-pages.mjs",
     "preview": "astro preview",
     "astro": "astro"

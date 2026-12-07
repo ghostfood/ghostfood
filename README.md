@@ -1,5 +1,59 @@
 ## Hi there 👋
 
+## Production builds and routing
+
+Use Node.js 22.12.0 or newer and install the locked dependencies with `npm ci`.
+Run `npm run build` before deploying. Its post-build check verifies that the
+music, design and ultramix pages in `dist` match their public source files, then
+requests each section's directory and explicit `index.html` URLs from Astro's
+production preview. A mismatch or failed request makes the build fail.
+
+After deploying, check the actual host too:
+
+```sh
+npm run check:routes -- https://ghostfood.uk
+```
+
+This checks `/music`, `/design` and `/ultramix`, with and without trailing
+slashes and with `/index.html`, against the local source files. Run it from
+the same revision that was deployed: undeployed edits will cause a mismatch.
+It follows HTTP redirects but does not execute JavaScript or test PHP. Check
+the pages in a browser as well, including assets and interactive features.
+If the host deploys a previously built artifact rather than running
+`npm run build`, make sure this check runs in the build pipeline before upload.
+
+## Homepage cards
+
+The Home, Statjam, Design, Music and Ultramix sections each have six card
+slots. To add images, edit the matching
+`cardImages` array near the top of `src/pages/index.astro`, for example:
+
+```js
+music: [
+  { src: '/img/music/example.jpg', alt: 'Description of the image' },
+],
+```
+
+Images fill the slots in order; use `null` to leave a slot empty before a later
+image. Unused slots remain empty. Files in `public` are referenced from the
+site root without `public` in the URL.
+The first three slots form the top row and the last three the bottom row.
+Each column shows one slot at a time: columns 1 and 3 switch from top to
+bottom, while column 2 switches from bottom to top when the grid enters view.
+With reduced motion enabled, the final slots are shown immediately.
+On each slide, cards 1, 3 and 5 have coloured backgrounds set in
+`src/components/PromoCards.astro`.
+
+## Back-to-top arrow
+
+The shared arrow styles are in `public/css/back-to-top.css`, imported by the
+site's main stylesheets. `public/js/functions-general.js` controls its visibility
+and scrolling. Pages that use it need an element with `id="top"` and the
+`nav-arrow top` classes, plus the shared script.
+
+The homepage and music pages also share footer styling from
+`public/css/footer.css`, imported by their main stylesheets.
+
 ## Playlist data
 
 After adding or renaming CSV files in `public/music/playlists/playlists_archive/`,

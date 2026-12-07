@@ -1,3 +1,6 @@
+@import url("./back-to-top.css");
+@import url("./footer.css");
+
 /**** Base styles ****/
 
 html, body, div, span, object, iframe,
@@ -163,8 +166,7 @@ button {
   appearance: auto;
 }
 
-header,
-footer {
+header {
   clear: both;
   margin: 0;
   padding: 1em 0;
@@ -179,17 +181,10 @@ header p, footer p {
   color:rgba(255,255,255,.75);
 }
 
-footer {
-  margin:3rem 0 0;
-  padding:3em 0;
-  min-height: 90px;  
-  text-align: center;
-  background-color: rgba(0,0,0,.25);
-}
 footer p, footer small {
   letter-spacing: -0.025em;
 }
-header img, footer img {
+header img {
   width:32px;
   height:32px;
 }
@@ -1269,48 +1264,6 @@ header a.hyperblock:first-child {
 }
 
 
-#top {
-    display: none;
-    position: fixed;
-    bottom: 6px;
-    right: 6px;
-    z-index: 99;
-    border: none;
-    cursor: pointer;
-    width: 24px;
-    height: 24px;
-  }
-
-
-#top:hover {text-decoration: none;}
-.nav-arrow::before, .nav-arrow::after {
-    position: absolute;
-    top: 7px;
-    left: 7px;
-    display: block;
-    content: '';
-    height: 8px;
-    width: 8px;
-    border-left: 2px solid #17E5BD;
-    border-top: 2px solid #17E5BD;
-    border-radius: 1px;
-}
-.nav-arrow::after {
-    position: absolute;
-    top: 11px;
-    left: 6px;
-    display: block;
-    content: '';
-    height: 2px;
-    width: 12px;
-    border-radius: 2px;
-    background-color: #17E5BD;
-    border: 0;
-    transform: rotate(45deg);
-}
-.nav-arrow.top {
-    transform: rotate(45deg);
-}
 .disc-sm {
     box-sizing: border-box;
     /* background-color: rgba(0,0,0,.5); */

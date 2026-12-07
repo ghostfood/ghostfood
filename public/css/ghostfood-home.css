@@ -1,3 +1,6 @@
+@import url("./back-to-top.css");
+@import url("./footer.css");
+
 /**** Base styles ****/
 
 html, body, div, span, object, iframe,
@@ -160,8 +163,7 @@ button {
   -webkit-appearance: push-button;
 }
 
-header,
-footer {
+header {
   clear: both;
   margin: 0;
   padding: 1em 0;
@@ -171,13 +173,7 @@ footer {
   display: block;
 }
 
-footer {
-  margin:0;
-  min-height: 90px;  
-  text-align: center;
-}
-
-header img, footer img {
+header img {
   width:32px;
   height:32px;
 }
@@ -948,22 +944,6 @@ table.dataTable thead .sorting_desc:after {
 }
 
 
-#top { /* for the fixed back to top link only */
-    display: none; 
-    position: fixed; 
-    bottom: 10px; 
-    right: 10px; 
-    z-index: 99; 
-    border-radius:100%; 
-    cursor: pointer; 
-    background-color: rgba(0,0,0,.66);
-    font-size: initial; /* do not change */
-    line-height: 20px;
-}
-#top:hover {text-decoration: none;}
-
-
-
 @media screen and (min-width: 480px) {
 
 .item-image {
@@ -1149,4 +1129,3 @@ h3 + .item-image-lg {
 }
 
 }
-

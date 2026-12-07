@@ -10,11 +10,13 @@
     "dev": "astro dev",
     "prebuild": "node scripts/generate-face-images.mjs",
     "build": "astro build",
+    "postbuild": "node scripts/check-section-pages.mjs",
+    "check:routes": "node scripts/check-section-pages.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.3.3",
+    "astro": "^7.2.9",
     "dotenv": "^16.4.7",
     "mysql2": "^3.12.0"
   },

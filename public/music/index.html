@@ -9,11 +9,11 @@
 <title>Music with Ghost Food</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
 
-<link rel="stylesheet" type="text/css" href="../css/ghostfood-2018.css" />
+<link rel="stylesheet" type="text/css" href="../css/ghostfood.css" />
 <link rel="stylesheet" type="text/css" href="../css/ghostfood-music-2018.css" />
+<link rel="stylesheet" type="text/css" href="../css/music-section-header.css" />
 <link rel="stylesheet" type="text/css" href="../css/grid-auto.css">
 <link rel="stylesheet" type="text/css" href="../css/mod-carousel.css">
-<link rel="stylesheet" type="text/css" href="../css/mod-clearfix.css">
 <link rel="stylesheet" type="text/css" href="../css/mod-data-table.css">
 
 <link href="https://fonts.googleapis.com/css?family=Barlow+Condensed:100,400,700,900|Roboto:300,400,700|Roboto+Condensed:400,700&display=swap" rel="stylesheet">
@@ -241,11 +241,6 @@ h1 {
     background-color: #0cc;
 }
 
-header {
-    min-height:100px;
-    background: linear-gradient(180deg, rgba(40, 180, 220, .35) 0%, rgba(0, 0, 0, 0) 90%);
-}
-
 .carousel .card-bg {
     height: -webkit-fill-available;
         min-height: 250px;
@@ -363,27 +358,29 @@ section h3 {
 </style>
 </head>
 <body class="banner-music-home" class="music">
-<header class="header-lg w-100">
-    <div class="container container-xl">
+<header class="header-lg w-100 music-section-header">
+    <div class="container">
 <div class="row">
-<div class="col">
-<div id="nav-inner" class="pvs">
-<span>
-<a href="https://ghostfood.uk"><img src="/img/icon-ghostfood.png" class="swing"></a>
-</span>
-<label for="show-menu" class="show-menu"></label>
-<input type="checkbox" id="show-menu" role="button">
-<ul id="menu">
-<li><a href="#videos">Videos</a></li>
-<li><a href="#favourites">FAVOURITES</a></li>
-<li><a href="ukcharthits/">UK Chart hits</a></li> 
-<li><a href="/ultramix">Ultramix</a></li>
-<li><a href="#timezones">Time zones</a></li> 
-<li><a href="#playindex">Playlists archive</a></li> 
-<li><a href="#more">More</a></li>
-</ul></div>
-
+<!-- Shared section header: start -->
+<div class="col header-details">
+  <div class="text-uppercase d-flex align-items-center">
+    <a href="/index.html" class="header-home-link text-dark fw-bold d-flex align-items-center"><img src="../img/icon-ghostfood.png" alt="" class="me-1"><span>ghostfood.uk</span></a><span class="text-muted"><span class="mx-1">/</span>Music</span>
+  </div>
+  <div id="nav-inner" class="d-flex align-items-end text-end p-0">
+    <label for="show-menu" class="show-menu ms-auto me-0"></label>
+    <input type="checkbox" id="show-menu" role="button">
+    <ul id="menu">
+      <!-- <li><a href="#videos">Videos</a></li> -->
+      <li><a href="#favourites">FAVOURITES</a></li>
+      <li><a href="ukcharthits/">UK Chart hits</a></li>
+      <li><a href="/ultramix">Ultramix</a></li>
+      <li><a href="#playindex">Playlists</a></li>
+      <li><a href="#more">More</a></li>
+    </ul>
+  </div>
 </div>
+<!-- Shared section header: end -->
+
 </div>
 </div>
 </header>
@@ -458,127 +455,49 @@ section h3 {
 </div>
 </section>
 <section class="align-center" id="timezones">
-<h3>Time Zones</h3>
 <div class="width-max pan hue-tanz">
-    <div id="carousel-timezones" class="carousel slide" data-ride="carousel">
-      <div class="carousel-indicators">
-    <button type="button" data-bs-target="#carousel-timezones" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
-    <button type="button" data-bs-target="#carousel-timezones" data-bs-slide-to="1" aria-label="Slide 2"></button>
-    <button type="button" data-bs-target="#carousel-timezones" data-bs-slide-to="2" aria-label="Slide 3"></button>
-    <button type="button" data-bs-target="#carousel-timezones" data-bs-slide-to="3" aria-label="Slide 4"></button>
-    <button type="button" data-bs-target="#carousel-timezones" data-bs-slide-to="4" aria-label="Slide 5"></button>
-    <button type="button" data-bs-target="#carousel-timezones" data-bs-slide-to="5" aria-label="Slide 6"></button>
-  </div>
-      <div class="carousel-inner">
-        <div class="carousel-item active ">
-<div class="carousel-content ">
-      <h4>2010s Dance Music</h4>
-<div class="row">
-        <div class="col p-0 card card-bg bg-music-0000">
-            <div class="card-body position-absolute bottom-0 w-100">
-            <div class="row">
-                <div class="col-12">
-    <h5 class="card-title">10s Disco</h5>
-    <p class="card-text">100-120 BPM</p>
-    <a href="https://open.spotify.com/user/stevem78/playlist/1iHyWwvNC7ScDpuquSI1ii?si=8qOtcLCmRbKUaGpl9mEcoA" class="btn btn-primary">Open in Spotify</a>
-</div>
-      </div>
+  <div class="container container-xl">
+    <div class="row pb-5">
+      <h3 class="my-4">Time Zones</h3>
+      <div class="auto-grid auto-grid-3 grid-gap-sm">
+        <a href="https://open.spotify.com/user/stevem78/playlist/1iHyWwvNC7ScDpuquSI1ii?si=8qOtcLCmRbKUaGpl9mEcoA" class="p-0 card card-bg position-relative bg-music-0000">
+          <div class="card-body position-relative d-flex flex-column justify-content-end w-100">
+            <h4 class="card-title display-6">10s Disco</h4>
+            <p class="card-text">100-120 BPM</p>
           </div>
-</div>
-  </div>
-  </div>
-</div>
-<div class="carousel-item ">
-
-<div class="carousel-content ">
-      <h4>2010s Dance Music</h4>
-<div class="row">
-        <div class="col p-0 card card-bg bg-music-0000">
-            <div class="card-body position-absolute bottom-0 w-100">
-            <div class="row">
-                <div class="col-12">
-    <h5 class="card-title">10s Disco</h5>
-    <p class="card-text">120-130 BPM</p>
-    <a href="https://open.spotify.com/user/stevem78/playlist/28HuqEMEe0ne3zQiUiztBH?si=LDNPVIXcTm-21gRULVxaHQ" class="btn btn-primary">Open in Spotify</a>
-        </div>
-      </div>
+        </a>
+        <a href="https://open.spotify.com/user/stevem78/playlist/28HuqEMEe0ne3zQiUiztBH?si=LDNPVIXcTm-21gRULVxaHQ" class="p-0 card card-bg position-relative bg-music-0000">
+          <div class="card-body position-relative d-flex flex-column justify-content-end w-100">
+            <h4 class="card-title display-6">10s Disco</h4>
+            <p class="card-text">120-130 BPM</p>
           </div>
-</div>
-  </div>
-  </div>
-</div>
-<div class="carousel-item ">
-
-<div class="carousel-content ">
-      <h4>2010s Dance Music</h4>
-<div class="row">
-        <div class="col p-0 card card-bg bg-music-0000">
-            <div class="card-body position-absolute bottom-0 w-100">
-            <div class="row">
-                <div class="col-12">
-    <h5 class="card-title">10s Techno</h5>
-    <p class="card-text"><!--Including artists--></p>
-    <a href="https://open.spotify.com/user/stevem78/playlist/1r2wMSctzfa0TQZXGeAdnz?si=DzpbZQhzTLCNxGlFikTmcQ" class="btn btn-primary">Open in Spotify</a>
-</div>
-      </div>
+        </a>
+        <a href="https://open.spotify.com/user/stevem78/playlist/1r2wMSctzfa0TQZXGeAdnz?si=DzpbZQhzTLCNxGlFikTmcQ" class="p-0 card card-bg position-relative bg-music-0000">
+          <div class="card-body position-relative d-flex flex-column justify-content-end w-100">
+            <h4 class="card-title display-6">10s Techno</h4>
           </div>
-</div>
-  </div>
-  </div>
-</div>
-    <div class="carousel-item">
-
-<div class="carousel-content ">
-      <h4>Extended Hits</h4>
-    <div class="row">
-        <div class="col p-0 card card-bg bg-music-0000">
-            <div class="card-body position-absolute bottom-0 w-100">
-    <h5 class="card-title text-">90s Extended Hits</h5>
-    <p class="card-text text-">Extended mixes of various hits between 1990 and 1999 including B.T., Faithless, Orbital, Primal Scream and Underworld.</p>
-    <a href="https://open.spotify.com/playlist/6XXX3fsk8qGIf90CCV6jHE?si=09bde97f809148ec" class="btn btn-primary">Open in Spotify</a>
-        </div>
-    </div>
+        </a>
+        <a href="https://open.spotify.com/playlist/6XXX3fsk8qGIf90CCV6jHE?si=09bde97f809148ec" class="p-0 card card-bg position-relative bg-music-0000">
+          <div class="card-body position-relative d-flex flex-column justify-content-end w-100">
+            <h4 class="card-title display-6">90s Extended Hits</h4>
+            <p class="card-text">Extended mixes of various hits between 1990 and 1999 including B.T., Faithless, Orbital, Primal Scream and Underworld.</p>
+          </div>
+        </a>
+        <a href="https://open.spotify.com/user/stevem78/playlist/0I0OiTZwKzBhwbzjTujjgl?si=QK95GPd5ROOhRAdSecaI1Q" class="p-0 card card-bg position-relative bg-music-0000">
+          <div class="card-body position-relative d-flex flex-column justify-content-end w-100">
+            <h4 class="card-title display-6">80s Extended Hits</h4>
+            <p class="card-text">Extended mixes of various hits between 1980 and 1989 including Art of Noise, Frankie Goes to Hollywood, New Order, Sisters of Mercy and Soft Cell.</p>
+          </div>
+        </a>
+        <a href="https://open.spotify.com/user/stevem78/playlist/6z6E9eHBkkX4JUk9idZUbo?si=hIWqIdHBTEGtS5WnydMOyA" class="p-0 card card-bg position-relative bg-music-0000">
+          <div class="card-body position-relative d-flex flex-column justify-content-end w-100">
+            <h4 class="card-title display-6">70s Extended Hits</h4>
+            <p class="card-text">Extended mixes of various hits between 1970 and 1979 including Curtis Mayfield, Jimi Hendrix, Kraftwerk, Stevie Wonder and Television.</p>
+          </div>
+        </a>
       </div>
-</div>
-</div>
-<div class="carousel-item">
-<div class="carousel-content ">
-      <h4>Extended Hits</h4>
-    <div class="row">
-        <div class="col p-0 card card-bg bg-music-0000">
-            <div class="card-body position-absolute bottom-0 w-100">
-    <h5 class="card-title text-">80s Extended Hits</h5>
-    <p class="card-text text-">Extended mixes of various hits between 1980 and 1989 including Art of Noise, Frankie Goes to Hollywood, New Order, Sisters of Mercy and Soft Cell.</p>
-    <a href="https://open.spotify.com/user/stevem78/playlist/0I0OiTZwKzBhwbzjTujjgl?si=QK95GPd5ROOhRAdSecaI1Q" class="btn btn-primary">Open in Spotify</a>
-        </div>
     </div>
-      </div>
-</div>
-</div>
-<div class="carousel-item">
-<div class="carousel-content ">
-      <h4>Extended Hits</h4>
-    <div class="row">
-        <div class="col p-0 card card-bg bg-music-0000">
-            <div class="card-body position-absolute bottom-0 w-100">
-    <h5 class="card-title text-">70s Extended Hits</h5>
-    <p class="card-text text-">Extended mixes of various hits between 1970 and 1979 including Curtis Mayfield, Jimi Hendrix, Kraftwerk, Stevie Wonder and Television.</p>
-    <a href="https://open.spotify.com/user/stevem78/playlist/6z6E9eHBkkX4JUk9idZUbo?si=hIWqIdHBTEGtS5WnydMOyA" class="btn btn-primary">Open in Spotify</a>
-        </div>
-    </div>
-      </div>
-</div>
   </div>
-      </div><!--inner -->
-      <button class="carousel-control-prev" type="button" data-bs-target="#carousel-timezones" data-bs-slide="prev">
-    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Previous</span>
-  </button>
-  <button class="carousel-control-next" type="button" data-bs-target="#carousel-timezones" data-bs-slide="next">
-    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-    <span class="visually-hidden">Next</span>
-  </button>
-    </div>
 </div>
 </section>
 
@@ -1657,7 +1576,7 @@ section h3 {
 </div>
 </div>
 </div>
-<a href="https://ghostfood.uk"><img src="/img/icon-ghostfood.png" class="swing"></a><br/>
+<a href="https://ghostfood.uk"><img src="../img/icon-ghostfood.png" class="swing"></a><br/>
    <span class="small">  
 © Ghost Food Productions
    </span>

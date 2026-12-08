@@ -4,15 +4,23 @@ import { createServer } from 'node:net';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
+import { availableSectionIcons, headerPages, replaceSectionHeader, resolveSectionIcon } from './section-header.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const sections = ['music', 'design', 'ultramix'];
+const sections = ['music', 'music/videos', 'music/playlists', 'design', 'ultramix'];
 const sourcePages = new Map(
   await Promise.all(sections.map(async (section) => [
     section,
     await readFile(path.join(root, 'public', section, 'index.html')),
   ])),
 );
+const icons = await availableSectionIcons();
+for (const { path: pagePath, section, imagePrefix, includeDetails } of headerPages) {
+  const source = sourcePages.get(pagePath).toString();
+  if (replaceSectionHeader(source, section, resolveSectionIcon(section, icons), { imagePrefix, includeDetails }) !== source) {
+    throw new Error(`Shared ${pagePath} header is out of date; run npm run generate:section-headers`);
+  }
+}
 
 async function checkRoutes(origin, retryUntil) {
   for (const section of sections) {
@@ -59,17 +67,31 @@ async function checkBuild() {
     if (!built.equals(sourcePages.get(section))) {
       throw new Error(`dist/${section}/index.html does not match the source page`);
     }
+    for (const section of ['design', 'music']) {
+      const icon = resolveSectionIcon(section, icons);
+      const sourceIcon = await readFile(path.join(root, 'public', 'img', icon));
+      const builtIcon = await readFile(path.join(root, 'dist', 'img', icon));
+      if (!builtIcon.equals(sourceIcon)) {
+        throw new Error(`Built ${section} header icon does not match ${icon}`);
+      }
+    }
   }
 
   const logoPath = '/img/icon-ghostfood.png';
   const pages = [
-    ['home', await readFile(path.join(root, 'dist', 'index.html'), 'utf8')],
-    ...['music', 'design'].map((section) => [section, sourcePages.get(section).toString()]),
+    ['home', await readFile(path.join(root, 'dist', 'index.html'), 'utf8'), ['/', '/index.html']],
+    ...['music', 'design'].map((section) => [
+      section, sourcePages.get(section).toString(), [`/${section}`, `/${section}/`, `/${section}/index.html`],
+    ]),
   ];
-  for (const [section, html] of pages) {
+  for (const [section, html, pagePaths] of pages) {
     const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i)?.[0];
-    if (!footer?.includes(`src="${logoPath}"`)) {
-      throw new Error(`${section} footer does not reference the shared logo`);
+    const sources = [...(footer ?? '').matchAll(/<img\b[^>]*\bsrc=["']([^"']+)["']/gi)]
+      .map((match) => match[1]);
+    const logoSource = sources.find((src) => src.endsWith('icon-ghostfood.png'));
+    if (!logoSource || logoSource.startsWith('/') ||
+        pagePaths.some((pagePath) => new URL(logoSource, `https://example.test${pagePath}`).pathname !== logoPath)) {
+      throw new Error(`${section} footer does not reference the shared logo with a valid relative path`);
     }
   }
   const logo = await readFile(path.join(root, 'public', logoPath.slice(1)));

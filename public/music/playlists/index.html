@@ -6,15 +6,19 @@
 <title>Music - Playlists</title>
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
-<link rel="stylesheet" type="text/css" href="../../css/ghostfood-2018.css" />
+<link rel="stylesheet" type="text/css" href="../../css/ghostfood.css" />
 <link rel="stylesheet" type="text/css" href="../../css/ghostfood-music-2018.css" />
+<link rel="stylesheet" type="text/css" href="../../css/music-section-header.css" />
 <link rel="stylesheet" type="text/css" href="../../css/grid-auto.css">
-<link rel="stylesheet" type="text/css" href="../../css/mod-clearfix.css" />
 <link rel="stylesheet" type="text/css" href="../../css/mod-data-table.css">
 <link href="https://fonts.googleapis.com/css?family=Barlow+Condensed:100,400,700,900|Roboto:300,400,700|Roboto+Condensed:300,400,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900" rel="stylesheet">
 
 <style type="text/css">
+
+body.music {
+    padding-top: 0;
+}
 
 .table.dataTable,
 .table.dataTable thead th,
@@ -87,24 +91,28 @@
 </style>
 </head>
 <body id="background0009" class="music">
-<header>
-<div class="container clearfix">
+<header class="header-lg w-100 music-section-header">
+<div class="container">
 <div class="row">
-<div class="col-xs-12 align-center-then-left">
-<div class="mam">
-<a href="/index.html" class="px-1">GHOSTFOOD.UK</a> / <a href="/music" class="px-1">MUSIC</a>
-<h1>PLAYLISTS</h1>
-<p class="lead mt-5">The artists and tracks listed here were included in Spotify playlists created by this site's curator.</p>
+<!-- Shared section header: start -->
+<div class="col header-details">
+  <div class="text-uppercase d-flex align-items-center">
+    <a href="/index.html" class="header-home-link text-dark fw-bold d-flex align-items-center"><img src="../../img/icon-ghostfood.png" alt="" class="me-1"><span>ghostfood.uk</span></a><span class="text-muted"><span class="mx-1">/</span><a href="/music">Music</a></span>
+  </div>
 </div>
-</div>
+<!-- Shared section header: end -->
 </div>
 </div>
 </header>
-<div class="container clearfix">
+<div class="container">
 <div class="row">
-<div class="col-xs-12">
+<div class="col-xs-12 align-center-then-left">
+<h1 class="music-page-title">PLAYLISTS</h1>
+<p class="lead mt-5">The artists and tracks listed here were included in Spotify playlists created by this site's curator.</p>
+</div>
+<div class="col-xs-12 p-0">
 <div id="tabs">
-<p id="playlist-error" role="alert" hidden>Unable to load playlist tracks. Please try again later.</p>
+<p id="playlist-error" class="p-2 m-1 align-center-then-left" role="alert" hidden>Unable to load playlist tracks. Please try again later.</p>
 <div class="table-responsive shade-50 pas mvd">
 <table id="playlist-tracks" class="table table-hover table-striped">
 <thead>
@@ -135,7 +143,7 @@
 </div>
 
 <footer>
-<a href="https://ghostfood.uk"><img src="/img/icon-ghostfood.png" class="swing"></a><br/>
+<a href="https://ghostfood.uk"><img src="../../img/icon-ghostfood.png" class="swing"></a><br/>
  <span class="small">
 © Ghost Food Productions
  </span>

@@ -6,684 +6,45 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 <title>Ghost Food - Visual design and web development by Steve Mannion</title>
  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="stylesheet" href="../css/ghostfood-2018.css">
-<link rel="stylesheet" href="../css/ghostfood-home.css">
+<link rel="stylesheet" href="../css/ghostfood.css">
 <link rel="stylesheet" href="../css/ghostfood-design.css">
 <link rel="stylesheet" href="../css/gfp-bg-design.css">
 <link rel="stylesheet" href="../css/control-filters.css">
-<link rel="stylesheet" href="../css/mod-clearfix.css">
 <link rel="stylesheet" href="../css/grid-auto.css">
 
 <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700|Roboto+Condensed:300,400,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900" rel="stylesheet">
 
-<style type="text/css">
-
-  body {
-    background-color:#0cc;
-  }
-
-  .primary-banner-design {
-background: radial-gradient(at 34% 29%, #099 0, transparent 50%), radial-gradient(at 55% 51%, #0dcaf0 0, transparent 50%), radial-gradient(at 59% 69%, #0cc 0, transparent 0%), radial-gradient(at 74% 52%, #0d6efd 0, transparent 0%), radial-gradient(at 100% 59%, #099 0, transparent 0%), radial-gradient(at 100% 1%, #0dcaf0 0, transparent 50%), radial-gradient(at 82% 37%, #0cc 0, transparent 50%), radial-gradient(at 100% 100%, #0d6efd 0, transparent 0%), radial-gradient(at 0% 1%, #0cc 0, transparent 20%);
-  }
-
-.primary-banner-design::before {
-    background-image: linear-gradient(180deg, rgba(50,150,200,0) 0%, #0cc 10%, #0094a4 30%, rgba(50, 0, 50, .1) 75%);
-    position: absolute;
-    display: block;
-    content: '';
-    height: 100%;
-    width: 100%;
-    z-index: -1;
-    opacity:.75;
-}
-.primary-banner-design::after {
-    background-image: linear-gradient(180deg, rgba(0, 100, 120, .9) 0%, rgba(0, 0, 0, .01) 75%);
-    position: absolute;
-    display: block;
-    content: '';
-    top: 0;
-    height: 400px;
-    width: 100%;
-    z-index: -3;
-    opacity: .75;
-}
- .carousel {
-  margin: 0;
-  background-color: rgb(0,0,0);
-  border-radius: 0 0 1rem 1rem;
-  position: relative;
-  height: 100%;
-  padding: 0;
-  display: flex;
- }
-.carousel button span {
-  background-size: 66%;
-  border-radius: 5px;
-  position: absolute;
-    top: 40%;
-  background-color: #0cc;
-  transform: rotate(45deg);
-  border: 2px solid #fff;
-  left: -15px;
-}
-.carousel-control-next, .carousel-control-prev {
-    opacity:1 !important;
-}
-.carousel button:last-of-type span {
-  left: unset;
-  right: -15px;
-}
-.carousel-control-prev-icon::before, 
-.carousel-control-next-icon::before {
-  position: absolute;
-  top: 4px;
-  right: 4px;
-  content: "";
-  display: block;
-  height: 16px;
-  width: 16px;
-  border-top: 3px solid #fff;
-  border-left: 3px solid #fff;
-  border-bottom: 3px solid transparent;
-  border-right: 3px solid transparent;
-  transform: rotate(-90deg);
-  border-radius: 1px;
-}
-.carousel-control-next-icon::before {
- transform: rotate(90deg);
- top: 8px;
- right: 8px;
-}
-.carousel-indicators {
-  position: absolute;
-  bottom: 0;
-  }
-.carousel-control-prev-icon,
-.carousel-control-next-icon {
- background-image: none;
-
-}
-.carousel-control-next, 
-.carousel-control-prev {
- opacity: .85;z-index:3;
-}
-
-.carousel-indicators .active::before {
-   position: absolute;
-   border: 3px solid white;
-   display: block;
-   height: 20px;
-   width: 20px;
-   content: '';
-   border-radius: 100%;
-   top: 17px;
-}
-
-.carousel-caption {
-    position: absolute;
-    bottom: 0;
-    font-size: .9em !important;
-    line-height: 1.4;
-    padding: 1rem 0.75rem 0;
-    border-radius: 1rem 1rem 0 0;
-}
- .carousel::before,
- .carousel::after {
-  position: absolute;
-  top: 0;
-  width: 25%;
-  height: 100%;
-  border-radius: 0;
-  display: block;
-  content: '';
-  opacity: 1;
-  z-index: 1;
-  border-radius:1rem;
-  background-image: linear-gradient(90deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,0) 80%);
-}
- .carousel::after {
-  left: 65%;
-  width: 35%;
-  background-image: linear-gradient(-90deg, rgba(0,0,0,.1) 0%, rgba(0,0,0,0) 80%);
-  border-radius: 1rem;
-  margin: 0;
-}
- .box {
-  box-shadow: 5px 5px 15px #ccc;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 16px;
-  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
- }
-.box::before, .box::after {
-  position: absolute;
-  width:100%;
-  height:100%;
-  display:block;
-  content:'';
-    background: radial-gradient(at 34% 29%, #f8f9fa 0, transparent 50%), radial-gradient(at 55% 51%, #e9ecef 0, transparent 50%), radial-gradient(at 59% 69%, #eee 0, transparent 0%), radial-gradient(at 74% 52%, #dee2e6 0, transparent 0%), radial-gradient(at 100% 59%, #fff 0, transparent 0%), radial-gradient(at 100% 1%, #f8f9fa 0, transparent 50%), radial-gradient(at 82% 37%, #e9ecef 0, transparent 50%), radial-gradient(at 100% 100%, #eee 0, transparent 0%), radial-gradient(at 0% 1%, #dee2e6 0, transparent 50%);
-    filter: blur(1px);
-    border-radius: inherit;
-  z-index:-1;
-}
-
-.box::after {
-  transform:rotate(180deg);
-  opacity: .5;
-}
-
-.box .item-image-full {
-  width: auto !important;
- }
-
- .carousel-inner {
-    margin: 0 0 3rem 0;
-    border-radius: 0 0 1rem 1rem !important;
-    padding: 0;
-    background: rgba(255, 255, 255, .9);
- }
-
-.auto-grid-2 {
-  grid-gap: 2rem;
-}
-
-p.lead {
- font-family:'Roboto', sans-serif;
- font-size: 110% !important;
- letter-spacing: -0.005em;
- padding-bottom:1rem;
-}
-h2.small {
- font-size:150%;
-}
-.box p {
- margin-bottom: 0;
-}
-.box h3 {
-  font-size: 200% !important;
-}
-.box .row > div {
-  padding-left: 0;
-  padding-right: 0;
-}
-
-.carousel,
-.carousel::after
-.carousel-inner {
- border-radius: 1rem;
- 
-}
-.carousel > img {
- border-radius: 0 0 1rem 1rem;
-
-}
-.modal-content {
-  border-radius:1rem;
-}
-.modal-header {
-  background-color: rgba(255,255,255,.9);
-  padding: .25em .75em .5em;
-}
-.modal-header::before {
-      background: radial-gradient(at 34% 29%, #f8f9fa 0, transparent 50%), radial-gradient(at 55% 51%, #e9ecef 0, transparent 50%), radial-gradient(at 59% 69%, #eee 0, transparent 0%), radial-gradient(at 74% 52%, #dee2e6 0, transparent 0%), radial-gradient(at 100% 59%, #fff 0, transparent 0%), radial-gradient(at 100% 1%, #f8f9fa 0, transparent 50%), radial-gradient(at 82% 37%, #e9ecef 0, transparent 50%), radial-gradient(at 100% 100%, #eee 0, transparent 0%), radial-gradient(at 0% 1%, #dee2e6 0, transparent 50%);
-      position:absolute;
-      top:0;
-      left:0;
-      width:100%;
-      height:100%;
-      content:'';
-      display:block;
-      z-index:-1;
-          border-radius: inherit;
-}
-.modal-header h1 {
-
-  color: rgba(0,0,0,.9);
-}
-.modal-dialog {
-  max-width: 900px;
-}
-    .carousel-item {
-        height: 500px;
-    }
-@media screen and (min-width: 768px) {
-
-.carousel > img {
- border-radius: 0 1rem 1rem 0;
-
-}
-}
-@media screen and (min-width: 992px) {
-.auto-grid-2 {
-  --auto-grid-min-size: 100%;
-}
-
-
-}
-@media screen and (min-width: 1140px) {
-.auto-grid-2 {
-  --auto-grid-min-size: 48%;
-}
-
-}
-@media screen and (min-width: 1600px) {
-
- .container > .row {
-    max-width: 1440px !important;
-  }
-
-}
-
-label.btn {
-  position: absolute;
-  z-index: 99;
-top: 1.25rem;
-    right: .25rem !important;
-  background-color: #3cc;
-  color: #000 !important;
-
-}
-label.btn.end-0 {
-  background-color: #fff;
-  top: -2.75rem;
-  right:-1rem !important;
-  color: #000 !important;
-    min-width: 100px;
-        border: 2px solid rgba(0,0,0,.25);
-}
-label.btn.end-0:hover {
-        border: 2px solid rgba(0,0,0,1);
-}
-#toggleDialog01, 
-#toggleDialog02, 
-#toggleDialog03, 
-#toggleDialog04, 
-#toggleDialog05, 
-#toggleDialog06 {
-  visibility: hidden;
-  opacity: 0;
-  position: relative;
-  z-index: -1;
-
-}
-
-#toggleDialog01.hidden,
-#toggleDialog02.hidden,
-#toggleDialog03.hidden,
-#toggleDialog04.hidden,
-#toggleDialog05.hidden,
-#toggleDialog06.hidden {
-  opacity: 0;
-}
-#toggleDialog01 label,
-#toggleDialog02 label,
-#toggleDialog03 label,
-#toggleDialog04 label,
-#toggleDialog05 label,
-#toggleDialog06 label {
-  display: block;
-}
-#toggleDialog01:checked ~ dialog,
-#toggleDialog02:checked ~ dialog,
-#toggleDialog03:checked ~ dialog,
-#toggleDialog04:checked ~ dialog,
-#toggleDialog05:checked ~ dialog,
-#toggleDialog06:checked ~ dialog {
-    display: block;
-}
-
-dialog{
-  animation: appear 350ms ease-in 1;
-  min-width: 500px;
-  max-width: 1200px;
-  z-index:999;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -100%);
-    border-radius: 1rem;
-    border: none;
-    box-shadow: 0px 10px 30px 10px rgba(0, 0, 0, .5);
-    width:90%;
-    max-width:900px;
-    height:800px;
-}
-
-.img-fill img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-
-.isowrap-placement1,
-.isowrap-placement2 {
-    position: absolute;
-    left: 25%;
-    transform: translate(-50%, -50%);
-    z-index:-1;
-}
-.isowrap-placement2 {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    z-index:-1;
-    left:unset;
-    right:-75%;
-
-}
-.isowrap-placement1 {
-      filter: blur(2px);
-      top:4rem;
-}
-
-.isowrap {
-  transform: scale(1, 0.5);
-  top: 0;
-  left: 0;
-  position:absolute;
-  width:1026px;
-}
-
-.isowrap-placement2 .isowrap {
-  left:unset;
-  right:0;
-}
-
-.isowrap > div {
-  background-color:rgba(0,50,75,.35);
-  padding:13px;
-  border-radius:1rem;
-  position:absolute;
-  top: 640px;
-  width:100%;
-  transform:rotate(-45deg);
-  overflow:hidden;
-  box-shadow: 0 0 200px 150px rgba(0, 0, 50, .25);
-}
-.isosquare {
-    float: left;
-    background: rgba(100,180,200,.85);
-        height: 125px;
-    width: 125px;
-    margin: 0;
-    border:2px solid rgba(0,0,0,.15);
-    position: relative;
-    transform: translate3d(0, 0, 0);
-    overflow: hidden;
-    border-radius: 16px;
-/*    box-shadow: -2px 2px 0 0 rgba(0,0,0,.25), -4px 4px 0 0 rgba(0,0,0,.25);*/
-}
-
-h2.text-sm {
-  font-weight: 300 !important;
-}
-.box img {
-    border-radius:0 1rem 1rem 0;
-}
-
-#background-wrap {
-  position: fixed;
-  position: absolute;
-  right: 0;
-  top: 0;
-    bottom: 0;
-  left: 0;
-      height: 900px;
-    z-index: -2;
-}
-
-#background-wrap::before {
-  position: absolute;
-  display:block;
-  content:'';
-  top:0;
-  left:0;
-  width:100%;
-  height:100%;
-    background-image: linear-gradient(0deg, #0cc, transparent);
-    z-index:-1;
-
-}
-/* KEYFRAMES */
-
-@keyframes animateBubble {
-    0% {
-        margin-top: 60%;
-    }
-    100% {
-        margin-top: -100%;
-    }
-}
-
-
-@keyframes sideWays { 
-    0% { 
-        margin-left:0px;
-    }
-    100% { 
-        margin-left:150px;
-    }
-}
-
-/* ANIMATIONS */
-
-.x1 {
-  animation: animateBubble 45s linear infinite, sideWays 4s ease-in-out infinite alternate;
-  
-  left: 10%;
-  top: 5%;
-  
-  transform: scale(1.6);
-}
-
-.x2 {
-  animation: animateBubble 50s linear infinite, sideWays 5s ease-in-out infinite alternate;
-  
-  left: 20%;
-  top: 10%;
-  
-  transform: scale(1.4);
-}
-
-.x3 {
-  animation: animateBubble 48s linear infinite, sideWays 4s ease-in-out infinite alternate;
-  
-  left: 30%;
-  top: 20%;
-  
-  transform: scale(1.1);
-}
-
-.x4 {
-  animation: animateBubble 42s linear infinite, sideWays 3s ease-in-out infinite alternate;
-  
-  left: 40%;
-  top: 30%;
-  
-  transform: scale(1.8);
-}
-
-.x5 {
-  animation: animateBubble 49s linear infinite, sideWays 4s ease-in-out infinite alternate;
-  
-  left: 50%;
-  top: 40%;
-  
-  transform: scale(1.2);
-}
-
-.x6 {
-  animation: animateBubble 41s linear infinite, sideWays 5s ease-in-out infinite alternate;
-  
-  left: 60%;
-  top: 50%;
-  
-  transform: scale(1.5);
-}
-
-.x7 {
-  animation: animateBubble 40s linear infinite, sideWays 4s ease-in-out infinite alternate;
-  
-  left: 70%;
-  top: 60%;
-  
-  transform: scale(1.7);
-}
-
-.x8 {
-  animation: animateBubble 42s linear infinite, sideWays 3s ease-in-out infinite alternate;
-  
-  left: 80%;
-  top: 70%;
-  
-  transform: scale(1.3);
-}
-
-.x9 {
-  animation: animateBubble 49s linear infinite, sideWays 4s ease-in-out infinite alternate;
-  
-  left: 90%;
-  top: 80%;
-  
-  transform: scale(1.6);
-}
-
-.x10 {
-  animation: animateBubble 46s linear infinite, sideWays 5s ease-in-out infinite alternate;
-  
-  left: 100%;
-  top: 90%;
-  
-  transform: scale(1.9);
-}
-
-/* OBJECTS */
-
-.bubble {
-  position: absolute;
-  border-radius: 50%;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1), inset 0px 10px 30px 5px rgba(155, 200, 200, 1);
-    height: 200px;
-  width: 200px;
-  filter:blur(.5px);
-  opacity:.75;
-  z-index:0;
-}
-
-.bubble:after {
-    background: radial-gradient(ellipse at center,  rgba(155,200,200,0.5) 0%,rgba(255,200,200,0) 70%); /* W3C */
-
-  border-radius: 50%;
-  box-shadow: inset 0 20px 30px rgba(255, 255, 255, 0.3);
-  position: absolute;
-  filter:blur(.5px);
-  content: "";
-  height: 200px;
-  width: 200px;
-}
-
-.iso-item {
-    position: absolute;
-    z-index: 9;
-    transform: rotate(45deg);
-    display: block;
-    top: 0;
-    width: 100px;
-    right: 0;
-}
-
-.isosquare-item {
-    overflow: visible;
-    z-index: 1;
-}
-
-.item-knight1 {
-    left: 364px !important;
-    top: 628px !important;
-    padding: 0 !important;
-/*    scale: 3;*/
-    width: 120px !important;
-    filter: hue-rotate(-20deg);
-    transform: rotate(-2deg) !important;
-    background-color: rgba(0, 0, 0, 0) !important;
-    box-shadow: none !important;
-
-  }
-
-.box .badge {
-  border:1px solid rgba(0,0,0,.1);
-  background: rgba(255,255,255,.75);
-}
-.border-bottom {
-  border-bottom:1px solid rgba(255,255,255,.5) !important;
-}
-
-h1 {
-  line-height:1 !important;
-}
-
-.isosquare.bg-01 {
-      background: rgba(100,180,200,.85);
-      filter:brightness(0.9);
-}
-.iso-item.item-knight1 img {
-    filter: blur(0.5px);
-}
-
-.header-details {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-.text-left-then-right {
-  text-align: right;
-}
-@media screen and (max-width: 480px) {
-header {
-  padding-top:.35em;
-}
-.header-details {
-    grid-template-columns: 1fr;
-}
-
-.hero-xl {
-    background-position: 75% top;
-}
-.hero-xl::after {
-  opacity:.85;
-}
-.text-left-then-right {
-  text-align: left;
-}
-}
-@media screen and (max-width: 767px) {
-
-.isowrap-placement2 {
-    right:-175%;
-
-}
-
-}
-@media screen and (min-width: 1200px) {
-
-.hero-xl {
-   height:600px;
-
-}
-header {
-  height: 580px;
-}
-}
-
-</style>
 </head>
 <body class="primary-banner-design">
-  <div class="position-relative">
+<header>
     <div class="hero-xl">
       
     </div>
+<div class="container">
+ <div class="row">
+<!-- Shared section header: start -->
+<div class="col header-details">
+  <div class="text-uppercase d-flex align-items-center">
+    <a href="/index.html" class="header-home-link text-dark fw-bold d-flex align-items-center"><img src="../img/icon-ghostfood.png" alt="" class="me-1"><span>ghostfood.uk</span></a><span class="text-muted"><span class="mx-1">/</span>Design</span>
+  </div>
+  <div class="text-left-then-right">
+      <div class="small text-muted">mannionsteve121 @ protonmail.com</div>
+  </div>
+</div>
+<!-- Shared section header: end -->
+<div class="col-12 pt-5 mt-5">
+<!-- <h1 class="m-0 p-0 mt-4 pt-4">What <span class="canswap">can</span> <span class="iswap">I</span> do for you<span class="qmark">?</span></h1> -->
+ <div class="d-inline-flex hero-box p-3">
+<h1 class="width-100 display-5 m-0 p-0"><span class="text-dark">Over 25 years</span><br>of web design<br><span class="text-dark">and development</span><br>by Steve Mannion</h1>
+<!-- <h1 class="width-100 display-1"><span class="randomize"><span class="text-dark">Even more </span><br>interesting than<br><span class="text-dark">it looks</span></span></h1> -->
+<!-- <h2 class="fs-3 p-0">25 years of UX-UI design and<br> <span class="text-dark">web development by</span><br>Steve Mannion</h2> -->
+
+ </div>
+  <div class="d-flex w-100 p-3">
+  <sub class="sub text-sm text-dark width-50-then-100">Image created without AI-assistance</sub>
+ </div>
+</div>
 <!-- <div id="background-wrap" class="hide-sm">
     <div class="bubble x1"></div>
     <div class="bubble x2"></div>
@@ -864,54 +225,23 @@ header {
   </div>
     </div> -->
 </div>
-<header>
-<div class="container clearfix">
- <div class="row">
-  <div class="col header-details p-2">
-    <div class="text-uppercase">
-     <a href="/index.html" class="text-dark fw-bold">ghostfood.uk</a><span class="text-muted"><span class="mx-1">/</span>Design</span>
-    </div>
-  <div>
-    <div class="text-left-then-right">
-      <div class="small text-muted">mannionsteve121 @ protonmail.com
-     </div> 
-    </div> 
-   </div>
-  </div>
-<div class="col-12 pt-5 mt-5">
-<!-- <h1 class="m-0 p-0 mt-4 pt-4">What <span class="canswap">can</span> <span class="iswap">I</span> do for you<span class="qmark">?</span></h1> -->
- <div class="d-inline-flex hero-box p-3">
-<h1 class="width-100 display-5 m-0 p-0"><span class="randomize"><span class="text-dark">Over 25 years</span><br>of web design<br><span class="text-dark">and development</span><br>by Steve Mannion</span></h1>
-<!-- <h1 class="width-100 display-1"><span class="randomize"><span class="text-dark">Even more </span><br>interesting than<br><span class="text-dark">it looks</span></span></h1> -->
-<!-- <h2 class="fs-3 p-0">25 years of UX-UI design and<br> <span class="text-dark">web development by</span><br>Steve Mannion</h2> -->
-
- </div>
-  <div class="d-flex w-100 p-3">
-  <sub class="sub text-sm text-dark width-50-then-100">Image created without AI-assistance</sub>
- </div>
 </div>
-</div>
-</div>
-
- </div> 
 </header>
-
-<div class="container clearfix">
-<div id="list" class="row pb-5">
-
+<div class="container">
+<div class="row pb-5">
 <div class="col col-12 my-5 d-flex align-items-stretch">
  <div class="box m-0 p-0 d-flex align-items-stretch w-100">
  <div class="row no-gutters m-0 p-0 w-100">
 <div class="col-12 col-md-5">
- <div class="pas mas">
+ <div class="p-4">
   <h3>UBS</h3>
 
 <p class="lead">Crucially this role has allowed me to overlap UX-UI design with front-end development so I could continue working across both disciplines to develop working prototypes from designs, create an online Design System for both my team and other developers as well as collaborate with developers on the final product, monitoring it for design consistency, efficiency and accessibility.</p>
 
 <p>As well as producing great graphics and disciplined design I love working with HTML, CSS and JS every day. At UBS I've led the front-end development, maintenance and explansion of a tech-support platform called My Hub, in both internal website and mobile app form, broadening my knowledge of Angular, React and Typescript in the process.</p>
 
-<div class="mas">
-<h5 class="px-1">Daily use</h5>
+<div class="mt-4">
+<h5 class="px-1 mb-2">Daily use</h5>
 <div class="badge">HTML & SASS
 </div>
 <div class="badge">VS Code
@@ -926,7 +256,7 @@ header {
 </div>
 <div class="badge">Git & Gitlab
 </div>
-<h5 class="px-1">Occasional use</h5>
+<h5 class="px-1 mb-2">Occasional use</h5>
 <div class="badge">Adobe CS
 </div>
 <div class="badge">Sketch
@@ -954,18 +284,17 @@ header {
 
 <div class="col col-12 my-5 d-flex align-items-stretch">
  <div class="box m-0 p-0 d-flex align-items-stretch w-100">
-
  <div class="row no-gutters m-0 p-0 w-100">
 <div class="col-12 col-md-5">
- <div class="pas mas">
+ <div class="p-4">
   <h3>Statjam: At A Glance</h3>
 <p class="lead">A project bringing collections of data together for greater convenience and analysis. From chronologies to ranked tables and statistical results - across categories such as People & Politics to Culture & Entertainment, Sport & Recreation to Travel & Transport.</p>
 <p>This is a personal project reflecting my interests in statistics, data visualisation and the subjects covered as well as my skills in web and information design.</p>
 <div class="my-2 d-flex flex-row w-100">
 <a href="https://statjam.org" class="btn">Visit live site</a>
 </div>
-<div class="mas">
-<h5 class="px-1">Tools</h5>
+<div class="mt-4">
+<h5 class="px-1 mb-2">Tools</h5>
 <div class="badge">HTML & CSS
 </div>
 <div class="badge">JS & jQuery
@@ -999,20 +328,20 @@ header {
  <div class="box m-0 p-0 d-flex align-items-stretch w-100">
 <div class="row no-gutters m-0 p-0 w-100">
 <div class="col-12 col-md-5">
- <div class="pas mas">
+ <div class="p-4">
   <h3>BP Educational Service</h3>
 
 <p class="lead">As a contractor with <a href="http://edcoms.com/">EdComs</a> (now EverFi) from July to December 2017 I produced UI mock-ups, guidelines and components (including iconography and decorative imagery) plus a homepage car70 in browser for BP's Educational Service website which went live in April 2018.</p>
 <p>The site offers educational resources for schoolchildren and young adults. This project involved working with sophisticated brand guidelines for a large global corporation and an impetus to provide a responsive website with a modern, dynamic look and feel.</p>
-<div class="mas">
-<h5 class="px-1">Daily use</h5>
+<div class="mt-4">
+<h5 class="px-1 mb-2">Daily use</h5>
 <div class="badge">Illustrator
 </div>
 <div class="badge">Invision
 </div>
 <div class="badge">HTML & CSS
 </div>
-<h5 class="px-1">Occasional use</h5>
+<h5 class="px-1 mb-2">Occasional use</h5>
 <div class="badge">Javascript
 </div>
 </div>
@@ -1040,12 +369,12 @@ header {
 
  <div class="row no-gutters m-0 p-0 w-100">
 <div class="col-12 col-md-5">
- <div class="pas mas">
+ <div class="p-4">
     <h3>EdComs</h3>
 
 <p class="lead">Work as a contractor with <a href="http://edcoms.com/">EdComs</a> (now EverFi) from July to December 2017 included the design of websites and email templates for BP and <a href="https://www.startprofile.com/">Start Profile</a> plus website components for the Premier League's <a href="https://plprimarystars.com/">Primary Stars</a> initiative and Public Health England.</p>
-<div class="mas">
-<h5 class="px-1">Daily use</h5>
+<div class="mt-4">
+<h5 class="px-1 mb-2">Daily use</h5>
 <div class="badge">HTML & CSS
 </div>
 <div class="badge">WordPress (inc. PHP)
@@ -1079,18 +408,18 @@ header {
  <div class="box m-0 p-0 d-flex align-items-stretch w-100">
  <div class="row no-gutters m-0 p-0 w-100">
 <div class="col-12 col-md-5">
- <div class="pas mas">
+ <div class="p-4">
   <h3>Flight Centre</h3>
 
 <p class="lead">I joined Australia’s leading travel agency in Summer 2018 in my first Design Lead role to modernise their UK website in both UX and UI respects, improve task management and workflow within the team. Directing a Senior and a Junior UX/UI Designer in delivering research, wireframes and design mock-ups of sections of the site to be redesigned, I also liaised with stakeholders and developers equally to achieve SEO-orientated B2C outcomes.</p>
 <p>This role also required greater time with and focus on tools such as SessionCam and Google Optimise from which to determine best approaches to the user experience via A/B testing and analytics.</p>
-<div class="mas">
-<h5 class="px-1">Daily use</h5>
+<div class="mt-4">
+<h5 class="px-1 mb-2">Daily use</h5>
 <div class="badge">HTML & CSS
 </div>
 <div class="badge">Sketch
 </div>
-<h5 class="px-1">Occasional use</h5>
+<h5 class="px-1 mb-2">Occasional use</h5>
 <div class="badge">Drupal
 </div>
 <div class="badge">Zeplin
@@ -1123,13 +452,13 @@ header {
  <div class="row no-gutters m-0 p-0 w-100">
 <div class="col-12 col-md-5">
 
- <div class="pas mas">
+ <div class="p-4">
      <h3>DUAL Group & My Legal Indemnity Shop</h3>
 
 <p class="lead">The presented screenshots and artwork for <a href="https://www.my-legal-indemnity-shop.com/">My Legal Indemnity Shop</a> include wireframes and prototyping in-browser based on initial user needs and technical requirements, plus examples of the CSS customisation per client.</p>
 <p>The UI for this product was developed over four months working from the original specifications but flexible enough, via CSS, to accommodate later changes and new features.</p>
-<div class="mas">
-<h5 class="px-1">Daily use</h5>
+<div class="mt-4">
+<h5 class="px-1 mb-2">Daily use</h5>
 <div class="badge">HTML & CSS
 </div>
 <div class="badge">Bootstrap
@@ -1141,7 +470,7 @@ header {
 <div class="badge">BitBucket
 </div>
 
-<h5 class="px-1">Occasional use</h5>
+<h5 class="px-1 mb-2">Occasional use</h5>
 <div class="badge">Angular
 </div>
 <div class="badge">Umbraco
@@ -1171,22 +500,22 @@ header {
 
  <div class="row no-gutters m-0 p-0 w-100">
 <div class="col-12 col-md-5">
- <div class="pas mas">
+ <div class="p-4">
     <h3>The National Archives</h3>
 
 <p class="lead">Between 2011 and 2015 I was a Designer and Developer at The National Archives providing graphics, CSS, HTML, jQuery, UI and UX expertise for aty of this large government organisation's microsites and one-off projects contained within the main website.</p>
 <div class="my-2 d-flex flex-row w-100">
   <a href="https://nationalarchives.gov.uk" class="btn">Visit live site</a> 
 </div>
-<div class="mas">
-<h5 class="px-1">Daily use</h5>
+<div class="mt-4">
+<h5 class="px-1 mb-2">Daily use</h5>
 <div class="badge">WordPress (+ PHP)
 </div>
 <div class="badge">Adobe CS
 </div>
 <div class="badge">HTML & CSS
 </div>
-<h5 class="px-1">Occasional use</h5>
+<h5 class="px-1 mb-2">Occasional use</h5>
 <div class="badge">Visual Studio
 </div>
 <div class="badge">GIT
@@ -1221,7 +550,7 @@ header {
 
  <div class="row no-gutters m-0 p-0 w-100">
 <div class="col-12 col-md-5">
- <div class="pas mas">
+ <div class="p-4">
     <h3>MUSIC with GhostFood.uk</h3>
 
 <p class="lead">I created a Music section on my site featuring a customised video 'jukebox' allowing randomised play of YouTube playlists I created and update along with my collection of Spotify playlists and lists of favourite tracks across a range of categories.</p>
@@ -1253,7 +582,7 @@ header {
 
  <div class="row no-gutters m-0 p-0 w-100">
 <div class="col-12 col-md-5">
- <div class="pas mas">
+ <div class="p-4">
     <h3>Ultramix</h3>
 
 <p class="lead">An extremely ambitious multimedia project I have been working on since 2004, providing a series of DJ mixes for each year from 1990 to 2009 along with a lavish website providing details on each mix.</p>
@@ -1295,7 +624,7 @@ header {
 
  <div class="row no-gutters m-0 p-0 w-100">
 <div class="col-12 col-md-5">
- <div class="pas mas">
+ <div class="p-4">
     <h3>Freaky Trigger</h3>
 
 <p class="lead">I created and maintain a responsive WordPress theme for this popular pop culure blog which has been active since the turn of the millennium.</p>
@@ -1335,7 +664,7 @@ header {
 
 <div class="col col-xs-12 col-sm-6 col-md-4 col-lg-3 mvm d-flex align-items-stretch">
  <div class="box m-0 p-0 d-flex align-items-stretch w-100 flex-column">
-  <div class="pas mas">
+  <div class="p-4">
 <a target="_blank" href="https://www.flickr.com/photos/stevem78/28259403018/in/album-72057594114617917/">
 <div class="item-image-full rounded-sm bg-arrive bg-42"></div>
 </a><h3>Business beermats / Commerce coasters</h3>
@@ -1348,7 +677,7 @@ header {
 
 <div class="col col-xs-12 col-sm-6 col-md-4 col-lg-3 mvm d-flex align-items-stretch">
  <div class="box m-0 p-0 d-flex align-items-stretch w-100 flex-column">
-  <div class="pas mas">
+  <div class="p-4">
 <a href="https://www.iconfinder.com/iconsets/bebreezee-weather-symbols">
 <div class="item-image-full rounded-sm bg-arrive bg-38"></div>
 </a><h3>BeBreeZee weather icons</h3>
@@ -1361,7 +690,7 @@ header {
 
 <div class="col col-xs-12 col-sm-6 col-md-4 col-lg-3 mvm d-flex align-items-stretch">
  <div class="box m-0 p-0 d-flex align-items-stretch w-100 flex-column">
-  <div class="pas mas">
+  <div class="p-4">
 <a target="_blank" href="https://www.flickr.com/photos/stevem78/8422054840/in/album-72057594114617917/">
 <div class="item-image-full rounded-sm bg-arrive bg-25"></div>
 </a><h3>Walter</h3>
@@ -1375,7 +704,7 @@ header {
 
 <div class="col col-xs-12 col-sm-6 col-md-4 col-lg-3 mvm d-flex align-items-stretch">
  <div class="box m-0 p-0 d-flex align-items-stretch w-100 flex-column">
-  <div class="pas mas">
+  <div class="p-4">
 <a target="_blank" href="https://www.flickr.com/photos/stevem78/2823299438/in/album-72057594114617917/">
 <div class="item-image-full rounded-sm bg-arrive bg-22"></div>
 </a><h3>PieChArt 1</h3>
@@ -1389,7 +718,7 @@ header {
 
 <div class="col col-xs-12 col-sm-6 col-md-4 col-lg-3 mvm d-flex align-items-stretch">
  <div class="box m-0 p-0 d-flex align-items-stretch w-100 flex-column">
-  <div class="pas mas">
+  <div class="p-4">
 <a target="_blank" href="https://www.flickr.com/photos/stevem78/6269349902/in/album-72057594114617917/">
 <div class="item-image-full rounded-sm bg-arrive bg-20"></div>
 </a><h3>Abominotions</h3>
@@ -1406,7 +735,7 @@ Illustrator
 
 <div class="col col-xs-12 col-sm-6 col-md-4 col-lg-3 mvm d-flex align-items-stretch">
  <div class="box m-0 p-0 d-flex align-items-stretch w-100 flex-column">
-  <div class="pas mas">
+  <div class="p-4">
 <a target="_blank" href="https://www.flickr.com/photos/stevem78/5410869926/in/album-72057594114617917/">
 <div class="item-image-full rounded-sm bg-arrive bg-18"></div>
 </a><h3>Self portrait</h3>
@@ -1420,7 +749,7 @@ Illustrator
 
 <div class="col col-xs-12 col-sm-6 col-md-4 col-lg-3 mvm d-flex align-items-stretch">
  <div class="box m-0 p-0 d-flex align-items-stretch w-100 flex-column">
-  <div class="pas mas">
+  <div class="p-4">
 <a target="_blank" href="https://www.flickr.com/photos/stevem78/5782516020/in/album-72057594114617917/">
 <div class="item-image-full rounded-sm bg-arrive bg-15"></div>
 </a><h3>Mind yourself</h3>
@@ -1436,7 +765,7 @@ Illustrator
 
 <div class="col col-xs-12 col-sm-6 col-md-4 col-lg-3 mvm d-flex align-items-stretch">
  <div class="box m-0 p-0 d-flex align-items-stretch w-100 flex-column">
-  <div class="pas mas">
+  <div class="p-4">
 <a target="_blank" href="https://www.flickr.com/photos/stevem78/5507107288/in/album-72057594114617917/">
 <div class="item-image-full rounded-sm bg-arrive bg-11"></div>
 </a><h3>Ultramix promotional artwork</h3>
@@ -1450,7 +779,7 @@ Illustrator
 
 <div class="col col-xs-12 col-sm-6 col-md-4 col-lg-3 mvm d-flex align-items-stretch">
  <div class="box m-0 p-0 d-flex align-items-stretch w-100 flex-column">
-  <div class="pas mas">
+  <div class="p-4">
 <a target="_blank" href="https://www.flickr.com/photos/stevem78/5737962257/in/album-72057594114617917/">
 <div class="item-image-full rounded-sm bg-arrive bg-14"></div>
 </a><h3>Let's have an adventure</h3>
@@ -1466,7 +795,7 @@ Illustrator
 
 <div class="col col-xs-12 col-sm-6 col-md-4 col-lg-3 mvm d-flex align-items-stretch">
  <div class="box m-0 p-0 d-flex align-items-stretch w-100 flex-column">
-  <div class="pas mas">
+  <div class="p-4">
 <a target="_blank" href="https://www.flickr.com/photos/stevem78/3490066368/in/album-72057594114617917/">
 <div class="item-image-full rounded-sm bg-arrive bg-09"></div>
 </a><h3>Experimental poster designs</h3>
@@ -1479,7 +808,7 @@ Illustrator
 
 <div class="col col-xs-12 col-sm-6 col-md-4 col-lg-3 mvm d-flex align-items-stretch">
  <div class="box m-0 p-0 d-flex align-items-stretch w-100 flex-column">
-  <div class="pas mas">
+  <div class="p-4">
 <a target="_blank" href="https://www.flickr.com/photos/stevem78/6036467255/in/album-72057594114617917/">
 <div class="item-image-full rounded-sm bg-arrive bg-10"></div>
 </a><h3>Typeface concept</h3>
@@ -1495,7 +824,7 @@ Illustrator
 
 <div class="col col-xs-12 col-sm-6 col-md-4 col-lg-3 mvm d-flex align-items-stretch">
  <div class="box m-0 p-0 d-flex align-items-stretch w-100 flex-column">
-  <div class="pas mas">
+  <div class="p-4">
 <a target="_blank" href="https://www.flickr.com/photos/stevem78/5339787249/in/album-72057594114617917/">
 <div class="item-image-full rounded-sm bg-arrive bg-08"></div>
 </a><h3>Blood on the dancefloor</h3>
@@ -1509,7 +838,7 @@ Illustrator
 
 <div class="col col-xs-12 col-sm-6 col-md-4 col-lg-3 mvm d-flex align-items-stretch">
  <div class="box m-0 p-0 d-flex align-items-stretch w-100 flex-column">
-  <div class="pas mas">
+  <div class="p-4">
 <a target="_blank" href="https://www.flickr.com/photos/stevem78/5312580723/in/album-72057594114617917/">
 <div class="item-image-full rounded-sm bg-arrive bg-07"></div>
 </a><h3>Ghost Food promotional artwork</h3>
@@ -1895,7 +1224,7 @@ Illustrator
 <footer>
 <div class="container">
 <div class="col py-4">
-<a href="https://ghostfood.uk"><img class="swing" src="/img/icon-ghostfood.png"></a><br>
+<a href="https://ghostfood.uk"><img class="swing" src="../img/icon-ghostfood.png"></a><br>
 <small>© Ghost Food Productions</small>
 </div>
 </div><!-- closes container -->

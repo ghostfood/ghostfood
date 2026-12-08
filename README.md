@@ -4,7 +4,7 @@
 
 Use Node.js 22.12.0 or newer and install the locked dependencies with `npm ci`.
 Run `npm run build` before deploying. Its post-build check verifies that the
-music, design and ultramix pages in `dist` match their public source files and
+music, music videos, music playlists, design and ultramix pages in `dist` match their public source files and
 that the shared footer logo is present. It does not start an HTTP server.
 Run `npm run check:routes` separately to check section URLs and the logo using
 Astro's production preview. A mismatch or failed request makes that check fail.
@@ -15,13 +15,31 @@ After deploying, check the actual host too:
 npm run check:routes -- https://ghostfood.uk
 ```
 
-This checks `/music`, `/design` and `/ultramix`, with and without trailing
+This checks `/music`, `/music/videos`, `/music/playlists`, `/design` and `/ultramix`, with and without trailing
 slashes and with `/index.html`, against the local source files. Run it from
 the same revision that was deployed: undeployed edits will cause a mismatch.
 It follows HTTP redirects but does not execute JavaScript or test PHP. Check
 the pages in a browser as well, including assets and interactive features.
 If the host deploys a previously built artifact rather than running
 `npm run build`, make sure this check runs in the build pipeline before upload.
+
+## Design and Music headers
+
+The shared header markup and section-specific content are defined in
+`scripts/section-header.mjs`. Edit that module rather than the generated
+header between the markers in the section pages. The header is
+regenerated in the Design, Music, Music videos and Music playlists static pages
+by `npm run dev` and `npm run build`; run
+`npm run generate:section-headers` to update them without starting either.
+The generated HTML also works when the pages are opened directly from disk.
+The Music videos and playlists pages use the Music icon and linked title
+without the menu. Music headers use `public/css/music-section-header.css`.
+The Design and Music headers use `public/img/icon-ghostfood-design.png` and
+`public/img/icon-ghostfood-music.png` respectively when those files exist;
+until then they use `public/img/icon-ghostfood.png`. Add the PNG files and
+regenerate the headers to switch icons. `icon-ghostfood-statjam.png` is
+reserved for a future Statjam header; the current Statjam pages do not use
+this module.
 
 ## Homepage cards
 

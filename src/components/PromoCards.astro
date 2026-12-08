@@ -159,14 +159,9 @@ const { images } = Astro.props;
     }
   }
 
-  @media (max-width: 900px) {
+  @media (width < 900px) {
     .promo-cards {
-      flex-basis: auto;
-      width: min(100%, 32rem);
-    }
-
-    .promo-reel {
-      aspect-ratio: 1.6;
+      display: none;
     }
   }
 

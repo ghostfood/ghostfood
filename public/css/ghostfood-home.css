@@ -945,14 +945,21 @@ table.dataTable thead .sorting_desc:after {
 
 
 @media screen and (min-width: 480px) {
+ul {
+  width: 50%;
+  min-width: 40px;
+}
+}
+
+@media screen and (min-width: 480px) {
 
 .item-image {
   float:right;
   width:50%;
 }
 
-h3.icon-spotify, ul {
-  width:49%;
+h3.icon-spotify {
+  width:50%;
 }
 
 .item-image-lg  {

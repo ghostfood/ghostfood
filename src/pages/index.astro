@@ -293,6 +293,16 @@ padding: .25rem .75rem;
     content: '';
     border-radius: 100%;
 }
+@media (width < 1200px) {
+  .navigation li {
+    width: 16px;
+    height: 16px;
+  }
+  .navigation li a.active::after {
+    width: 10px;
+    height: 10px;
+  }
+}
 .img-wrapper {
   height:100%;
   width:100%;
@@ -351,7 +361,7 @@ padding: .25rem .75rem;
     <div>
 
     	<div class="promotion" id="section1"> 
-        <div class="position-absolute img-wrapper" style="background-image: url(img/bg-ghostfoodformat.jpg);filter:saturate(2.5);transform:scale(1);"></div>
+        <div class="position-absolute img-wrapper" style="background-image: url(img/bg-ghostfoodformat.jpg);filter:contrast(1.5);transform:scale(1);background-position:80%;"></div>
         <div class="shade"></div>
         <div class="promo-detail cycle-overlay">
           <div class="promo-text">
@@ -363,7 +373,7 @@ padding: .25rem .75rem;
       </div>
     </div>
     <div class="promotion" id="section2"> 
-      <div class="position-absolute img-wrapper" style="background-image: url('https://statjam.org/img/backgrounds/ataglance-home-banner.svg')"></div>
+      <div class="position-absolute img-wrapper" style="background-image: url('https://statjam.org/img/backgrounds/ataglance-home-banner.svg');filter:blur(2px)"></div>
       <div class="shade"></div>
       <div class="promo-detail cycle-overlay">
         <div class="promo-text">
@@ -378,7 +388,7 @@ padding: .25rem .75rem;
       </div>
     </div>
     <div class="promotion" id="section3">
-      <div class="position-absolute img-wrapper" style="background-image: url('/img/design/escherelative3.svg');"></div>
+      <div class="position-absolute img-wrapper" style="background-image: url('/img/design/escherelative3.svg')"></div>
       <div class="shade"></div>
       <div class="promo-detail cycle-overlay">
         <div class="promo-text">
@@ -530,6 +540,10 @@ padding: .25rem .75rem;
 
         const cards = section.querySelector('.promo-cards');
         if (cards) {
+          if (!cards.getClientRects().length) {
+            section.classList.remove('cards-revealed', 'reels-spinning');
+            return;
+          }
           const cardBounds = cards.getBoundingClientRect();
           const cardsVisible = cardBounds.top < window.innerHeight && cardBounds.bottom > 0;
           const visibleCardHeight = Math.max(0, Math.min(cardBounds.bottom, window.innerHeight) - Math.max(cardBounds.top, 0));

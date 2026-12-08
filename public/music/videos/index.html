@@ -8,22 +8,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Music Videos with Ghost Food</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
-<link rel="stylesheet" href="../../css/ghostfood-2018.css" />
+<link rel="stylesheet" href="../../css/ghostfood.css" />
 <link rel="stylesheet" href="../../css/ghostfood-music-2018.css" />
-<link rel="stylesheet" href="../../css/mod-clearfix.css" />
+<link rel="stylesheet" href="../../css/music-section-header.css" />
 <link href="https://fonts.googleapis.com/css?family=Barlow+Condensed:100,400,700,900|Roboto:300,400,700|Roboto+Condensed:400,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900" rel="stylesheet">
 <style type="text/css">
-
-.screen-hue-emerlite {
-	background-color: rgba(40, 180, 220, 0.5);
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index:-1;
-}
 
 span.small {
     font-size: 12.5px;
@@ -101,31 +91,38 @@ h5 {
 
 </style>
 </head>
-<body class="banner-music-home">
-<div class="screen-hue-emerlite grad-emer"></div>
-<div class="container container-xl clearfix">
-<div class="row d-flex flex-row align-items-stretch">
-<div class="col-12 align-center d-flex align-items-stretch">
-    <div class="w-100 m-0 p-2">
-        <div class="d-inline-flex align-items-center align-center-then-left p-1">
-        <a href="https://ghostfood.uk" class="d-flex align-items-center me-2"><img src="/img/icon-ghostfood.png" class="swing" height="24" width="24"></a>
-        <p class="m-0 p-0"><a href="/music">MUSIC</a></p>
-        </div>  
-        <div class="d-flex flex-column">
-                <h1 id="videos" class="display-5 m-0 p-0 m-1 px-1">VIDEO Playlists</h1>
-            </div>
+<body class="banner-music-home music-background-gradients">
+<header class="header-lg w-100 music-section-header">
+  <div class="container">
+    <div class="row">
+<!-- Shared section header: start -->
+<div class="col header-details">
+  <div class="text-uppercase d-flex align-items-center">
+    <a href="/index.html" class="header-home-link text-dark fw-bold d-flex align-items-center"><img src="../../img/icon-ghostfood.png" alt="" class="me-1"><span>ghostfood.uk</span></a><span class="text-muted"><span class="mx-1">/</span><a href="/music">Music</a></span>
+  </div>
+</div>
+<!-- Shared section header: end -->
     </div>
-</div>
-</div>
-</div>  
+  </div>
+</header>
 <div class="container container-xl">
+<div class="row">
+<div class="col-xs-12 align-center-then-left pb-3">
+    <h1 id="videos" class="music-page-title">VIDEOS</h1>
+</div>
+</div>
 <div class="d-flex flex-wrap gap-2 justify-content-center py-2">
+    <div class="container container-xl">
+<div class="row">
+    <div class="col-xs-12 align-center-then-left">
     <div class="d-inline-flex align-items-center small text-muted me-2 pb-1">Jump to</div>
 <a href="#21st-century-playlists-on-youtube" class="cta">21st century playlists</a>
 <a href="#90s-playlists-on-youtube" class="cta">90s playlists</a>
 <a href="#80s-and-90s-favourite-hits-playlists-on-youtube" class="cta">80s and 90s Favourite Hits</a>
 <a href="#80s-playlists-on-youtube" class="cta">80s playlists</a>
 <a href="#more-90s-ok-then" class="cta">More 90s</a>
+</div>
+</div>
 </div>
 </div>
 <div class="align-center d-flex align-items-center align-items-stretch shade-50">
@@ -189,8 +186,8 @@ h5 {
 </div><!-- col -->
 </div><!-- row -->
 </div><!-- con -->
-<section class="w-100 clearfix shade-66 jukebox">
-<div class="shade-90 width-100">
+<section class="w-100 jukebox">
+<div class="shade-50 width-100">
 <div class="d-flex align-center p-0">
         <div class="flex-grow-1 p-0">
             <iframe id="player" width="100%" allow="autoplay" allowfullscreen>
@@ -221,7 +218,7 @@ h5 {
 <div class="container container-xl">
 <div class="row">
     <div class="col-12 py-3">
-<section class="w-100 clearfix shade-33 pt-4">
+<section class="w-100 shade-33 pt-4">
 <div class="align-center width-100 p-3 mb-1">
     <h4 id="21st-century-playlists-on-youtube" class="my-3 fs-4 py-3">21st century playlists on YouTube</h4>
     <div class="row">
@@ -397,7 +394,7 @@ h5 {
 </div>
 </div>
 <footer class="shade-50">
-<a href="https://ghostfood.uk"><img src="/img/icon-ghostfood.png" class="swing"></a><br/>
+<a href="https://ghostfood.uk"><img src="../../img/icon-ghostfood.png" class="swing"></a><br/>
    <span class="small">  
 © Ghost Food Productions
    </span>

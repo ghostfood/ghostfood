@@ -1,7 +1,7 @@
 /***TABLE***/
 
 table.dataTable{
-  width:100%;
+  width:100% !important;
   margin:0 auto;
   clear:both;
   border-collapse:separate;

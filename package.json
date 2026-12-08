@@ -6,12 +6,13 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "predev": "node scripts/generate-face-images.mjs",
+    "predev": "node scripts/generate-face-images.mjs && npm run generate:section-headers",
     "dev": "astro dev",
-    "prebuild": "node scripts/generate-face-images.mjs",
+    "prebuild": "node scripts/generate-face-images.mjs && npm run generate:section-headers",
     "build": "astro build",
     "postbuild": "node scripts/check-section-pages.mjs --build-only",
     "check:routes": "node scripts/check-section-pages.mjs",
+    "generate:section-headers": "node scripts/generate-section-headers.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

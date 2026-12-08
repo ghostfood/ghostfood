@@ -42,6 +42,7 @@ The first three slots form the top row and the last three the bottom row.
 Each column shows one slot at a time: columns 1 and 3 switch from top to
 bottom, while column 2 switches from bottom to top when the grid enters view.
 With reduced motion enabled, the final slots are shown immediately.
+The card grids are hidden when the viewport is narrower than 900px.
 On each slide, cards 1, 3 and 5 have coloured backgrounds set in
 `src/components/PromoCards.astro`.
 

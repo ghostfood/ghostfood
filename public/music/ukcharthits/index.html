@@ -21,7 +21,6 @@
     padding: 1px 4px;
     color: rgba(255,255,255,.66);
     min-width: 60px;
-    border: 1px solid rgba(0,0,0,.5) !important;
 }
 .table.dataTable>tbody>tr>td > div {
     line-height: 1.3;
@@ -67,7 +66,8 @@ section h3 {
 .table>tbody>tr>td, 
 .table>tfoot>tr>td {
     padding: 2px 4px !important;
-    align-content: center;
+    vertical-align: top;
+    align-content: start;
 }
 .table>thead>tr>th div {
   line-height: 1.3 !important;
@@ -111,7 +111,7 @@ td p {
     <label for="show-menu" class="show-menu ms-auto me-0"></label>
     <input type="checkbox" id="show-menu" aria-label="Show music menu">
     <ul id="menu">
-      <li><a href="/music/faves/artists/">Artists</a></li>
+      <li><a href="/music/artists/">Artists</a></li>
       <li><a href="/music/faves/">Faves</a></li>
       <li><a href="/music/tracks/">Tracks</a></li>
       <li><a href="/music/videos/">Videos</a></li>
@@ -127,7 +127,7 @@ td p {
 <div class="col-12 align-center-then-left">
 <h1 class="music-page-title">UK Chart hits<br/>1952-2019</h1>
 <!-- <h2 class="caps-off pvm">Playlists year by year</h2> -->
-<p class="lead width-100-then-50 my-4 pb-4">Based on data presented on Statjam.org's <a href="http://statjam.org/hits">At A Glance: UK Chart Hits</a>. Playlists are ordered by the week chronologically and then by the position the release entered at (in ascending order e.g. from #1 to/up to #100) within the chart that week.</p>
+<p class="lead width-100-then-50 my-4 pax pb-4">Based on data presented on Statjam.org's <a href="http://statjam.org/hits">At A Glance: UK Chart Hits</a>. Playlists are ordered by the week chronologically and then by the position the release entered at (in ascending order e.g. from #1 to/up to #100) within the chart that week.</p>
 </div>
 <div class="col-12">
   <div class="row">
@@ -1409,7 +1409,6 @@ The chart is expanded to a Top 75 from May 1978 onwards, resulting in a higher t
 <!-- popper required to enable randomised first slide -->
 <script src="../../js/functions-general.js"></script>
 <script src='../../js/jquery.dataTables.min.js'></script>
-<script src="https://cdn.datatables.net/v/dt/dt-3.0.0/datatables.min.js" ></script>
 
 <!-- enables table with pagination, sorting and filtering -->
 <script src="../../js/table-sort-numeric.js"></script>
@@ -1418,7 +1417,20 @@ The chart is expanded to a Top 75 from May 1978 onwards, resulting in a higher t
 
 $('#ukcharthits').dataTable({
     "dom": '<<t>>',
-    "order": [[0, "asc"]],
+    "order": [[0, "desc"]],
+    "columnDefs": [{
+      "targets": [7, 8, 11],
+      "type": "num",
+      "render": function (data, type) {
+        if (type !== 'sort' && type !== 'type') return data;
+        const value = data.trim();
+        if (value === '' || value === 'TBC') return -Infinity;
+        if (!/^[\d,]+[+*]?$/.test(value)) {
+          throw new Error('Unexpected UK chart hits numeric value: ' + value);
+        }
+        return Number(value.replace(/[,+*]/g, ''));
+      }
+    }],
 "iDisplayLength": 70,
 "aoColumns": [
 null,

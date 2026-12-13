@@ -41,7 +41,9 @@ test('added playlist details match local track counts and earliest recorded date
 
 test('all playlist buttons appear beneath their titles, with unavailable links disabled', async () => {
   const html = await readFile(new URL('../public/music/tracks/index.html', import.meta.url), 'utf8');
-  assert.match(html, /#playlists-index tbody td:nth-child\(2\) > \.align-left\s*\{\s*display:\s*flex;\s*float:\s*none;\s*width:\s*100%;\s*\}/);
+  const css = await readFile(new URL('../public/css/mod-data-table.css', import.meta.url), 'utf8');
+  assert.match(html, /#playlists-index tbody td:nth-child\(2\) > \.align-left\s*\{\s*width:\s*100%;\s*\}/);
+  assert.match(css, /:where\(\.tracks-page\) #playlists-index tbody td:nth-child\(2\) > \.align-left\s*\{\s*display:\s*flex;\s*float:\s*none;\s*\}/);
   assert.match(html, /href="\.\.\/\.\.\/css\/ghostfood-music\.css"/);
   const table = html.match(/<table id="playlists-index"[\s\S]*?<\/table>/)?.[0];
   assert.ok(table);

@@ -160,7 +160,7 @@ word-break: break-word;
 }
 
 
-a.btn.icon-apple-music, a.btn.icon-spotify  {
+a.btn.icon-apple-music, a.btn.icon-spotify {
   background-position: 95% 50%;
   background-size: 16px;
   background-image: url(../img/music/icon-apple-music.png);
@@ -170,6 +170,18 @@ a.btn.icon-apple-music, a.btn.icon-spotify  {
 
 a.btn.icon-spotify {
   background-image: url(../img/music/icon-spotify.png);
+}
+
+a.btn.btn-max.icon-youtube {
+  position: relative;
+  text-align: left;
+}
+
+a.btn.btn-max.icon-youtube > .youtube-video {
+  position: absolute;
+  right: calc(5% + 22px);
+  top: calc(50% - 8px);
+  z-index: 0;
 }
 
 
@@ -1212,11 +1224,12 @@ span.small {
 #background9099,
 #background0009,
 #background1019,
-#background2029 {
+#background2029,
+#background5219 {
   /* image is selected randomly from inline array */
   background-size: 100%;
   background-attachment: fixed;
-  background-position: center center;
+  background-position: center top;
 }
 .banner-music-9599 {
   background-image: url(../img/music/faces/face-chemicalbrothers.jpg);
@@ -2130,10 +2143,17 @@ ol > li.rank-down > .visually-hidden {
     .banner-music-0509,
     .banner-music-0009,
     .banner-music-1014,
-    .banner-music-1519 {
+    .banner-music-1519,
+    #background7079, 
+    #background8084,
+    #background8089,
+    #background9099,
+    #background0009,
+    #background1019,
+    #background2029,
+    #background5219 {
       background-size: cover;
-      background-position: center;
+      background-position: center center;
     }
-
 
   }

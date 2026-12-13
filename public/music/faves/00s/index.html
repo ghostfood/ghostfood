@@ -35,7 +35,7 @@
     <label for="show-menu" class="show-menu ms-auto me-0"></label>
     <input type="checkbox" id="show-menu" aria-label="Show music menu">
     <ul id="menu">
-      <li><a href="/music/faves/artists/">Artists</a></li>
+      <li><a href="/music/artists/">Artists</a></li>
       <li><a href="/music/faves/">Faves</a></li>
       <li><a href="/music/tracks/">Tracks</a></li>
       <li><a href="/music/videos/">Videos</a></li>
@@ -1317,17 +1317,16 @@
             </div>
             <div class="tab-pane" id="categories">
               <div class="row">
-                <div class="width-100 align-center pvm mb-4 view-sm">
-                  <div class="mas align-center d-flex align-items-center">
-                    <span class="sublabel align-left mas small">Jump to list</span>
-                    <a href="#instrumentals" class="hyperblock small hide-sm">Instrumentals</a>
-                    <a href="#nonsingles" class="hyperblock small">Non-Singles</a>
-                    <a href="#nonhits" class="hyperblock small">Non-Hits</a>
-                    <a href="#hits" class="hyperblock small">Hits</a>
-                  </div>
-                </div>
-                <div class="col-12">
+                <div class="col-12 col-xl-9 m-auto w-100">
                   <p class="align-center mb-4 text-center m-auto">These lists were compiled in late 2009.</p>
+                  <div class="width-100 view-sm">
+                    <div class="my-4 px-4 align-center">
+                      <a href="#nonsingles" class="hyperblock text-sm mx-2">Non-Singles</a>
+                      <a href="#nonhits" class="hyperblock text-sm mx-2">Non-Hits</a>
+                      <a href="#hits" class="hyperblock text-sm mx-2">Hits</a>
+                      <a href="#remixes" class="hyperblock text-sm">Remixes</a>
+                    </div>
+                  </div>
                 </div>
                 <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
                   <div class="box box-dark rounded-sm" id="instrumentals">
@@ -1335,11 +1334,11 @@
                     <p class="text-center">To be eligible the track must not contain significant non-repeating vocals
                       and have been released between 2000 and 2009.</p><a
                       href="https://music.apple.com/gb/playlist/100-favourite-instrumentals-2000-09/pl.u-yZyV9emF656ML"
-                      class="btn width-100 mvm align-center" aria-label="Open in Apple Music">Open in Apple Music</a> <a
+                      class="btn btn-max w-100 mt-2 icon-apple-music pe-5" aria-label="Open in Apple Music">Open in Apple Music</a> <a
                       href="https://open.spotify.com/user/stevem78/playlist/1gAoskR9COKtKjc6C9tSDg"
-                      class="btn width-100 mvm align-center" aria-label="Open in Spotify">Open in Spotify</a>
+                      class="btn btn-max w-100 mt-2 icon-spotify pe-5" aria-label="Open in Spotify">Open in Spotify</a>
                     <a href="https://www.youtube.com/watch?v=CJQ2jKvPjHI&list=PL4EF2B0D0D40D502A"
-                      class="btn btn-sm width-100">Launch YouTube playlist</a>
+                      class="btn btn-max w-100 mt-2 icon-youtube pe-5">Launch on YouTube<span class="youtube-video" aria-hidden="true"></span></a>
                     <ol>
                       <li><span>Out There</span> Studio</li>
                       <li><span>Carnaval</span> Archigram</li>
@@ -1445,17 +1444,17 @@
                   </div>
                 </div>
                 <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
-                  <div id="1997" class="box box-dark rounded-sm" id="nonsingles">
-                    <h3 class="align-center mb-2">Non-Singles</h3>
+                  <div id="1997" class="box box-dark rounded-sm">
+                    <h3 id="nonsingles" class="align-center mb-2">Non-Singles</h3>
                     <p class="text-center">To be eligible the track must not have been released as an 'A' side single
                       (unless the album version is significantly longer) in the UK between January 2000 and December
                       2009 (Source: Discogs.com).</p>
                     <a href="https://music.apple.com/gb/playlist/100-favourite-non-singles-2000-09/pl.u-55D6LM3U1W1qA"
-                      class="btn width-100 mvm align-center" aria-label="Open in Apple Music">Open in Apple Music</a>
+                      class="btn btn-max w-100 mt-2 icon-apple-music pe-5" aria-label="Open in Apple Music">Open in Apple Music</a>
                     <a href="https://open.spotify.com/user/stevem78/playlist/51X0WLmp3wxMTOqByrR0qF"
-                      class="btn width-100 mvm align-center" aria-label="Open in Spotify">Open in Spotify</a>
+                      class="btn btn-max w-100 mt-2 icon-spotify pe-5" aria-label="Open in Spotify">Open in Spotify</a>
                     <a href="https://www.youtube.com/watch?v=PVPy3w4opK0&list=PL832B838CD69599A6"
-                      class="btn btn-sm width-100">Launch YouTube playlist</a>
+                      class="btn btn-max w-100 mt-2 icon-youtube pe-5">Launch on YouTube<span class="youtube-video" aria-hidden="true"></span></a>
                     <ol>
                       <li><span>No Comply</span> Studio</li>
                       <li><span>Black Cat</span> Broadcast</li>
@@ -1566,11 +1565,11 @@
                     <p class="text-center">To be eligible the track must have been an official remix or unofficial edit
                       of a single released between 2000 and 2009.</p>
                     <a href="https://music.apple.com/gb/playlist/100-favourite-remixes-edits-2000-09/pl.u-4JomVvDuy7ygq"
-                      class="btn width-100 mvm align-center" aria-label="Open in Apple Music">Open in Apple Music</a>
+                      class="btn btn-max w-100 mt-2 icon-apple-music pe-5" aria-label="Open in Apple Music">Open in Apple Music</a>
                     <a href="https://open.spotify.com/user/stevem78/playlist/0J06wkBCe676bEociGE8Cl"
-                      class="btn width-100 mvm align-center" aria-label="Open in Spotify">Open in Spotify</a>
+                      class="btn btn-max w-100 mt-2 icon-spotify pe-5" aria-label="Open in Spotify">Open in Spotify</a>
                     <a href="https://www.youtube.com/watch?v=Fn8SaL0JM2Y&list=PL233A01096F7773B2"
-                      class="btn btn-sm width-100">Launch YouTube playlist</a>
+                      class="btn btn-max w-100 mt-2 icon-youtube pe-5">Launch on YouTube<span class="youtube-video" aria-hidden="true"></span></a>
                     <ol>
                       <li><span>45:33</span> LCD Soundsystem</li>
                       <li><span>Don't Let Stars Keep Us Tangled Up - Ewan Pearson's Objects In Space Remix</span> Cortney
@@ -1687,11 +1686,11 @@
                     <p class="text-center">To be eligible the track must have been an A-side, B-side or EP track
                       released in the UK that failed to enter the Top 40 of the singles chart.</p>
                     <a href="https://music.apple.com/gb/playlist/100-favourite-non-hit-singles-2000-09/pl.u-yZyV9KlF656ML"
-                      class="btn width-100 mvm align-center" aria-label="Open in Apple Music">Open in Apple Music</a>
+                      class="btn btn-max w-100 mt-2 icon-apple-music pe-5" aria-label="Open in Apple Music">Open in Apple Music</a>
                     <a href="https://open.spotify.com/user/stevem78/playlist/52G7duBBVvW2MgGIEUhfYU"
-                      class="btn width-100 mvm align-center" aria-label="Open in Spotify">Open in Spotify</a>
+                      class="btn btn-max w-100 mt-2 icon-spotify pe-5" aria-label="Open in Spotify">Open in Spotify</a>
                     <a href="https://www.youtube.com/watch?v=pAyqR_iHGpE&list=PLBF9F550483A7D3CB"
-                      class="btn btn-sm width-100">Launch YouTube playlist</a>
+                      class="btn btn-max w-100 mt-2 icon-youtube pe-5">Launch on YouTube<span class="youtube-video" aria-hidden="true"></span></a>
                     <ol>
                       <li><span>Heartbeats</span> The Knife</li>
                       <li><span>B.O.B. (Bombs Over Baghdad)</span> Outkast</li>
@@ -1802,13 +1801,11 @@
                     <p class="text-center">To be eligible the track must have peaked within the Top 40 of the UK singles
                       chart between 2000 and 2009.</p>
                     <a href="https://music.apple.com/gb/playlist/100-favourite-hits-2000-2009-reloaded/pl.u-qxyld3JTJqJZo"
-                      class="btn width-100 mvm align-center" aria-label="Open in Apple Music">Open in Apple Music
-                    </a>
+                      class="btn btn-max w-100 mt-2 icon-apple-music pe-5" aria-label="Open in Apple Music">Open in Apple Music</a>
                     <a href="https://open.spotify.com/user/stevem78/playlist/58DJCwfTFo94Gr2o0LXc8D"
-                      class="btn width-100 mvm align-center" aria-label="Open in Spotify">Open in Spotify
-                    </a>
+                      class="btn btn-max w-100 mt-2 icon-spotify pe-5" aria-label="Open in Spotify">Open in Spotify</a>
                     <a href="https://www.youtube.com/watch?v=ykW4rtW2eu0&list=PL8F6FF0A008FC0C18"
-                      class="btn btn-sm width-100">Launch YouTube playlist</a>
+                      class="btn btn-max w-100 mt-2 icon-youtube pe-5">Launch on YouTube<span class="youtube-video" aria-hidden="true"></span></a>
                     <ol>
                       <li><span>I Luv U</span> Dizzee Rascal</li>
                       <li><span>Crazy In Love</span> Beyoncé, Jay Z</li>
@@ -1927,11 +1924,10 @@
                   <div class="box box-dark rounded-sm">
                     <h3 class="align-center mb-2">2009</h3>
                     <a target="_blank"
-                      href="https://open.spotify.com/playlist/3X9ahX08OMUUVTkm3xQF1j?si=0e16657612d34c8d" aria-label="Open in Spotify">
-                      <div class="btn width-100 mvm align-center">Open in Spotify
-                      </div>
-                    </a>
-                    <ol>
+                      href="https://open.spotify.com/playlist/3X9ahX08OMUUVTkm3xQF1j?si=0e16657612d34c8d" aria-label="Open in Spotify" class="btn btn-max w-100 mt-2 icon-spotify pe-5">Open in Spotify</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-apple-music pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-youtube pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="YouTube playlist link not yet available">Open in YouTube<span class="youtube-video" aria-hidden="true"></span></a>
+<ol>
                       <li><span>Bad Romance</span> Lady Gaga</li>
                       <li><span>Work</span> Ciara, Missy Elliott</li>
                       <li><span>Jump In The Pool {2008}</span> Friendly Fires</li>
@@ -2039,11 +2035,10 @@
                   <div class="box box-dark rounded-sm">
                     <h3 class="align-center mb-2">2008</h3>
                     <a target="_blank"
-                      href="https://open.spotify.com/playlist/1sK0vQXBJCsuKodrbXqE3c?si=a64cfc42d6bf468c" aria-label="Open in Spotify">
-                      <div class="btn width-100 mvm align-center">Open in Spotify
-                      </div>
-                    </a>
-                    <ol>
+                      href="https://open.spotify.com/playlist/1sK0vQXBJCsuKodrbXqE3c?si=a64cfc42d6bf468c" aria-label="Open in Spotify" class="btn btn-max w-100 mt-2 icon-spotify pe-5">Open in Spotify</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-apple-music pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-youtube pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="YouTube playlist link not yet available">Open in YouTube<span class="youtube-video" aria-hidden="true"></span></a>
+<ol>
                       <li><span>Machine Gun</span> Portishead</li>
                       <li><span>Superstition {1972}</span> Stevie Wonder</li>
                       <li><span>Blind</span> Hercules & Love Affair, ANOHNI</li>
@@ -2152,11 +2147,10 @@
                   <div class="box box-dark rounded-sm">
                     <h3 class="align-center mb-2">2007</h3>
                     <a target="_blank"
-                      href="https://open.spotify.com/playlist/1rGkkZvg1TzsZ1uhIIjFzv?si=f15511eb59ed4268" aria-label="Open in Spotify">
-                      <div class="btn width-100 mvm align-center">Open in Spotify
-                      </div>
-                    </a>
-                    <ol>
+                      href="https://open.spotify.com/playlist/1rGkkZvg1TzsZ1uhIIjFzv?si=f15511eb59ed4268" aria-label="Open in Spotify" class="btn btn-max w-100 mt-2 icon-spotify pe-5">Open in Spotify</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-apple-music pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-youtube pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="YouTube playlist link not yet available">Open in YouTube<span class="youtube-video" aria-hidden="true"></span></a>
+<ol>
                       <li><span>Gimme More</span> Britney Spears</li>
                       <li><span>D.A.N.C.E.</span> Justice</li>
                       <li><span>With Every Heartbeat</span> Robyn, Kleerup</li>
@@ -2264,11 +2258,10 @@
                   <div class="box box-dark rounded-sm">
                     <h3 class="align-center mb-2">2006</h3>
                     <a target="_blank"
-                      href="https://open.spotify.com/playlist/5aQtOYhbSol6278vXDoKPH?si=d0233969c9df4d4d" aria-label="Open in Spotify">
-                      <div class="btn width-100 mvm align-center">Open in Spotify
-                      </div>
-                    </a>
-                    <ol>
+                      href="https://open.spotify.com/playlist/5aQtOYhbSol6278vXDoKPH?si=d0233969c9df4d4d" aria-label="Open in Spotify" class="btn btn-max w-100 mt-2 icon-spotify pe-5">Open in Spotify</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-apple-music pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-youtube pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="YouTube playlist link not yet available">Open in YouTube<span class="youtube-video" aria-hidden="true"></span></a>
+<ol>
                       <li><span>Stay Fly</span> Three 6 Mafia</li>
                       <li><span>Valentine</span> Delays</li>
                       <li><span>Boy From School</span> Hot Chip</li>
@@ -2376,11 +2369,10 @@
                   <div class="box box-dark rounded-sm">
                     <h3 class="align-center mb-2">2005</h3>
                     <a target="_blank"
-                      href="https://open.spotify.com/playlist/1yk2iwCx3JNgQke2Saj4UN?si=bb2031405d704b4b" aria-label="Open in Spotify">
-                      <div class="btn width-100 mvm align-center">Open in Spotify
-                      </div>
-                    </a>
-                    <ol>
+                      href="https://open.spotify.com/playlist/1yk2iwCx3JNgQke2Saj4UN?si=bb2031405d704b4b" aria-label="Open in Spotify" class="btn btn-max w-100 mt-2 icon-spotify pe-5">Open in Spotify</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-apple-music pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-youtube pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="YouTube playlist link not yet available">Open in YouTube<span class="youtube-video" aria-hidden="true"></span></a>
+<ol>
                       <li><span>La Ritournelle</span> Sébastien Tellier</li>
                       <li><span>Heartbeat {2004}</span> Annie</li>
                       <li><span>Avalon</span> Juliet</li>
@@ -2495,11 +2487,10 @@
                   <div class="box box-dark rounded-sm">
                     <h3 class="align-center mb-2">2004</h3>
                     <a target="_blank"
-                      href="https://open.spotify.com/playlist/324JCKhO8w5Usv9Dw8ER9l?si=0142d00d8e234ce1" aria-label="Open in Spotify">
-                      <div class="btn width-100 mvm align-center">Open in Spotify
-                      </div>
-                    </a>
-                    <ol>
+                      href="https://open.spotify.com/playlist/324JCKhO8w5Usv9Dw8ER9l?si=0142d00d8e234ce1" aria-label="Open in Spotify" class="btn btn-max w-100 mt-2 icon-spotify pe-5">Open in Spotify</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-apple-music pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-youtube pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="YouTube playlist link not yet available">Open in YouTube<span class="youtube-video" aria-hidden="true"></span></a>
+<ol>
                       <li><span>Good Luck {2003}</span> Basement Jaxx, Lisa Kekaula</li>
                       <li><span class="playlist-fail">About Love</span> Roy Davis Jr.</li>
                       <li><span>Ladyflash</span> The Go! Team</li>
@@ -2608,11 +2599,10 @@
                   <div class="box box-dark rounded-sm">
                     <h3 class="align-center mb-2">2003</h3>
                     <a target="_blank"
-                      href="https://open.spotify.com/playlist/34rO1JLwmOWGuETbcrzke1?si=9a17bba7d25841db" aria-label="Open in Spotify">
-                      <div class="btn width-100 mvm align-center">Open in Spotify
-                      </div>
-                    </a>
-                    <ol>
+                      href="https://open.spotify.com/playlist/34rO1JLwmOWGuETbcrzke1?si=9a17bba7d25841db" aria-label="Open in Spotify" class="btn btn-max w-100 mt-2 icon-spotify pe-5">Open in Spotify</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-apple-music pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-youtube pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="YouTube playlist link not yet available">Open in YouTube<span class="youtube-video" aria-hidden="true"></span></a>
+<ol>
                       <li><span>I Luv U {2002}</span> Dizzee Rascal</li>
                       <li><span>David</span> GusGus</li>
                       <li><span>Laura</span> The Scissor Sisters</li>
@@ -2719,11 +2709,10 @@
                 <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
                   <div class="box box-dark rounded-sm">
                     <h3 class="align-center mb-2">2002</h3><a target="_blank"
-                      href="https://open.spotify.com/playlist/6eDJbaq2aYEN59MQVeLMMt?si=aa14dc97ce6646d8" aria-label="Open in Spotify">
-                      <div class="btn width-100 mvm align-center">Open in Spotify
-                      </div>
-                    </a>
-                    <ol>
+                      href="https://open.spotify.com/playlist/6eDJbaq2aYEN59MQVeLMMt?si=aa14dc97ce6646d8" aria-label="Open in Spotify" class="btn btn-max w-100 mt-2 icon-spotify pe-5">Open in Spotify</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-apple-music pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-youtube pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="YouTube playlist link not yet available">Open in YouTube<span class="youtube-video" aria-hidden="true"></span></a>
+<ol>
                       <li><span>Work It</span>Missy Elliott</li>
                       <li><span>Addictive</span>Truth Hurts, Rakim</li>
                       <li><span>Machine Says Yes</span>FC Kahuna, Hafdis Huld</li>
@@ -2831,11 +2820,10 @@
                   <div class="box box-dark rounded-sm">
                     <h3 class="align-center mb-2">2001</h3>
                     <a target="_blank"
-                      href="https://open.spotify.com/playlist/3DoUhHZaPioxc2ZKh6Xo0Q?si=9cee3a17c5c54211" aria-label="Open in Spotify">
-                      <div class="btn width-100 mvm align-center">Open in Spotify
-                      </div>
-                    </a>
-                    <ol>
+                      href="https://open.spotify.com/playlist/3DoUhHZaPioxc2ZKh6Xo0Q?si=9cee3a17c5c54211" aria-label="Open in Spotify" class="btn btn-max w-100 mt-2 icon-spotify pe-5">Open in Spotify</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-apple-music pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-youtube pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="YouTube playlist link not yet available">Open in YouTube<span class="youtube-video" aria-hidden="true"></span></a>
+<ol>
                       <li><span>We Need A Resolution</span>Aaliyah, Timbaland</li>
                       <li><span>Pilots (On A Star)</span>Goldfrapp</li>
                       <li><span>Witness (1 Hope)</span>Roots Manuva</li>
@@ -2944,11 +2932,10 @@
                   <div class="box box-dark rounded-sm">
                     <h3 class="align-center mb-2">2000</h3>
                     <a target="_blank"
-                      href="https://open.spotify.com/playlist/4niBlAkfDeLQxN4JwnytN8?si=2b8fa65d20544dbd" aria-label="Open in Spotify">
-                      <div class="btn width-100 mvm align-center">Open in Spotify
-                      </div>
-                    </a>
-                    <ol>
+                      href="https://open.spotify.com/playlist/4niBlAkfDeLQxN4JwnytN8?si=2b8fa65d20544dbd" aria-label="Open in Spotify" class="btn btn-max w-100 mt-2 icon-spotify pe-5">Open in Spotify</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-apple-music pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-max w-100 mt-2 icon-youtube pe-5 disabled" aria-disabled="true" tabindex="-1" aria-label="YouTube playlist link not yet available">Open in YouTube<span class="youtube-video" aria-hidden="true"></span></a>
+<ol>
                       <li><span>B.O.B. (Bombs Over Baghdad)</span>Outkast</li>
                       <li><span>Knights of The Jaguar {1999}</span>The Aztec Mystic</li>
                       <li><span>Rez/Cowgirl Live</span>Underworld</li>
@@ -3059,18 +3046,19 @@
                 <div class="col-xs-12">
                   <p class="align-center mb-4 text-center m-auto">These lists were compiled at the end of each
                     respective year.</p>
-                  <div class="view-sm">
-                    <div class="mas align-center d-flex align-items-center">
-                      <span class="sublabel align-left mas small">Jump to year</span>
-                      <a href="#2008" class="hyperblock">2008</a>
-                      <a href="#2007" class="hyperblock">2007</a>
-                      <a href="#2006" class="hyperblock">2006</a>
-                      <a href="#2005" class="hyperblock">2005</a>
-                      <a href="#2004" class="hyperblock">2004</a>
-                      <a href="#2003" class="hyperblock">2003</a>
-                      <a href="#2002" class="hyperblock">2002</a>
-                      <a href="#2001" class="hyperblock">2001</a>
-                      <a href="#2000" class="hyperblock">2000</a>
+                  <div class="width-100 align-center pvm">
+                    <div class="width-100 view-sm">
+                      <div class="mb-4 px-4 align-center">
+                        <a href="#2008" class="hyperblock mx-2">2008</a>
+                        <a href="#2007" class="hyperblock mx-2">2007</a>
+                        <a href="#2006" class="hyperblock mx-2">2006</a>
+                        <a href="#2005" class="hyperblock mx-2">2005</a>
+                        <a href="#2004" class="hyperblock mx-2">2004</a>
+                        <a href="#2003" class="hyperblock mx-2">2003</a>
+                        <a href="#2002" class="hyperblock mx-2">2002</a>
+                        <a href="#2001" class="hyperblock mx-2">2001</a>
+                        <a href="#2000" class="hyperblock mx-2">2000</a>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -3078,8 +3066,7 @@
                   <div class="box box-dark rounded-sm">
                     <h3 class="align-center mb-2">2009</h3>
                     <a href="https://open.spotify.com/user/stevem78/playlist/2qvGw13Nx0LuYcdTl6TV1v"
-                      class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify
-                    </a>
+                      class="btn btn-sm align-center m-1 width-50-then-100" aria-label="Open in Spotify">Open in Spotify</a>
                     <ol>
                       <li><span>Belong</span> Washed Out</li>
                       <li><span>Tonight</span> The Juan Maclean</li>
@@ -3186,10 +3173,9 @@
                 </div><!-- end col -->
                 <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
                   <div class="box box-dark rounded-sm">
-                    <h3 class="align-center mb-2">2008</h3>
+                    <h3 id="2008" class="align-center mb-2">2008</h3>
                     <a href="https://open.spotify.com/user/stevem78/playlist/0AsVlHTLphO2VBq0Mt8Ypk"
-                      class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify
-                    </a>
+                      class="btn btn-sm align-center m-1 width-50-then-100" aria-label="Open in Spotify">Open in Spotify</a>
                     <ol>
                       <li><span>If You're Going Out I'm Going Out Too*</span> Wiley, Blaze & Triggz</li>
                       <li><span>Stuck On Repeat</span> Little Boots</li>
@@ -3296,10 +3282,9 @@
                 </div>
                 <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
                   <div class="box box-dark rounded-sm">
-                    <h3 class="align-center mb-2">2007</h3>
+                    <h3 id="2007" class="align-center mb-2">2007</h3>
                     <a href="https://open.spotify.com/user/stevem78/playlist/0IGG73mZXctBPARGObU0Uu"
-                      class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify
-                    </a>
+                      class="btn btn-sm align-center m-1 width-50-then-100" aria-label="Open in Spotify">Open in Spotify</a>
                     <ol>
                       <li><span>D.A.N.C.E.</span> Justice</li>
                       <li><span>Boyz</span> M.I.A.</li>
@@ -3408,10 +3393,9 @@
                 </div>
                 <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
                   <div class="box box-dark rounded-sm">
-                    <h3 class="align-center mb-2">2006</h3>
+                    <h3 id="2006" class="align-center mb-2">2006</h3>
                     <a href="https://open.spotify.com/user/stevem78/playlist/1yzISHlt84MsnwyT1RcXwb"
-                      class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify
-                    </a>
+                      class="btn btn-sm align-center m-1 width-50-then-100" aria-label="Open in Spotify">Open in Spotify</a>
                     <ol>
                       <li><span>We Share Our Mother's Health</span> The Knife</li>
                       <li><span>Let's Make Love And Listen Death From Above</span> Cansei De Ser Sexy</li>
@@ -3519,9 +3503,9 @@
                 </div>
                 <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
                   <div class="box box-dark rounded-sm">
-                    <h3 class="align-center mb-2">2005</h3>
+                    <h3 id="2005" class="align-center mb-2">2005</h3>
                     <a href="https://open.spotify.com/user/stevem78/playlist/4VTabWFzDdiFgJAD9KAWjt"
-                      class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify</a>
+                      class="btn btn-sm align-center m-1 width-50-then-100" aria-label="Open in Spotify">Open in Spotify</a>
                     <ol>
                       <li><span>Be Mine</span> Robyn</li>
                       <li><span>10 Dollar</span> M.I.A.</li>
@@ -3629,10 +3613,9 @@
 
                 <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
                   <div class="box box-dark rounded-sm">
-                    <h3 class="align-center mb-2">2004</h3>
+                    <h3 id="2004" class="align-center mb-2">2004</h3>
                     <a href="https://open.spotify.com/user/stevem78/playlist/5uiFu0TCrI9oMZ3xfRge1E"
-                      class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify
-                    </a>
+                      class="btn btn-sm align-center m-1 width-50-then-100" aria-label="Open in Spotify">Open in Spotify</a>
                     <ol>
                       <li><span>Heartbeats</span> The Knife</li>
                       <li><span>Heartbeats - Rex The Dog Remix</span> The Knife</li>
@@ -3739,10 +3722,9 @@
                 </div><!-- end col -->
                 <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
                   <div class="box box-dark rounded-sm">
-                    <h3 class="align-center mb-2">2003</h3>
+                    <h3 id="2003" class="align-center mb-2">2003</h3>
                     <a href="https://open.spotify.com/user/stevem78/playlist/3bPyrRtTGtlwYL7Y3QagnR"
-                      class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify
-                    </a>
+                      class="btn btn-sm align-center m-1 width-50-then-100" aria-label="Open in Spotify">Open in Spotify</a>
                     <ol>
                       <li><span class="playlist-fail">Rubicon</span> Alan Braxe & Fred Falke</li>
                       <li><span>Lucky Star</span> Basement Jaxx ft Dizzee Rascal</li>
@@ -3851,10 +3833,9 @@
                 </div>
                 <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
                   <div class="box box-dark rounded-sm">
-                    <h3 class="align-center mb-2">2002</h3>
+                    <h3 id="2002" class="align-center mb-2">2002</h3>
                     <a href="https://open.spotify.com/user/stevem78/playlist/2mzeemV2Eqs54GtgZIT8SC"
-                      class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify
-                    </a>
+                      class="btn btn-sm align-center m-1 width-50-then-100" aria-label="Open in Spotify">Open in Spotify</a>
                     <ol>
                       <li><span>Six Days</span> DJ Shadow</li>
                       <li><span class="playlist-fail">Silver Screen Shower Scene - Thin White Duke Remix</span> Felix Da
@@ -3964,10 +3945,9 @@
                 </div>
                 <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
                   <div class="box box-dark rounded-sm">
-                    <h3 class="align-center mb-2">2001</h3>
+                    <h3 id="2001" class="align-center mb-2">2001</h3>
                     <a href="https://open.spotify.com/user/stevem78/playlist/511ANEFS1i65ZnXwpazAZD"
-                      class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify
-                    </a>
+                      class="btn btn-sm align-center m-1 width-50-then-100" aria-label="Open in Spotify">Open in Spotify</a>
                     <ol>
                       <li><span>Witness (1 Hope)</span> Roots Manuva</li>
                       <li><span>Harder Better Faster Stronger</span> Daft Punk</li>
@@ -4074,10 +4054,9 @@
                 </div>
                 <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
                   <div class="box box-dark rounded-sm">
-                    <h3 class="align-center mb-2">2000</h3>
+                    <h3 id="2000" class="align-center mb-2">2000</h3>
                     <a href="https://open.spotify.com/user/stevem78/playlist/6u3VhUVqCrRDrYIE01VW3Y"
-                      class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify
-                    </a>
+                      class="btn btn-sm align-center m-1 width-50-then-100" aria-label="Open in Spotify">Open in Spotify</a>
                     <ol>
                       <li><span>On My Bus*</span> Plone</li>
                       <li><span>This World</span> Zero 7</li>
@@ -16989,7 +16968,7 @@
                             href="https://open.spotify.com/playlist/3yX8ts9ZhXz4C1n2t8pTuL?si=61b63c07f50e4d10"
                             class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" aria-label="Open in Spotify">Open
                           </a>
-                          <a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
+                          <a href="https://music.apple.com/gb/playlist/a-2009-big-dig/pl.u-EdAVvPVTN0NZk" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2" aria-label="Apple Music playlist link">Open</a>
                         </div>
                       </div>
                     </div>
@@ -17005,7 +16984,7 @@
                             href="https://open.spotify.com/playlist/1qWU2d5MNfl16GMHZNZQWD?si=37e814895bae436d"
                             class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" aria-label="Open in Spotify">Open
                           </a>
-                          <a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
+                          <a href="https://music.apple.com/gb/playlist/a-2008-big-dig/pl.u-r2yBJ54Faba6D" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2" aria-label="Apple Music playlist link">Open</a>
                         </div>
                       </div>
                     </div>
@@ -17021,7 +17000,7 @@
                             href="https://open.spotify.com/playlist/554sl367RfqLXh1WjEB06o?si=0501004dce3142b1"
                             class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" aria-label="Open in Spotify">Open
                           </a>
-                          <a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
+                          <a href="https://music.apple.com/gb/playlist/a-2007-big-dig/pl.u-pMylDpRUyby9A" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2" aria-label="Apple Music playlist link">Open</a>
                         </div>
                       </div>
                     </div>
@@ -17037,7 +17016,7 @@
                             href="https://open.spotify.com/playlist/3Gs1Hjb4LEnlJ57en3pxIw?si=7f59e06340004b85"
                             class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" aria-label="Open in Spotify">Open
                           </a>
-                          <a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
+                          <a href="https://music.apple.com/gb/playlist/a-2006-big-dig/pl.u-55D6P85F1W1qA" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2" aria-label="Apple Music playlist link">Open</a>
                         </div>
                       </div>
                     </div>
@@ -17053,7 +17032,7 @@
                             href="https://open.spotify.com/playlist/11oHiknqLCn7OfQtbk9kL5?si=c5340fba7acd4f62"
                             class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" aria-label="Open in Spotify">Open
                           </a>
-                          <a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
+                          <a href="https://music.apple.com/gb/playlist/a-2005-big-dig/pl.u-pMylDZjCyby9A" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2" aria-label="Apple Music playlist link">Open</a>
                         </div>
                       </div>
                     </div>
@@ -17069,7 +17048,7 @@
                             href="https://open.spotify.com/playlist/6zsE6k6xMjkSOd8n9hTqNm?si=7b5671734af44a91"
                             class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" aria-label="Open in Spotify">Open
                           </a>
-                          <a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
+                          <a href="https://music.apple.com/gb/playlist/a-2004-big-dig/pl.u-55D6PjKh1W1qA" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2" aria-label="Apple Music playlist link">Open</a>
                         </div>
                       </div>
                     </div>
@@ -17085,7 +17064,7 @@
                             href="https://open.spotify.com/playlist/30h6ylGoEt32NKNOiX1s4n?si=6c2855c2813a4f4c"
                             class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" aria-label="Open in Spotify">Open
                           </a>
-                          <a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
+                          <a href="https://music.apple.com/gb/playlist/a-2003-big-dig/pl.u-4JomK7Gty7ygq" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2" aria-label="Apple Music playlist link">Open</a>
                         </div>
                       </div>
                     </div>
@@ -17102,7 +17081,7 @@
                             href="https://open.spotify.com/playlist/2EYBGRFHSrKCKgFwIDxM6r?si=1d63cb2229374e6d"
                             class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" aria-label="Open in Spotify">Open
                           </a>
-                          <a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
+                          <a href="https://music.apple.com/gb/playlist/a-2002-big-dig/pl.u-qxyl0plTJqJZo" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2" aria-label="Apple Music playlist link">Open</a>
                         </div>
                       </div>
                     </div>
@@ -17119,7 +17098,7 @@
                             href="https://open.spotify.com/playlist/6XphNaMyLTBFWo0NpYqkhW?si=ad7c24b20c01441e"
                             class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" aria-label="Open in Spotify">Open
                           </a>
-                          <a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
+                          <a href="https://music.apple.com/gb/playlist/a-2001-big-dig/pl.u-zPyL1p6t4b4mV" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2" aria-label="Apple Music playlist link">Open</a>
                         </div>
                       </div>
                     </div>
@@ -17136,7 +17115,7 @@
                             href="https://open.spotify.com/playlist/294QVFbyi1Fcz5J61cvfMN?si=e51e3ad8060a4947"
                             class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" aria-label="Open in Spotify">Open
                           </a>
-                          <a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
+                          <a href="https://music.apple.com/gb/playlist/a-2000-big-dig/pl.u-pMyll7bIyby9A" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2" aria-label="Apple Music playlist link">Open</a>
                         </div>
                       </div>
                     </div>
@@ -17160,7 +17139,7 @@
       <p class="py-2 m-auto text-center mb-4">Explore favourite tracks from every decade.</p>
     </div>
       <div class="col-12 col-sm-6 col-md-4">
-        <a href="/music/faves/20s/" class="card box-pictorial box-pictorial-unfiltered">
+        <a href="/music/faves/20s/" class="card box-pictorial">
           <div class="box-pictorial-bg bg-2020-2029"></div>
           <span class="card-img-overlay content-caption subject-title">Favourites of<br>2020-2029</span>
         </a>

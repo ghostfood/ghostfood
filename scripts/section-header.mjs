@@ -53,7 +53,7 @@ const musicSubpageMenu = `  <nav id="nav-inner" class="music-subpage-menu d-flex
     <label for="show-menu" class="show-menu ms-auto me-0"></label>
     <input type="checkbox" id="show-menu" aria-label="Show music menu">
     <ul id="menu">
-      <li><a href="/music/faves/artists/">Artists</a></li>
+      <li><a href="/music/artists/">Artists</a></li>
       <li><a href="/music/faves/">Faves</a></li>
       <li><a href="/music/tracks/">Tracks</a></li>
       <li><a href="/music/videos/">Videos</a></li>
@@ -65,9 +65,10 @@ export const headerPages = [
   { path: 'music', section: 'music', imagePrefix: '../img/', includeDetails: true },
   { path: 'music/videos', section: 'music', imagePrefix: '../../img/', includeDetails: false },
   { path: 'music/tracks', section: 'music', imagePrefix: '../../img/', includeDetails: false },
+  { path: 'music/artists', section: 'music', imagePrefix: '../../img/', includeDetails: false },
   { path: 'music/ukcharthits', section: 'music', imagePrefix: '../../img/', includeDetails: false },
   { path: 'music/faves', section: 'music', imagePrefix: '../../img/', includeDetails: false },
-  ...['70s', '80s', '90s', '00s', '10s', '20s', 'artists'].map((page) => ({
+  ...['70s', '80s', '90s', '00s', '10s', '20s'].map((page) => ({
     path: `music/faves/${page}`, section: 'music', imagePrefix: '../../../img/', includeDetails: false,
   })),
 ];

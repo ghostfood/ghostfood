@@ -1,10 +1,45 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { access, readFile } from 'node:fs/promises';
+import vm from 'node:vm';
 
 const music = await readFile(new URL('../public/music/index.html', import.meta.url), 'utf8');
 const tracks = await readFile(new URL('../public/music/tracks/index.html', import.meta.url), 'utf8');
 const playlists = await readFile(new URL('../public/music/playlists/index.html', import.meta.url), 'utf8');
+
+test('Tracks background is selected from its editable local image list', async () => {
+  const script = tracks.match(/<script>\s*(const images = \[[\s\S]*?)<\/script>/)?.[1];
+  assert.ok(script);
+  assert.doesNotMatch(tracks, /face-images\.json/);
+  const images = [...script.matchAll(/'(face-[^']+\.jpg)'/g)].map(match => match[1]);
+  assert.ok(images.length > 0);
+  assert.equal(new Set(images).size, images.length);
+  for (const [i, image] of images.entries()) {
+    await access(new URL(`../public/img/music/faces/${image}`, import.meta.url));
+    const background = { style: {} };
+    vm.runInNewContext(script, {
+      document: { getElementById: id => {
+        assert.equal(id, 'background0009');
+        return background;
+      } },
+      Math: { floor: Math.floor, random: () => (i + 0.5) / images.length }
+    });
+    assert.equal(background.style.backgroundImage, `url("../../img/music/faces/${image}")`);
+  }
+});
+
+test('Tracks DataTable styling is shared and page-scoped', async () => {
+  const css = await readFile(new URL('../public/css/mod-data-table.css', import.meta.url), 'utf8');
+  const inlineStyles = tracks.match(/<style type="text\/css">([\s\S]*?)<\/style>/)?.[1];
+  assert.ok(inlineStyles);
+  assert.match(tracks, /<body id="background0009" class="music tracks-page">/);
+  assert.match(css, /:where\(\.tracks-page\) \.table\.dataTable>thead>tr>th/);
+  assert.match(css, /:where\(\.tracks-page\) \.dataTables_wrapper \.dataTables_filter input/);
+  assert.match(css, /:where\(\.tracks-page\) #playlist-tracks td:nth-of-type\(12\)/);
+  assert.doesNotMatch(inlineStyles, /\.table\.dataTable|\.dataTables_filter input|font-size:\s*9\.5px/);
+  assert.match(inlineStyles, /#playlist-tracks td:nth-of-type\(2\)[\s\S]*?text-align:\s*left/);
+  assert.match(inlineStyles, /#playlists-index tbody td:nth-child\(2\) > \.align-left\s*\{\s*width:\s*100%/);
+});
 
 test('playlist tables and navigation are on the tracks page', () => {
   assert.doesNotMatch(music, /id="playlists-index"|href="#playindex"/);

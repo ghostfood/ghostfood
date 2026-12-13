@@ -10,9 +10,11 @@
  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
 <link rel="stylesheet" type="text/css" href="../../css/ghostfood.css" />
 <link rel="stylesheet" type="text/css" href="../../css/ghostfood-music-2018.css" />
+<link rel="stylesheet" href="../../css/music-section-header.css" />
 <link rel="stylesheet" type="text/css" href="../../css/grid-auto.css">
 <link rel="stylesheet" type="text/css" href="../../css/mod-data-table.css">
 <link href="https://fonts.googleapis.com/css?family=Barlow+Condensed:100,400,700,900|Roboto:300,400,700|Roboto+Condensed:400,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900" rel="stylesheet">
 <style type="text/css">
 
 .table.dataTable>tbody>tr>td {
@@ -80,7 +82,6 @@ table.dataTable td.missing {
   background-color: rgba(150,0,0,.25);
 }
 td p {
-  font-size: .7rem !important;
   margin: 3px;
   line-height: 1.25;
 }
@@ -95,37 +96,57 @@ td p {
   color:pink;
 }
 </style>
+<link rel="stylesheet" href="../../css/ghostfood-icon.css">
 </head>
 <body id="background5219" class="music">
-<header>
+<header class="header-lg w-100 music-section-header">
+<div class="container">
+<div class="row">
+<!-- Shared section header: start -->
+<div class="col header-details">
+  <div class="text-uppercase d-flex align-items-center">
+    <a href="/index.html" class="header-home-link text-dark fw-bold d-flex align-items-center"><span class="ghostfood-icon me-1"><img src="../../img/icon-ghostfood.png" alt=""></span><span>ghostfood.uk</span></a><span class="text-muted"><span class="mx-1">/</span><a href="/music">Music</a></span>
+  </div>
+  <nav id="nav-inner" class="music-subpage-menu d-flex align-items-end text-end p-0" aria-label="Music sections">
+    <label for="show-menu" class="show-menu ms-auto me-0"></label>
+    <input type="checkbox" id="show-menu" aria-label="Show music menu">
+    <ul id="menu">
+      <li><a href="/music/faves/artists/">Artists</a></li>
+      <li><a href="/music/faves/">Faves</a></li>
+      <li><a href="/music/tracks/">Tracks</a></li>
+      <li><a href="/music/videos/">Videos</a></li>
+    </ul>
+  </nav>
+</div>
+<!-- Shared section header: end -->
+</div>
+</div>
+</header>
 <div class="container container-xl">
 <div class="row">
 <div class="col-12 align-center-then-left">
-<div class="mam">
-<a href="index.html" class="px-1">GHOSTFOOD.UK</a> / <a href="/music" class="px-1">MUSIC</a>
-<h1>UK Chart hits<br/>1952-2019</h1>
+<h1 class="music-page-title">UK Chart hits<br/>1952-2019</h1>
 <!-- <h2 class="caps-off pvm">Playlists year by year</h2> -->
 <p class="lead width-100-then-50 my-4 pb-4">Based on data presented on Statjam.org's <a href="http://statjam.org/hits">At A Glance: UK Chart Hits</a>. Playlists are ordered by the week chronologically and then by the position the release entered at (in ascending order e.g. from #1 to/up to #100) within the chart that week.</p>
 </div>
-<div class="mvm">
-  <div class="d-flex flex-row flex-wrap align-items-stretch">
+<div class="col-12">
+  <div class="row">
     <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2 align-items-stretch d-flex">
-      <div class="box shade-50 p-3 m-1 align-items-stretch"><h4>How a chart entry is defined</h4><p>Chart entries are defined as each entry as listed in the 'official' charts published at the time.</p><p>For example, a double A-side single is one entry, an EP release is one entry and a re-entry that peaked at 75 or higher one or more years after its original chart appearance is one entry.</p></div>
+      <div class="box shade-50 p-3 align-items-stretch"><h4>How a chart entry is defined</h4><p>Chart entries are defined as each entry as listed in the 'official' charts published at the time.</p><p>For example, a double A-side single is one entry, an EP release is one entry and a re-entry that peaked at 75 or higher one or more years after its original chart appearance is one entry.</p></div>
       </div>
     <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2 align-items-stretch d-flex">
-      <div class="box shade-50 p-3 m-1 align-items-stretch"><h4>How playlist eligibility is defined</h4><p>The maximum total for each playlist is the quantity of individual chart entries plus any 'AA sides' and one additional track from each single listed as an EP release. Re-entries within the same year of the release's original chart entry are excluded, as are re-entries that did not peak at 75 or higher on the chart. </p></div></div>
+      <div class="box shade-50 p-3 align-items-stretch"><h4>How playlist eligibility is defined</h4><p>The maximum total for each playlist is the quantity of individual chart entries plus any 'AA sides' and one additional track from each single listed as an EP release. Re-entries within the same year of the release's original chart entry are excluded, as are re-entries that did not peak at 75 or higher on the chart. </p></div></div>
     <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2 align-items-stretch d-flex">
-      <div class="box shade-50 p-3 m-1 align-items-stretch"><h4>How playlist totals are defined</h4><p>The current playlist totals indicate whether the correct number of entries has been applied to the playlist, including all 'silent track' placeholders, in anticipation of a playlist with all eligible tracks accounted for and playable.</p></div></div>
+      <div class="box shade-50 p-3 align-items-stretch"><h4>How playlist totals are defined</h4><p>The current playlist totals indicate whether the correct number of entries has been applied to the playlist, including all 'silent track' placeholders, in anticipation of a playlist with all eligible tracks accounted for and playable.</p></div></div>
     <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2 align-items-stretch d-flex">
-      <div class="box shade-50 p-3 m-1 align-items-stretch"><h4>How missing or omitted entry totals are defined</h4><p>The 'missing or omitted' entries total is the current amount of 'Silent track' (or equivalent) placeholder entries in the playlist, whether because those entries are not available on the service, ARE available but have not yet been added to the playlist, or have been omitted due to being a recurring Christmas-related re-entry.</p></div></div>
+      <div class="box shade-50 p-3 align-items-stretch"><h4>How missing or omitted entry totals are defined</h4><p>The 'missing or omitted' entries total is the current amount of 'Silent track' (or equivalent) placeholder entries in the playlist, whether because those entries are not available on the service, ARE available but have not yet been added to the playlist, or have been omitted due to being a recurring Christmas-related re-entry.</p></div></div>
 <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2 align-items-stretch d-flex">
-  <div class="box shade-50 p-3 m-1 align-items-stretch"><h4>How else re-entries may be excluded from the dataset and playlists</h4><p>Re-entries occurring in January may be excluded from the playlists if they had only ended their prior chart run in December of the previous year. Exceptions are made if the track entered the Top 75 for the first time after re-entry or re-entered the Top 75 later that same year.</p></div></div>
+  <div class="box shade-50 p-3 align-items-stretch"><h4>How else re-entries may be excluded from the dataset and playlists</h4><p>Re-entries occurring in January may be excluded from the playlists if they had only ended their prior chart run in December of the previous year. Exceptions are made if the track entered the Top 75 for the first time after re-entry or re-entered the Top 75 later that same year.</p></div></div>
   </div>
 </div>
 </div>
 </div>
 </div>
-  </header>
 <section class="align-center" id="playindex">
 <div class="width-max pan">
     <div class="container container-xl">
@@ -1376,7 +1397,7 @@ The chart is expanded to a Top 75 from May 1978 onwards, resulting in a higher t
 </div>
 </section>
 <footer>
-<a href="https://ghostfood.uk"><img src="../../img/icon-ghostfood.png" class="swing"></a><br/>
+<a href="https://ghostfood.uk"><span class="ghostfood-icon swing"><img src="../../img/icon-ghostfood.png"></span></a><br/>
    <small>  
 © Ghost Food Productions
    </small>
@@ -1452,9 +1473,6 @@ iDisplayLength: 70
   highlightMismatchedAppleTotals();
 })();
 </script>
-<script>
-  var images = ['face-elvis.jpg', 'face-shadows.jpg', 'face-jones.jpg', 'face-diana.jpg', 'face-donna.jpg', 'face-adam.jpg', 'face-madonna.jpg', 'face-weddos.jpg', 'face-celine.jpg', 'face-rihanna.gif', 'face-glee.jpg'];
- $('#background5219').css({'background-image': 'url(../../img/music/faces/' + images[Math.floor(Math.random() * images.length)] + ')'});
-</script>
+<script src="../../js/uk-chart-hits-background.js"></script>
 </body>
 </html>

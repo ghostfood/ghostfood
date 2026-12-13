@@ -46,334 +46,24 @@ const cardImages: Record<string, ({ src: string; alt: string } | null)[]> = {
 };
 ---
 <Layout title={title}>
-	<style type="text/css">
-
-a {
-  color: #fff;
-  text-decoration: none;
-}
-
-h1, h2, h3, h4 {
-  font-family:'Barlow Condensed', sans-serif;
-  letter-spacing: -0.05em;
-  line-height: 1;
-  padding-bottom:.25em 0;
-}
-h1:first-line {
-  font-weight:700;
-  letter-spacing: -0.025em;
-  line-height: .75;
-}
-h2, p.lead {
-  line-height: 1.2;
-  letter-spacing: -0.025em;
-  padding:.5em 0;
-  text-transform: uppercase;
-  margin-left:5px;
-}
-
-
-.promotion-carousel .promotions {
-  width: 100%;
-  height: 100%;
-}
-.promotion-carousel .promotion {
-  --promo-line-duration: 700ms;
-  --promo-fade-duration: 400ms;
-  width: 100%;
-  min-height: max(600px, 100vh);
-  min-height: max(600px, 100svh);
-  position: relative;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  overflow: hidden;
-}
-#section2 {
-  background-image: linear-gradient(30deg, #f98f3e 0%, #f94b7d 50%, #17e5bd 100%);
-}
-.shade {
-  position: absolute;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  background: linear-gradient(to right, rgba(0, 0, 0, 0.5) 0, rgba(0, 0, 0, 0.25) 50%);
-  width: 100%;
-  height: 100%;
-  background-size: cover;
-}
-.shade::before,
-.shade::after {
-    position: absolute;
-    content: '';
-    display: block;
-    width: 50%;
-    height: 100%;
-    background: linear-gradient(90deg, rgba(0,0,0,.75) 0, transparent 50% );
-    top: 0;
-    left: 0;
-}
-.shade::after {
-    right:0;
-    left:50%;
-    background: linear-gradient(-90deg, rgba(0,0,0,.75) 0, transparent 50%);
-  }
-
-.promotion-carousel .promotion:first-of-type .shade {
-    opacity:.15;
-  }
-.promo-text {
-  color: #fff;
-  position: relative;
-  border-left: 3px solid transparent;
-  padding: .5em 1em 0;
-  flex: 1 1 20rem;
-  min-width: 400px;
-}
-.promo-text::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -3px;
-  width: 3px;
-  background: #0cc;
-  transform-origin: top;
-}
-.promotion.line-controlled .promo-text::before {
-  opacity: 0;
-  transform: scaleY(0);
-}
-.promotion.line-controlled.line-visible .promo-text::before {
-  opacity: 1;
-  transform: scaleY(1);
-  transition: transform var(--promo-line-duration) ease, opacity var(--promo-line-duration) ease;
-}
-.promotion.line-controlled .promo-text > * {
-  opacity: 0;
-}
-.promotion.line-controlled.text-revealed .promo-text > * {
-  opacity: var(--scroll-opacity, 1);
-  animation: promo-text-reveal var(--promo-fade-duration) ease var(--promo-line-duration) backwards;
-}
-@keyframes promo-text-reveal {
-  from { opacity: 0; }
-  to { opacity: var(--scroll-opacity, 1); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .promotion.line-controlled.line-visible .promo-text::before {
-    transition: none;
-  }
-  .promotion.line-controlled .promo-text > *,
-  .promotion.line-controlled.text-revealed .promo-text > * {
-    opacity: 1;
-    animation: none;
-  }
-}
-.promo-text h1 {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-  overflow-wrap: anywhere;
-}
-
-.promo-detail {
-  position: relative;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  gap: clamp(1.5rem, 4vw, 4rem);
-  min-height: max(600px, 100vh);
-  min-height: max(600px, 100svh);
-  padding: 4rem 12% 4rem 5%;
-}
-.promo-detail .social-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .15rem;
-}
-
-.promo-detail .social-buttons .button {
-  margin: 0;
-}
-
-@media (max-width: 900px) {
-  .promo-detail {
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 4rem 15% 4rem 5%;
-  }
-
-  .promo-text {
-    flex: 0 1 auto;
-  }
-
-  .promo-detail .headline {
-    font-size: clamp(3rem, 12vw, 5rem);
-    overflow-wrap: anywhere;
-  }
-}
-
-.promo-detail .body {
-  font-size: 14px;
-  line-height: 1.3;
-  margin-bottom: 5px;
-  text-transform: none;
-}
-.promo-detail .buttons {
-  padding: 15px 0;
-}
-.promo-detail .button {
-  box-sizing: content-box;
-  height: auto;
-  line-height: 1;
-  padding: 15px 30px;
-  width: auto;
-  display: inline-block;
-  font-weight:600;
-  letter-spacing: 1px;
-  font-size:16px;
-  background: #0cc;
-  border-radius: 25px;
-  text-transform:uppercase;
-}
-.promo-detail .button:hover {
-  border-color: #c00;
-  background-color: #0ff;
-  color:#033;
-}
-
-
-.promo-detail .headline {
-font-weight: 900;
-    font-size: clamp(3rem, 5vw, 5rem);
-    overflow-wrap: anywhere;
-    line-height: 1;
-    margin-bottom: 5px;
-    text-transform: uppercase;
-    padding: 0;
-    margin: 0 0 0.2em 0;
-}
-
-.navigation {
-  position: fixed;
-  top: 50%;
-  transform: translateY(-50%);
-  right: 5%;
-  z-index:9999;
-}
-.navigation ul {
-  list-style: none;
-padding: .25rem .75rem;
-    background-color: rgba(0, 0, 0, .5);
-    border-radius: 2rem;
-}
-.navigation li {
-  position: relative;
-    width: 20px;
-    height: 20px;
-    margin: 16px 0;
-}
-.navigation li a {
-  border: 1.5px solid #fff;
-  border-radius: 100%;
-  height: 100%;
-  width: 100%;
-  display: block;
-  transition: 0.2s ease;
-}
-.navigation li a.active::after {
-  background-color: #0cc;
-  position: absolute;
-    display: block;
-    top: 3px;
-    left: 3px;
-    width: 14px;
-    height: 14px;
-    content: '';
-    border-radius: 100%;
-}
-@media (width < 1200px) {
-  .navigation li {
-    width: 16px;
-    height: 16px;
-  }
-  .navigation li a.active::after {
-    width: 10px;
-    height: 10px;
-  }
-}
-.img-wrapper {
-  height:100%;
-  width:100%;
-  background-position: center;
-  background-size: cover;
-  object-fit: cover;
-  filter:blur(2px);
-  transform: scale(1.25);
-}
-    @keyframes animate-fade {
-	    0% { opacity: 0; }
-	    100% { opacity: 1; }
-      }
-
-	  #fwall {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-		display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    grid-auto-rows: min-content;
-    grid-auto-flow: row dense;
-    align-content: start;
-    gap: 0;
-		padding: 0;
-	  }
-	  #fwall :global(div) {
-    aspect-ratio: 1;
-    min-width: 0;
-    overflow: hidden;
-	  }
-    #fwall :global(div.landscape) {
-    grid-column: span 2;
-    aspect-ratio: 2;
-    }
-
-	  #fwall :global(img) {
-    display: block;
-    width: 100%;
-    height: 100%;
-		object-fit: cover;
-		
-        animation-duration: 1s;
-        animation-name: animate-fade;
-        animation-delay: .3s;
-        animation-fill-mode: backwards;
-	  }
-    @media (max-width: 600px) {
-      #fwall {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-  </style>
 <div class="promotion-carousel">
   <div class="promotions">
     <div>
 
     	<div class="promotion" id="section1"> 
-        <div class="position-absolute img-wrapper" style="background-image: url(img/bg-ghostfoodformat.jpg);filter:contrast(1.5);transform:scale(1);background-position:80%;"></div>
+        <div class="position-absolute img-wrapper"></div>
         <div class="shade"></div>
         <div class="promo-detail cycle-overlay">
           <div class="promo-text">
             
             <h1>GHOST FOOD<br/>PRODUCTIONS</h1>
-            <h2>Adventures in sound and vision<br/>with Steve Mannion</h2>
+            <h2>Adventures in sound and vision with Steve Mannion</h2>
         </div>
         <PromoCards images={cardImages.home} />
       </div>
     </div>
     <div class="promotion" id="section2"> 
-      <div class="position-absolute img-wrapper" style="background-image: url('https://statjam.org/img/backgrounds/ataglance-home-banner.svg');filter:blur(2px)"></div>
+      <div class="position-absolute img-wrapper"></div>
       <div class="shade"></div>
       <div class="promo-detail cycle-overlay">
         <div class="promo-text">
@@ -388,7 +78,7 @@ padding: .25rem .75rem;
       </div>
     </div>
     <div class="promotion" id="section3">
-      <div class="position-absolute img-wrapper" style="background-image: url('/img/design/escherelative3.svg')"></div>
+      <div class="position-absolute img-wrapper"></div>
       <div class="shade"></div>
       <div class="promo-detail cycle-overlay">
         <div class="promo-text">
@@ -403,7 +93,7 @@ padding: .25rem .75rem;
       </div>
     </div>
 <div class="promotion" id="section4">
-  <div class="position-absolute img-wrapper" style="background-image: url('/img/music/faces/face-madonna.jpg')"></div>
+  <div class="position-absolute img-wrapper"></div>
   <div class="shade"></div>
   <div class="promo-detail cycle-overlay">
     <div class="promo-text">
@@ -418,7 +108,7 @@ padding: .25rem .75rem;
   </div>
 </div>
 <div class="promotion" id="section5">
-  <div class="position-absolute img-wrapper" style="background-image: url('/ultramix/img/bg-home-panel-faces.png')"></div>
+  <div class="position-absolute img-wrapper"></div>
   <div class="shade"></div>
   <div class="promo-detail cycle-overlay">
     <div class="promo-text">
@@ -450,7 +140,7 @@ padding: .25rem .75rem;
 </div>
 </div>
 <div class="promotion" id="section7">
-    <div class="position-absolute img-wrapper" style="background-image: url(img/header-banner.png)"></div> 
+    <div class="position-absolute img-wrapper"></div> 
   <div class="shade"></div>
   <div class="shade"></div>
   <div class="promo-detail cycle-overlay">
@@ -498,7 +188,7 @@ padding: .25rem .75rem;
 </nav>
 <a id="top" href="#section1" class="nav-arrow top" title="Go to top of page" aria-label="Go to top of page" hidden></a>
     <footer>
-<a href="http://ghostfood.tv"><img src="img/icon-ghostfood.png" class="swing"></a><br/>
+<a href="http://ghostfood.tv"><span class="ghostfood-icon swing"><img src="img/icon-ghostfood.png"></span></a><br/>
    <span class="small">  
 © Ghost Food Productions
    </span>

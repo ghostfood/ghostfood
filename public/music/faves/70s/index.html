@@ -8,26 +8,44 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
 <link rel="stylesheet" type="text/css" href="../../../css/ghostfood.css" />
 <link rel="stylesheet" type="text/css" href="../../../css/ghostfood-music-2018.css" />
+<link rel="stylesheet" href="../../../css/ghostfood-music.css" />
+<link rel="stylesheet" href="../../../css/music-section-header.css" />
 <link rel="stylesheet" type="text/css" href="../../../css/grid-auto.css">
 <link rel="stylesheet" type="text/css" href="../../../css/mod-data-table.css">
 <link href="https://fonts.googleapis.com/css?family=Barlow+Condensed:100,400,700,900|Roboto:300,400,700|Roboto+Condensed:300,400,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900" rel="stylesheet">
-
+<link rel="stylesheet" href="../../../css/ghostfood-icon.css">
 </head>
 <body id="background7079" class="music">
-<header>
+<header class="header-lg w-100 music-section-header">
 <div class="container">
 <div class="row">
-<div class="col-xs-12 align-center-then-left">
-<div class="mam">
-<a href="index.html" class="px-1">GHOSTFOOD.UK</a> / <a href="/music" class="px-1">MUSIC</a>
-<h1>FAVOURITES<br/>1970-1979</h1>
+<!-- Shared section header: start -->
+<div class="col header-details">
+  <div class="text-uppercase d-flex align-items-center">
+    <a href="/index.html" class="header-home-link text-dark fw-bold d-flex align-items-center"><span class="ghostfood-icon me-1"><img src="../../../img/icon-ghostfood.png" alt=""></span><span>ghostfood.uk</span></a><span class="text-muted"><span class="mx-1">/</span><a href="/music">Music</a></span>
+  </div>
+  <nav id="nav-inner" class="music-subpage-menu d-flex align-items-end text-end p-0" aria-label="Music sections">
+    <label for="show-menu" class="show-menu ms-auto me-0"></label>
+    <input type="checkbox" id="show-menu" aria-label="Show music menu">
+    <ul id="menu">
+      <li><a href="/music/faves/artists/">Artists</a></li>
+      <li><a href="/music/faves/">Faves</a></li>
+      <li><a href="/music/tracks/">Tracks</a></li>
+      <li><a href="/music/videos/">Videos</a></li>
+    </ul>
+  </nav>
 </div>
-</div>
+<!-- Shared section header: end -->
 </div>
 </div>
 </header>
 <div class="container">
+<div class="row">
+<div class="col-xs-12 align-center-then-left">
+<h1 class="music-page-title">Favourites<br/>1970-1979</h1>
+</div>
+</div>
 <div class="row">
 <div class="col-xs-12">
 <div id="tabs">
@@ -36,13 +54,17 @@
 </li>
 <li><a href="#categories" data-toggle="tab">Favourites by category</a><div class="tri-down mar-auto"></div>
 </li>
+<li><a href="#favourites7579" data-toggle="tab">Favourite Hits 1975-1979</a><div class="tri-down mar-auto"></div>
+</li>
+<li><a href="#favourites7074" data-toggle="tab">Favourite Hits 1970-1974</a><div class="tri-down mar-auto"></div>
+</li>
 <li><a href="#atoz" data-toggle="tab">A-Z / INDEX</a><div class="tri-down mar-auto"></div>
 </li>
-<li class="d-none"><a href="#abigdig" data-toggle="tab">A Big Dig</a><div class="tri-down mar-auto"></div>
+<li><a href="#abigdig" data-toggle="tab">A Big Dig</a><div class="tri-down mar-auto"></div>
 </li>
 </ul>
 <div class="col-12 pb-4">
-<p class="px-4 width-100-then-75 mx-4 m-auto text-center text-faint">Only tracks released between January 1970 and December 1979 are eligible. Playlists are in descending order (100-1) but not all tracks listed may be playable in the playlists.</p>
+<p class="px-4 width-100-then-75 mx-4 m-auto text-center text-faint">Only tracks released between December 1969 and December 1979 are eligible. Playlists are in descending order (100-1) but not all tracks listed may be playable in the playlists.</p>
 </div>
 
 <div class="tab-content">
@@ -51,18 +73,17 @@
 <div class="col-12 box box-dark rounded-sm">
 <div class="auto-grid auto-grid-2 track-intro-grid">
 <div class="text-center-then-left">
-<p class="mx-2 lead">An ultimate ranking of the highest-ranked favourite tracks across the four category lists. <span class="winner-key">Stars mark tracks ranked first in a category list.</span></p>
-<div class="mx-2 mb-3">
-  <div id="track-category-summary" class="track-summary mb-2" aria-label="Tracks by category"></div>
-  <div id="track-year-summary" class="track-summary mb-2" aria-label="Tracks by year"></div>
-  <div id="track-artist-summary" class="track-summary" aria-label="Tracks by artist"></div>
-  <noscript><small class="text-muted">Enable JavaScript to see the track counts.</small></noscript>
-</div>
+<p class="mx-2">This list consists of the highest-ranked favourite tracks across the four category lists (with some tracks eligible for more than one category) arranged into an ultimate ranking which allows multiple tracks by any one artist including up to three from the same album. Arrows indicate changes in position from the previous ranking or newly added tracks.<br><span class="winner-key">Stars mark tracks ranked first in a category list.</span></p>
 </div>
 <div class="text-center-then-right">
-<a target="_blank" href="https://music.apple.com/gb/playlist/100-favourite-tracks-1970-1979/pl.u-XkD0l0EFW7WpM" class="btn btn-max m-2 icon-apple-music pe-5">Open in Apple Music</a>
-<a target="_blank" href="https://open.spotify.com/playlist/6QSPKY8MKtcZUb9NDiOQFG?si=31fe3992454f4662" class="btn btn-max m-2 icon-spotify pe-5">Open in Spotify</a>
+<a target="_blank" href="https://music.apple.com/gb/playlist/100-favourite-tracks-1970-1979/pl.u-XkD0l0EFW7WpM" class="btn btn-max m-2 icon-apple-music pe-5" aria-label="Open in Apple Music">Open in Apple Music</a>
+<a target="_blank" href="https://open.spotify.com/playlist/6QSPKY8MKtcZUb9NDiOQFG?si=31fe3992454f4662" class="btn btn-max m-2 icon-spotify pe-5" aria-label="Open in Spotify">Open in Spotify</a>
 </div>
+</div>
+<div class="track-summaries mb-3">
+  <div id="track-year-summary" class="track-summary p-3 card m-0 shade-50" aria-label="Tracks by year and category" data-start-year="1970" data-categories="HIT SINGLE|NON-HIT SINGLE|NON-SINGLE|INSTRUMENTAL"></div>
+  <div id="track-artist-summary" class="track-summary p-3 m-0 box box-dark" aria-label="Tracks by artist"></div>
+  <noscript><small class="text-muted">Enable JavaScript to see the track counts.</small></noscript>
 </div>
 <ol class="boxed auto-grid auto-grid-3 grid-gap-1">
 <li class="d-flex flex-row-reverse">
@@ -327,14 +348,14 @@
 </li>
 <li class="d-flex flex-row-reverse">
   <div class="d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
-  <div class="flex-grow-1"><div><span>There But For The Grace Of God Go I</span><p class="text-muted m-0 p-0 py-1">Machine</p>
+  <div class="flex-grow-1"><div><span>No G.D.M.</span><p class="text-muted m-0 p-0 py-1">Gina X Performance</p>
       <div class="mt-1 text-muted">1979</div></div>
     <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">NON-HIT SINGLE</div></div>
   </div>
 </li>
 <li class="d-flex flex-row-reverse">
   <div class="d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
-  <div class="flex-grow-1"><div><span>No G.D.M.</span><p class="text-muted m-0 p-0 py-1">Gina X Performance</p>
+  <div class="flex-grow-1"><div><span>There But For The Grace Of God Go I</span><p class="text-muted m-0 p-0 py-1">Machine</p>
       <div class="mt-1 text-muted">1979</div></div>
     <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">NON-HIT SINGLE</div></div>
   </div>
@@ -791,9 +812,9 @@
 <p class="text-center">To be eligible the track must not contain substantial non-repeating vocals and have been released between 1970 and 1979. Due to having been compiled first, six instrumental singles that would also be eligible here instead appear in the equivalent Hits list.
 </p>
 
-<a target="_blank" class="btn btn-max w-100 mt-2 icon-apple-music pe-5" href="https://music.apple.com/gb/playlist/100-favourite-tracks-0000/">Open in Apple Music
+<a target="_blank" class="btn btn-max w-100 mt-2 icon-apple-music pe-5" href="https://music.apple.com/gb/playlist/100-favourite-tracks-0000/" aria-label="Open in Apple Music">Open in Apple Music
 </a>
-<a target="_blank" class="btn btn-max w-100 mt-2 icon-spotify pe-5" href="https://open.spotify.com/playlist/58pVr1Gl3u9kAlkE1cqWUw?si=1847b19eaa894267">Open in Spotify
+<a target="_blank" class="btn btn-max w-100 mt-2 icon-spotify pe-5" href="https://open.spotify.com/playlist/58pVr1Gl3u9kAlkE1cqWUw?si=1847b19eaa894267" aria-label="Open in Spotify">Open in Spotify
 </a>
 
 <ol>
@@ -907,9 +928,9 @@
 <p class="text-center">To be eligible the track must not have been released as an 'A' side single (unless the album version is significantly longer) in the UK between January 1970 and December 1979 (Source: Discogs.com).
 </p>
 
-<a target="_blank" class="btn btn-max w-100 mt-2 icon-apple-music pe-5" href="https://music.apple.com/gb/playlist/100-favourite-tracks-0000/">Open in Apple Music
+<a target="_blank" class="btn btn-max w-100 mt-2 icon-apple-music pe-5" href="https://music.apple.com/gb/playlist/100-favourite-tracks-0000/" aria-label="Open in Apple Music">Open in Apple Music
 </a>
-<a target="_blank" class="btn btn-max w-100 mt-2 icon-spotify pe-5" href="https://open.spotify.com/playlist/3zkCdp9UTRYNlDzqYit41h?si=fe8aabdeca1a4e7a">Open in Spotify
+<a target="_blank" class="btn btn-max w-100 mt-2 icon-spotify pe-5" href="https://open.spotify.com/playlist/3zkCdp9UTRYNlDzqYit41h?si=fe8aabdeca1a4e7a" aria-label="Open in Spotify">Open in Spotify
 </a>
 
 <ol>
@@ -1024,9 +1045,9 @@
 <p class="text-center">To be eligible the track must have been an A-side, B-side or EP track released in the UK that failed to enter the Top 50 singles chart.
 </p>
 
-<a target="_blank" class="btn btn-max w-100 mt-2 icon-apple-music pe-5" href="https://music.apple.com/gb/playlist/100-favourite-tracks-0000/">Open in Apple Music
+<a target="_blank" class="btn btn-max w-100 mt-2 icon-apple-music pe-5" href="https://music.apple.com/gb/playlist/100-favourite-tracks-0000/" aria-label="Open in Apple Music">Open in Apple Music
 </a>
-<a target="_blank" class="btn btn-max w-100 mt-2 icon-spotify pe-5" href="https://open.spotify.com/playlist/6qzWyHbwESSuBQ4MVh4ShB?si=070baf78cc2c4d61">Open in Spotify
+<a target="_blank" class="btn btn-max w-100 mt-2 icon-spotify pe-5" href="https://open.spotify.com/playlist/6qzWyHbwESSuBQ4MVh4ShB?si=070baf78cc2c4d61" aria-label="Open in Spotify">Open in Spotify
 </a>
 
 <ol>
@@ -1140,9 +1161,9 @@
 <p class="text-center">To be eligible the track must have peaked within the UK Top 50 singles chart between 1970 and 1979.
 </p>
 
-<a target="_blank" class="btn btn-max w-100 mt-2 icon-apple-music pe-5" href="https://music.apple.com/gb/playlist/100-favourite-tracks-0000/">Open in Apple Music
+<a target="_blank" class="btn btn-max w-100 mt-2 icon-apple-music pe-5" href="https://music.apple.com/gb/playlist/100-favourite-tracks-0000/" aria-label="Open in Apple Music">Open in Apple Music
 </a>
-<a target="_blank" class="btn btn-max w-100 mt-2 icon-spotify pe-5" href="https://open.spotify.com/playlist/4cixro8WLyM4NreadHYCW8?si=a93a67ccb0f5457c">Open in Spotify
+<a target="_blank" class="btn btn-max w-100 mt-2 icon-spotify pe-5" href="https://open.spotify.com/playlist/4cixro8WLyM4NreadHYCW8?si=a93a67ccb0f5457c" aria-label="Open in Spotify">Open in Spotify
 </a>
 
 <ol>
@@ -1253,10 +1274,230 @@
 </div>
 </div>
 
+<div class="tab-pane" id="favourites7579">
+<div class="row">
+<div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+<div id="1979" class="box box-dark rounded-sm">
+<h3 class="align-center mb-2 caption text-muted">Favourite Hits Of 1979</h3>
+<div class="d-flex justify-content-center flex-wrap">
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Spotify playlist link not yet available">Open in Spotify</a>
+</div>
+<ol>
+<li><span>Don't Stop 'Til You Get Enough</span> Michael Jackson</li>
+<li><span>Street Life</span> The Crusaders</li>
+<li><span>Get It Up For Love</span> Tata Vega</li>
+<li><span>Cars</span> Gary Numan</li>
+<li><span>Gangsters</span> The Specials</li>
+<li><span>Tryouts For The Human Race</span> Sparks</li>
+<li><span>I Heard It Through The Grapevine</span> The Slits</li>
+<li><span>Rise</span> Herb Alpert</li>
+<li><span>Lost In Music</span> Sister Sledge</li>
+<li><span>Cool For Cats</span> Squeeze</li>
+<li><span>Don't Bring Me Down</span> Electric Light Orchestra</li>
+<li><span>One Step Beyond</span> Madness</li>
+<li><span>Rappers Delight</span> Sugarhill Gang</li>
+<li><span>Silly Games</span> Janet Kay</li>
+<li><span>Revolt Into Style</span> Bill Nelson's Red Noise</li>
+<li><span>Frederick</span> Patti Smith</li>
+</ol>
+</div>
+</div>
+<div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+<div id="1978" class="box box-dark rounded-sm">
+<h3 class="align-center mb-2 caption text-muted">Favourite Hits Of 1978</h3>
+<div class="d-flex justify-content-center flex-wrap">
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Spotify playlist link not yet available">Open in Spotify</a>
+</div>
+<ol>
+<li><span>Wuthering Heights</span> Kate Bush</li>
+<li><span>Public Image</span> Public Image Ltd.</li>
+<li><span>Heart Of Glass</span> Blondie</li>
+<li><span>Hit Me With Your Rhythm Stick</span> Ian Dury &amp; The Blockheads</li>
+<li><span>I Want Your Love</span> Chic</li>
+<li><span>September</span> Earth, Wind And Fire</li>
+<li><span>What A Fool Believes</span> The Doobie Brothers</li>
+<li><span>Miss You</span> The Rolling Stones</li>
+<li><span>Rasputin</span> Boney M.</li>
+<li><span>Chase</span> Giorgio Moroder</li>
+<li><span>I Love The Sound Of Breaking Glass</span> Nick Lowe</li>
+<li><span>Is It Love You're After?</span> Rose Royce</li>
+<li><span>Teenage Kicks</span> The Undertones</li>
+<li><span>Pump It Up</span> Elvis Costello &amp; The Attractions</li>
+<li><span>I'm Every Woman</span> Chaka Khan</li>
+</ol>
+</div>
+</div>
+<div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+<div id="1977" class="box box-dark rounded-sm">
+<h3 class="align-center mb-2 caption text-muted">Favourite Hits Of 1977</h3>
+<div class="d-flex justify-content-center flex-wrap">
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Spotify playlist link not yet available">Open in Spotify</a>
+</div>
+<ol>
+<li><span>Sound And Vision</span> David Bowie</li>
+<li><span>I Feel Love</span> Donna Summer</li>
+<li><span>Wishing On A Star</span> Rose Royce</li>
+<li><span>Strawberry Letter 23</span> The Brothers Johnson</li>
+<li><span>Stayin' Alive</span> The Bee Gees</li>
+<li><span>The Name Of The Game</span> Abba</li>
+<li><span>Don't Stop</span> Fleetwood Mac</li>
+<li><span>Marquee Moon</span> Television</li>
+<li><span>God Save The Queen</span> The Sex Pistols</li>
+<li><span>Could Heaven Ever Be Like This?</span> Idris Muhammad</li>
+<li><span>Native New Yorker</span> Odyssey</li>
+</ol>
+</div>
+</div>
+<div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+<div id="1976" class="box box-dark rounded-sm">
+<h3 class="align-center mb-2 caption text-muted">Favourite Hits Of 1976</h3>
+<div class="d-flex justify-content-center flex-wrap">
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Spotify playlist link not yet available">Open in Spotify</a>
+</div>
+<ol>
+<li><span>Another Star</span> Stevie Wonder</li>
+<li><span>I Want More</span> Can</li>
+<li><span>Love Hangover</span> Diana Ross</li>
+<li><span>Boogie Nights</span> Heatwave</li>
+<li><span>Love And Affection</span> Joan Armatrading</li>
+<li><span>Blinded By The Light</span> Manfred Mann's Earth Band</li>
+<li><span>S-s-single Bed</span> Fox</li>
+<li><span>Free</span> Deniece Williams</li>
+<li><span>Movin'</span> Brass Construction</li>
+<li><span>More, More, More</span> Andrea True Connection</li>
+</ol>
+</div>
+</div>
+<div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+<div id="1975" class="box box-dark rounded-sm">
+<h3 class="align-center mb-2 caption text-muted">Favourite Hits Of 1975</h3>
+<div class="d-flex justify-content-center flex-wrap">
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Spotify playlist link not yet available">Open in Spotify</a>
+</div>
+<ol>
+<li><span>The Night</span> Frankie Valli</li>
+<li><span>Both Ends Burning</span> Roxy Music</li>
+<li><span>That's the Way (I Like It)</span> KC &amp; The Sunshine Band</li>
+<li><span>Bohemian Rhapsody</span> Queen</li>
+<li><span>Your Kiss Is Sweet</span> Syreeta</li>
+<li><span>Hurricane</span> Bob Dylan</li>
+<li><span>Rhiannon</span> Fleetwood Mac</li>
+<li><span>50 Ways to Leave Your Lover</span> Paul Simon</li>
+<li><span>I'm Not In Love</span> 10cc</li>
+<li><span>Why Did You Do It?</span> Stretch (aka The Stretch)</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+
+<div class="tab-pane" id="favourites7074">
+<div class="row">
+<div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+<div id="1974" class="box box-dark rounded-sm">
+<h3 class="align-center mb-2 caption text-muted">Favourite Hits Of 1974</h3>
+<div class="d-flex justify-content-center flex-wrap">
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Spotify playlist link not yet available">Open in Spotify</a>
+</div>
+<ol>
+<li><span>Lady Marmalade</span> LaBelle</li>
+<li><span>Rock Your Baby</span> George McCrae</li>
+<li><span>Autobahn</span> Kraftwerk</li>
+<li><span>Killer Queen</span> Queen</li>
+<li><span>Tiger Feet</span> Mud</li>
+<li><span>Rebel Rebel</span> David Bowie</li>
+<li><span>Pick Up The Pieces</span> The Average White Band</li>
+</ol>
+</div>
+</div>
+<div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+<div id="1973" class="box box-dark rounded-sm">
+<h3 class="align-center mb-2 caption text-muted">Favourite Hits Of 1973</h3>
+<div class="d-flex justify-content-center flex-wrap">
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Spotify playlist link not yet available">Open in Spotify</a>
+</div>
+<ol>
+<li><span>Benny And The Jets</span> Elton John</li>
+<li><span>Live And Let Die</span> Wings</li>
+<li><span>Can The Can</span> Suzi Quatro</li>
+<li><span>Nutbush City Limits</span> Ike &amp; Tina Turner</li>
+<li><span>Goodbye Yellow Brick Road</span> Elton John</li>
+<li><span>I Can't Stand The Rain</span> Ann Peebles</li>
+<li><span>Cum On Feel The Noize</span> Slade</li>
+</ol>
+</div>
+</div>
+<div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+<div id="1972" class="box box-dark rounded-sm">
+<h3 class="align-center mb-2 caption text-muted">Favourite Hits Of 1972</h3>
+<div class="d-flex justify-content-center flex-wrap">
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Spotify playlist link not yet available">Open in Spotify</a>
+</div>
+<ol>
+<li><span>Superstition</span> Stevie Wonder</li>
+<li><span>Back Stabbers</span> The O'Jays</li>
+<li><span>Sugar Me</span> Lynsey De Paul</li>
+<li><span>Walk On The Wild Side</span> Lou Reed</li>
+<li><span>Virginia Plain</span> Roxy Music</li>
+<li><span>Frankenstein</span> The Edgar Winter Group</li>
+<li><span>Silver Machine</span> Hawkwind</li>
+<li><span>Sylvia</span> Focus</li>
+<li><span>Do It Again</span> Steely Dan</li>
+</ol>
+</div>
+</div>
+<div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+<div id="1971" class="box box-dark rounded-sm">
+<h3 class="align-center mb-2 caption text-muted">Favourite Hits Of 1971</h3>
+<div class="d-flex justify-content-center flex-wrap">
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Spotify playlist link not yet available">Open in Spotify</a>
+</div>
+<ol>
+<li><span>Let's Stay Together</span> Al Green</li>
+<li><span>Life On Mars?</span> David Bowie</li>
+<li><span>Family Affair</span> Sly &amp; The Family Stone</li>
+<li><span>Maggie May</span> Rod Stewart</li>
+<li><span>Diamonds Are Forever</span> Shirley Bassey</li>
+<li><span>Double Barrel</span> Dave &amp; Ansil Collins</li>
+<li><span>It's Too Late</span> Carole King</li>
+<li><span>Gypsies, Tramps And Thieves</span> Cher</li>
+</ol>
+</div>
+</div>
+<div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
+<div id="1970" class="box box-dark rounded-sm">
+<h3 class="align-center mb-2 caption text-muted">Favourite Hits Of 1970</h3>
+<div class="d-flex justify-content-center flex-wrap">
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open in Apple Music</a>
+<a href="#" class="btn btn-sm align-center m-1 width-50-then-100 disabled" aria-disabled="true" tabindex="-1" aria-label="Spotify playlist link not yet available">Open in Spotify</a>
+</div>
+<ol>
+<li><span>Band Of Gold</span> Freda Payne</li>
+<li><span>Move On Up</span> Curtis Mayfield</li>
+<li><span>Voodoo Child (Slight Return)</span> Jimi Hendrix</li>
+<li><span>Ready or Not Here I Come...</span> The Delfonics</li>
+<li><span>I Want You Back</span> The Jackson Five</li>
+<li><span>Memo From Turner</span> Mick Jagger</li>
+<li><span>Lola</span> The Kinks</li>
+</ol>
+</div>
+</div>
+</div>
+</div>
+
 <div class="tab-pane " id="atoz">
 <div class="row">
 <div class="col-xs-12">
-<div class="table-responsive shade-50 pas mvd">
+<div class="table-responsive shade-50 pas mvm">
 <table class="table table-hover table-striped table-center mvm" id="faves7079">
 <thead> 
 <tr>
@@ -1678,149 +1919,111 @@
 </div><!-- end row -->
 </div><!-- end tab -->
 
-          <div class="tab-pane d-none" id="abigdig">
+          <div class="tab-pane" id="abigdig">
             <div class="row no-gutters phm">
               <div class="col-12 ">
                 <div class="row">
                   <div class="col col-sm-6 col-md-4">
 
-                    <div class="card pos-rel box-pictorial bg-abigdig-2026">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/Suv8reB0Qi8ygx2j6z_wfoSh6vM96OJXkflLFZXthRs/rs:fit/g:sm/q:90/h:423/w:499/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTE2MzI5/OTUyLTE3NjYxMDk1/NzAtOTg1Ni5qcGVn.jpeg');background-size:150%;background-position:center 40%;">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 1979 <br>Big Dig</div>
-                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Artist</p></div></div>
+                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by...</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2026-big-dig/pl.u-EdAVVY4CN0NZk" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/210LNSGX02ECJrM4l5c2Wd?si=9f2555bf77704f88" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2025">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/sCclLweVQo4AOXW1Pcobnr9Ly390jE4OtkQfLofRx3k/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTQ5NjEx/NjctMTYyNzQ2NDEy/My05NjE0LmpwZWc.jpeg');background-size:175%;background-position:center 15%;">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 1978 <br>Big Dig</div>
-                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Artist</p></div></div>
+                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by...</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/6q050vnN9yw219H7kb3pNG?si=6ab2f8d7112943ef" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2025-big-dig/pl.u-MDAWWqWTXYX51" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/5IBHzkKWHuTqfNanv8DqPb?si=4068db3a1f21403e" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2024">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/hmVKTzG1Mw7kzHlhik1IZwdwLgNP1F7QxH71BHSPKwY/rs:fit/g:sm/q:90/h:396/w:395/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTM0MDA4/MjQtMTU4MTExMzk2/MC03MzgyLnBuZw.jpeg');">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 1977 <br>Big Dig</div>
-                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Artist</p></div></div>
+                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by...</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/0zOoPaM2EGGxqGbi9x5nR3?si=f9ef0d74c6554184" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2024-big-dig/pl.u-06oxxNNTyzyvk" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/0xmvLrda3nXKvnkCXeFWV4?si=dc56c8ba5c6e4dcf" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2023">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/K7oA7wPkNAkTY0XXcQtAAQn1ESie-ZZhaxyMRij2rvQ/rs:fit/g:sm/q:90/h:600/w:552/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTkzNjY2/NS0xNjU3NjkyMzE5/LTE5MTEuanBlZw.jpeg');background-size:120%;background-position:0 30%;">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 1976 <br>Big Dig</div>
-                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Artist</p></div></div>
+                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by...</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/5w3qvXCBEDQQP2HkiAcM9n?si=482c972816174cba" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2023-big-dig/pl.u-XkD00ZrUW7WpM" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/0HbDTKfToaSp8sF2Qwpgnc?si=34fc5a0cf1a74972" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2022">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/BnnbzRU2JZI7YgZdFmchc3IDh06NW4S9LDPsRRsyd00/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTU4MzUw/NjYtMTYzNTIwOTYy/My05ODg1LmpwZWc.jpeg');background-size:150%;background-position:15% 30%;">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 1975 <br>Big Dig</div>
-                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Artist</p></div></div>
+                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by...</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/27OERXX3zQbFsckUOxxDco?si=1b098253fe674fb5" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2022-big-dig/pl.u-06oxxmyTyzyvk" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/5S6HxbhBU0oy3Wa6bEkQAa?si=6d3827b4630a4d82" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2021">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/MWcHVMl1eaqk4vOdX0K4olas_qZ9pYxWeaoCg4o_7_Q/rs:fit/g:sm/q:90/h:436/w:436/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTM1NjU5/NDktMTUyNDEwNDYy/OS04NTc3LmpwZWc.jpeg');background-size:150%;background-position: 35% 45%;">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 1974 <br>Big Dig</div>
-                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Artist</p></div></div>
+                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by...</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/5brV168NxBmX4TwgVrAtsd?si=a7eee08d438847d1" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2021-big-dig/pl.u-EdAVVldtN0NZk" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/55INZxW6B3rhkKAAxXU07z?si=b0d09ea6ac5744f8" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2020">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/KFwGloi0d8L9n2UFlYrdQVFjeHxAmBR7uuR4GlEUEmU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTMzODU4/MDUtMTY4MzczMTM4/NS0yNzE3LnBuZw.jpeg');">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 1973 <br>Big Dig</div>
-                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Artist</p></div></div>
+                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by...</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/2EYBGRFHSrKCKgFwIDxM6r?si=1d63cb2229374e6d" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2020-big-dig/pl.u-MDAWWljCXYX51" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/43I51eTq2seN7cn1aPpMEf?si=7e779bb61e8d4837" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
 
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2020">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/KFwGloi0d8L9n2UFlYrdQVFjeHxAmBR7uuR4GlEUEmU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTMzODU4/MDUtMTY4MzczMTM4/NS0yNzE3LnBuZw.jpeg');">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 1972 <br>Big Dig</div>
-                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Artist</p></div></div>
+                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by...</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/2EYBGRFHSrKCKgFwIDxM6r?si=1d63cb2229374e6d" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2020-big-dig/pl.u-MDAWWljCXYX51" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/5nmcLWvxnm2gAU33A6F21r?si=27ab0001f3124cb3" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
 
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2020">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/KFwGloi0d8L9n2UFlYrdQVFjeHxAmBR7uuR4GlEUEmU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTMzODU4/MDUtMTY4MzczMTM4/NS0yNzE3LnBuZw.jpeg');">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 1971 <br>Big Dig</div>
-                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Artist</p></div></div>
+                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by...</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/2EYBGRFHSrKCKgFwIDxM6r?si=1d63cb2229374e6d" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2020-big-dig/pl.u-MDAWWljCXYX51" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/2tfcSv4sbMakOFDthGRi8i?si=de4e464d8d294d98" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
 
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2020">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/KFwGloi0d8L9n2UFlYrdQVFjeHxAmBR7uuR4GlEUEmU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTMzODU4/MDUtMTY4MzczMTM4/NS0yNzE3LnBuZw.jpeg');">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 1970 <br>Big Dig</div>
-                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Artist</p></div></div>
+                    <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by...</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/2EYBGRFHSrKCKgFwIDxM6r?si=1d63cb2229374e6d" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2020-big-dig/pl.u-MDAWWljCXYX51" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/6HWijDdaHKlSth10KsgL3A?si=b3c9e2fa223e4e89" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2"  tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
@@ -1833,38 +2036,60 @@
 </div><!-- end col -->
 </div><!-- end row -->
 
-<div class="row py-5">
-<div class="col-12 text-center">
-<h3>More Favourites</h3>
-<p class="py-2 m-auto text-center w-75 mb-4">Year by year, decade by decade. Ranked playlists of tracks by categories including Instrumentals, Non-Singles and 100 favourite UK chart hits for each year of the 1970s, 1980s, 1990s and 2000s.</p>
-</div>
-<div class="col-xs-12 col-sm-6 col-md-4">
-<a href="/music/faves/80s/" class="card box-pictorial">
-<div class="box-pictorial-bg bg-favourites-ukcharthits-eighties"></div>
-<span class="card-img-overlay content-caption subject-title icon-play">Favourites of<br>1980-1989</span>
-</a>
-</div>
-<div class="col-xs-12 col-sm-6 col-md-4">
-<a href="/music/faves/90s/" class="card box-pictorial">
-<div class="box-pictorial-bg bg-favourites-ukcharthits-nineties"></div>
-<span class="card-img-overlay content-caption subject-title icon-play">Favourites of<br>1990-1999</span>
-</a>
-</div>
-<div class="col-xs-12 col-sm-6 col-md-4">
-<a href="/music/faves/00s/" class="card box-pictorial">
-<div class="box-pictorial-bg bg-2005-2009"></div>
-<span class="card-img-overlay content-caption subject-title icon-play">Favourites of<br>2000-2009</span>
-</a>
-</div>
-</div><!-- end row-->
 </div>
 </div>
 
 </section>
 </div>
  
+<!-- More Favourites: start -->
+<nav class="container py-5" aria-label="Favourites decade by decade">
+  <div class="row">
+    <div class="col-12 text-center">
+      <h3>Favourites decade by decade</h3>
+      <p class="py-2 m-auto text-center mb-4">Explore favourite tracks from every decade.</p>
+    </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/20s/" class="card box-pictorial box-pictorial-unfiltered">
+          <div class="box-pictorial-bg bg-2020-2029"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>2020-2029</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/10s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-2010-2019"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>2010-2019</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/00s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-2000-2009"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>2000-2009</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/90s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-favourites-ukcharthits-nineties"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>1990-1999</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/80s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-favourites-ukcharthits-eighties"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>1980-1989</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/70s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-favourites-ukcharthits-seventies"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>1970-1979</span>
+        </a>
+      </div>
+  </div>
+</nav>
+<!-- More Favourites: end -->
 <footer>
-<a href="https://ghostfood.uk"><img src="../../../img/icon-ghostfood.png" class="swing"></a><br/>
+<a href="https://ghostfood.uk"><span class="ghostfood-icon swing"><img src="../../../img/icon-ghostfood.png"></span></a><br/>
  <span class="small">
 © Ghost Food Productions
  </span>
@@ -1876,78 +2101,10 @@
 <script src="../../../js/functions-general.js"></script>
 <script src="../../../js/favourites-tabs.js"></script>
 <script src='../../../js/jquery.dataTables.min.js'></script>
-<script>
-{
-  const categories = [
-    { label: 'HIT SINGLES', cardLabel: 'HIT SINGLE', style: 'hue-outline-spinlite' },
-    { label: 'NON-HIT SINGLES', cardLabel: 'NON-HIT SINGLE', style: 'hue-outline-tanglite' },
-    { label: 'NON-SINGLES', cardLabel: 'NON-SINGLE', style: 'hue-outline-tanzlite' },
-    { label: 'INSTRUMENTALS', cardLabel: 'INSTRUMENTAL', style: 'hue-outline-emerlite' }
-  ];
-  const categoryCounts = new Map(categories.map(category => [category.cardLabel, 0]));
-  const yearCounts = new Map(Array.from({ length: 10 }, (_, index) => [String(1970 + index), 0]));
-  const artistCounts = new Map();
-  const artistCredits = new Map([
-    ['Earth, Wind And Fire', ['Earth, Wind And Fire']]
-  ]);
-  let otherYears = 0;
-
-  document.querySelectorAll('#top-tracks ol.boxed > li').forEach(card => {
-    const labels = new Set(Array.from(card.querySelectorAll('.badge'), badge => badge.textContent.trim()));
-    labels.forEach(label => {
-      if (categoryCounts.has(label)) {
-        categoryCounts.set(label, categoryCounts.get(label) + 1);
-      } else {
-        console.warn('Unrecognised track category:', label);
-      }
-    });
-    const yearText = card.querySelector('.mt-1.text-muted')?.textContent.trim();
-    const year = yearText?.match(/^\d{4}\b/)?.[0];
-    if (yearCounts.has(year)) {
-      yearCounts.set(year, yearCounts.get(year) + 1);
-    } else {
-      otherYears++;
-      if (!year) console.warn('Missing or invalid track year:', card);
-    }
-    const credit = card.querySelector('.flex-grow-1 p')?.textContent.trim();
-    if (credit) {
-      const artists = artistCredits.get(credit) || credit.split(',').map(artist => artist.trim());
-      new Set(artists).forEach(artist => {
-        if (artist) artistCounts.set(artist, (artistCounts.get(artist) || 0) + 1);
-        else console.warn('Missing artist in track credit:', card);
-      });
-    } else {
-      console.warn('Missing track artist:', card);
-    }
-  });
-
-  function addChip(container, label, count, style) {
-    const chip = document.createElement('span');
-    chip.className = 'badge badge-xs' + (style ? ' ' + style : '');
-    chip.textContent = count + ' ' + label;
-    container.appendChild(chip);
-  }
-
-  const categorySummary = document.getElementById('track-category-summary');
-  const yearSummary = document.getElementById('track-year-summary');
-  const artistSummary = document.getElementById('track-artist-summary');
-  categories.forEach(category => addChip(categorySummary, category.label, categoryCounts.get(category.cardLabel), category.style));
-  yearCounts.forEach((count, year) => addChip(yearSummary, 'FROM ' + year, count));
-  if (otherYears) addChip(yearSummary, 'OTHER / UNKNOWN', otherYears);
-  const artistsByCount = new Map();
-  Array.from(artistCounts)
-    .filter(([, count]) => count > 2)
-    .sort(([artistA, countA], [artistB, countB]) => countB - countA || artistA.localeCompare(artistB))
-    .forEach(([artist, count]) => {
-      if (!artistsByCount.has(count)) artistsByCount.set(count, []);
-      artistsByCount.get(count).push(artist);
-    });
-  artistsByCount.forEach((artists, count) => addChip(artistSummary, 'BY: ' + artists.join('; '), count));
-}
-</script>
+<script src="../../../js/favourites-track-summaries.js"></script>
 <script type="text/javascript">
 $('#faves7079').dataTable({
-dom: 'lfrpti',
+dom: 'lfrptip',
 aLengthMenu: [
 [25, 50, 100, 200, -1],
 [25, 50, 100, 200, "All"]

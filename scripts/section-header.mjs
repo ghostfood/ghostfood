@@ -42,18 +42,34 @@ const sectionContent = {
       <li><a href="#favourites">FAVOURITES</a></li>
       <li><a href="ukcharthits/">UK Chart hits</a></li>
       <li><a href="/ultramix">Ultramix</a></li>
-      <li><a href="#playindex">Playlists</a></li>
+      <li><a href="/music/tracks/">Tracks</a></li>
       <li><a href="#more">More</a></li>
     </ul>
   </div>`,
   },
 };
 
+const musicSubpageMenu = `  <nav id="nav-inner" class="music-subpage-menu d-flex align-items-end text-end p-0" aria-label="Music sections">
+    <label for="show-menu" class="show-menu ms-auto me-0"></label>
+    <input type="checkbox" id="show-menu" aria-label="Show music menu">
+    <ul id="menu">
+      <li><a href="/music/faves/artists/">Artists</a></li>
+      <li><a href="/music/faves/">Faves</a></li>
+      <li><a href="/music/tracks/">Tracks</a></li>
+      <li><a href="/music/videos/">Videos</a></li>
+    </ul>
+  </nav>`;
+
 export const headerPages = [
   { path: 'design', section: 'design', imagePrefix: '../img/', includeDetails: true },
   { path: 'music', section: 'music', imagePrefix: '../img/', includeDetails: true },
   { path: 'music/videos', section: 'music', imagePrefix: '../../img/', includeDetails: false },
-  { path: 'music/playlists', section: 'music', imagePrefix: '../../img/', includeDetails: false },
+  { path: 'music/tracks', section: 'music', imagePrefix: '../../img/', includeDetails: false },
+  { path: 'music/ukcharthits', section: 'music', imagePrefix: '../../img/', includeDetails: false },
+  { path: 'music/faves', section: 'music', imagePrefix: '../../img/', includeDetails: false },
+  ...['70s', '80s', '90s', '00s', '10s', '20s', 'artists'].map((page) => ({
+    path: `music/faves/${page}`, section: 'music', imagePrefix: '../../../img/', includeDetails: false,
+  })),
 ];
 
 export function renderSectionHeader(section, icon, { imagePrefix = '../img/', includeDetails = true } = {}) {
@@ -65,12 +81,13 @@ export function renderSectionHeader(section, icon, { imagePrefix = '../img/', in
   }
   const { title, details } = sectionContent[section];
   const sectionTitle = section === 'music' && !includeDetails ? `<a href="/music">${title}</a>` : title;
+  const headerDetails = section === 'music' && !includeDetails ? musicSubpageMenu : includeDetails ? details : '';
   return `${headerStart}
 <div class="col header-details">
   <div class="text-uppercase d-flex align-items-center">
-    <a href="/index.html" class="header-home-link text-dark fw-bold d-flex align-items-center"><img src="${imagePrefix}${icon}" alt="" class="me-1"><span>ghostfood.uk</span></a><span class="text-muted"><span class="mx-1">/</span>${sectionTitle}</span>
+    <a href="/index.html" class="header-home-link text-dark fw-bold d-flex align-items-center"><span class="ghostfood-icon me-1"><img src="${imagePrefix}${icon}" alt=""></span><span>ghostfood.uk</span></a><span class="text-muted"><span class="mx-1">/</span>${sectionTitle}</span>
   </div>
-${includeDetails ? `${details}\n` : ''}</div>
+${headerDetails ? `${headerDetails}\n` : ''}</div>
 ${headerEnd}`;
 }
 

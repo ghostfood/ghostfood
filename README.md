@@ -15,7 +15,7 @@ After deploying, check the actual host too:
 npm run check:routes -- https://ghostfood.uk
 ```
 
-This checks `/music`, `/music/videos`, `/music/playlists`, `/design` and `/ultramix`, with and without trailing
+This checks `/music`, `/music/videos`, `/music/tracks`, `/design` and `/ultramix`, with and without trailing
 slashes and with `/index.html`, against the local source files. Run it from
 the same revision that was deployed: undeployed edits will cause a mismatch.
 It follows HTTP redirects but does not execute JavaScript or test PHP. Check
@@ -28,12 +28,13 @@ If the host deploys a previously built artifact rather than running
 The shared header markup and section-specific content are defined in
 `scripts/section-header.mjs`. Edit that module rather than the generated
 header between the markers in the section pages. The header is
-regenerated in the Design, Music, Music videos and Music playlists static pages
+regenerated in the Design, Music, Videos, Tracks, Favourites and UK Chart Hits static pages
 by `npm run dev` and `npm run build`; run
 `npm run generate:section-headers` to update them without starting either.
 The generated HTML also works when the pages are opened directly from disk.
-The Music videos and playlists pages use the Music icon and linked title
-without the menu. Music headers use `public/css/music-section-header.css`.
+The Music subpages use the Music icon and linked title, with a menu for
+Artists, Faves, Tracks and Videos.
+Music headers use `public/css/music-section-header.css`.
 The Design and Music headers use `public/img/icon-ghostfood-design.png` and
 `public/img/icon-ghostfood-music.png` respectively when those files exist;
 until then they use `public/img/icon-ghostfood.png`. Add the PNG files and
@@ -41,7 +42,20 @@ regenerate the headers to switch icons. `icon-ghostfood-statjam.png` is
 reserved for a future Statjam header; the current Statjam pages do not use
 this module.
 
+The shared skull icon uses a `.ghostfood-icon` wrapper and
+`public/css/ghostfood-icon.css` for its hover and keyboard-focus eye effect.
+Adjust the two pseudo-element positions in that stylesheet to align the eyes.
+The effect remains visible without blinking when reduced motion is requested.
+
+The decade pages' Favourites decade by decade cards are generated from
+`scripts/favourites-navigation.mjs` during dev and build. Run
+`npm run generate:favourites-navigation` to update them separately.
+
 ## Homepage cards
+
+Homepage page styles, including slide backgrounds, are in the homepage-scoped
+section of `public/css/ghostfood.css`. Card component styles remain in
+`src/components/PromoCards.astro`.
 
 The Home, Statjam, Design, Music and Ultramix sections each have six card
 slots. To add images, edit the matching
@@ -92,7 +106,12 @@ It creates a JSON copy, a SQL dump and a compressed SQL dump in the ignored
 when it does not already contain a `playlist_tracks` table; the dump does not
 drop an existing table. The script refuses to overwrite existing export files.
 
-The deployed playlist table uses `public/music/playlists/tracks.php` with PHP 8.3
+The former `/music/playlists/` page redirects to `/music/tracks/`.
+The tracks section at `/music/tracks/` has a playlist details tab and a tracks
+playlisted tab. The latter's data and background manifest remain in
+`public/music/playlists/`.
+
+The deployed playlist table uses `public/music/tracks/tracks.php` with PHP 8.3
 and PDO MySQL. Create `playlist-db.php` on Hostinger three directories above
 `tracks.php` (for example, beside `public_html`, not inside it). This file is
 private server configuration: do not place it in the repository or a publicly

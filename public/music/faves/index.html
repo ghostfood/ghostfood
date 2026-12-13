@@ -12,11 +12,13 @@
 
 <link rel="stylesheet" type="text/css" href="../../css/ghostfood.css" />
 <link rel="stylesheet" type="text/css" href="../../css/ghostfood-music-2018.css" />
+<link rel="stylesheet" href="../../css/music-section-header.css" />
 <link rel="stylesheet" type="text/css" href="../../css/ghostfood-music-faves-8089.css" />
 <link rel="stylesheet" type="text/css" href="../../css/ghostfood-music-faves-7079.css" />
 <link rel="stylesheet" type="text/css" href="../../css/mod-data-table.css">
 <link rel="stylesheet" type="text/css" href="../../css/avenir.css" />
 <link href="https://fonts.googleapis.com/css?family=Oswald:300,400|Barlow+Condensed:100,400,700,900|Roboto:300,400,700|Roboto+Condensed:300,400,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900" rel="stylesheet">
 
 <style type="text/css">
 
@@ -169,27 +171,48 @@ tr.details td.details-control {
   border: 3px double rgba(250,254,255,.25);
 }
 </style>
+<link rel="stylesheet" href="../../css/ghostfood-icon.css">
 </head>
 <body id="background9099" class="music">
 
-<header>
-	<div class="container">
+<header class="header-lg w-100 music-section-header">
+<div class="container">
 <div class="row">
-<div class="col-12">
-<a href="index.html" class="hyperblock">ghostfood.uk/music</a>
-<h1>FAVOURITES<br/>1970-2019</h1>
-<p class="mam pax">All decade-based Top 100 Favourite tracks lists and playlists spanning five decades in specified categories.</p>
-<hr/>
+<!-- Shared section header: start -->
+<div class="col header-details">
+  <div class="text-uppercase d-flex align-items-center">
+    <a href="/index.html" class="header-home-link text-dark fw-bold d-flex align-items-center"><span class="ghostfood-icon me-1"><img src="../../img/icon-ghostfood.png" alt=""></span><span>ghostfood.uk</span></a><span class="text-muted"><span class="mx-1">/</span><a href="/music">Music</a></span>
+  </div>
+  <nav id="nav-inner" class="music-subpage-menu d-flex align-items-end text-end p-0" aria-label="Music sections">
+    <label for="show-menu" class="show-menu ms-auto me-0"></label>
+    <input type="checkbox" id="show-menu" aria-label="Show music menu">
+    <ul id="menu">
+      <li><a href="/music/faves/artists/">Artists</a></li>
+      <li><a href="/music/faves/">Faves</a></li>
+      <li><a href="/music/tracks/">Tracks</a></li>
+      <li><a href="/music/videos/">Videos</a></li>
+    </ul>
+  </nav>
 </div>
+<!-- Shared section header: end -->
 </div>
 </div>
 </header>
 <div class="container">
 <div class="row">
+<div class="col-12 align-center-then-left">
+<h1 class="music-page-title">Favourites<br/>1970-2019</h1>
+<p class="mam pax">All decade-based Top 100 Favourite tracks lists and playlists spanning five decades in specified categories.</p>
+<hr/>
+</div>
+</div>
+</div>
+<div class="container">
+<div class="row">
 <div class="col-12">
 <button id="btn-show-all-children" type="button">Expand All</button>
 <button id="btn-hide-all-children" type="button">Collapse All</button>
-<div class="table-responsive shade-50 pas mvd">
+<div class="table-responsive shade-50 pas mvm">
 <table class="table table-hover table-striped" id="faves7019">
 <thead> 
 <tr>
@@ -214,7 +237,7 @@ tr.details td.details-control {
 </div>
  
 <footer>
-<a href="https://ghostfood.uk"><img src="../../img/icon-ghostfood.png" class="swing"></a><br/>
+<a href="https://ghostfood.uk"><span class="ghostfood-icon swing"><img src="../../img/icon-ghostfood.png"></span></a><br/>
  <span class="small">
 © Ghost Food Productions
  </span>

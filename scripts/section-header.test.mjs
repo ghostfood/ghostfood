@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { headerEnd, headerStart, renderSectionHeader, replaceSectionHeader, resolveSectionIcon } from './section-header.mjs';
+import { readFile } from 'node:fs/promises';
+import { availableSectionIcons, headerEnd, headerPages, headerStart, renderSectionHeader, replaceSectionHeader, resolveSectionIcon } from './section-header.mjs';
 
 const defaultIcon = 'icon-ghostfood.png';
 
@@ -10,6 +11,7 @@ test('renders the appropriate content for each section', () => {
   for (const header of [design, music]) {
     assert.match(header, /ghostfood\.uk/);
     assert.match(header, /src="\.\.\/img\/icon-ghostfood\.png"/);
+    assert.match(header, /<span class="ghostfood-icon me-1"><img[^>]+><\/span>/);
   }
   assert.match(design, /\/<\/span>Design/);
   assert.match(design, /mannionsteve121 @ protonmail\.com/);
@@ -17,6 +19,7 @@ test('renders the appropriate content for each section', () => {
   assert.match(music, /\/<\/span>Music/);
   assert.match(music, /id="nav-inner"/);
   assert.match(music, /href="ukcharthits\/"/);
+  assert.match(music, /href="\/music\/tracks\/">Tracks<\/a>/);
   assert.doesNotMatch(music, /protonmail/);
   assert.throws(() => renderSectionHeader('other'), /Unknown section/);
   assert.throws(() => renderSectionHeader('design', 'icon-ghostfood-music.png'), /Invalid header icon/);
@@ -34,17 +37,22 @@ test('selects available section icons or the shared fallback', () => {
   assert.throws(() => resolveSectionIcon('other', icons), /Unknown section/);
 });
 
-test('renders a nested Music header without the menu', () => {
+test('renders a nested Music header with the subpage menu', () => {
   const options = { imagePrefix: '../../img/', includeDetails: false };
   const header = renderSectionHeader('music', 'icon-ghostfood-music.png', options);
   assert.match(header, /src="\.\.\/\.\.\/img\/icon-ghostfood-music\.png"/);
   assert.match(header, /\/<\/span><a href="\/music">Music<\/a>/);
-  assert.doesNotMatch(header, /id="nav-inner"|id="show-menu"|id="menu"/);
+  assert.match(header, /aria-label="Music sections"/);
+  assert.match(header, /id="show-menu" aria-label="Show music menu"/);
+  for (const [path, title] of [['faves/artists/', 'Artists'], ['faves/', 'Faves'], ['tracks/', 'Tracks'], ['videos/', 'Videos']]) {
+    assert.ok(header.includes(`href="/music/${path}">${title}</a>`));
+  }
+  assert.doesNotMatch(header, /href="#favourites"|href="ukcharthits\/"/);
   const html = `before\n${headerStart}\nold\n${headerEnd}\nafter`;
   const result = replaceSectionHeader(html, 'music', 'icon-ghostfood-music.png', options);
   assert.equal(result, `before\n${header}\nafter`);
   assert.equal(replaceSectionHeader(result, 'music', 'icon-ghostfood-music.png', options), result);
-  for (const pagePath of ['/music/videos', '/music/videos/', '/music/videos/index.html', '/music/playlists', '/music/playlists/', '/music/playlists/index.html']) {
+  for (const pagePath of ['/music/videos', '/music/videos/', '/music/videos/index.html', '/music/tracks', '/music/tracks/', '/music/tracks/index.html']) {
     assert.equal(new URL('../../img/icon-ghostfood-music.png', `https://example.test${pagePath}`).pathname, '/img/icon-ghostfood-music.png');
   }
 });
@@ -56,5 +64,23 @@ test('replaces only the marked header and rejects invalid markers', () => {
   assert.equal(replaceSectionHeader(result, 'music', defaultIcon), result);
   for (const invalid of ['', headerStart, `${headerEnd}${headerStart}`, html + headerStart, html + headerEnd]) {
     assert.throws(() => replaceSectionHeader(invalid, 'music', defaultIcon), /Expected exactly one/);
+  }
+});
+
+test('Music subpages use the shared nested header and title', async () => {
+  const paths = ['music/videos', 'music/tracks', 'music/faves', ...['70s', '80s', '90s', '00s', '10s', '20s', 'artists'].map((page) => `music/faves/${page}`), 'music/ukcharthits'];
+  const icon = resolveSectionIcon('music', await availableSectionIcons());
+  for (const path of paths) {
+    const config = headerPages.find((page) => page.path === path);
+    assert.ok(config, `${path} has a generated header`);
+    const html = await readFile(new URL(`../public/${path}/index.html`, import.meta.url), 'utf8');
+    assert.match(html, /<header class="header-lg w-100 music-section-header">/);
+    assert.match(html, /href="(?:\.\.\/)+css\/music-section-header\.css"/);
+    assert.match(html, /family=Inter\+Tight/);
+    assert.match(html, /<h1\b[^>]*class="music-page-title"/);
+    assert.equal(replaceSectionHeader(html, 'music', icon, config), html);
+    for (const suffix of ['', '/', '/index.html']) {
+      assert.equal(new URL(`${config.imagePrefix}${icon}`, `https://example.test/${path}${suffix}`).pathname, `/img/${icon}`);
+    }
   }
 });

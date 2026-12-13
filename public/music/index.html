@@ -88,11 +88,6 @@
     color: rgba(255,255,255,.9);
     border: 1px solid rgba(255,255,255,.15);
 }
-#playlists-index_wrapper > .top .dataTables_paginate {
-    clear: both;
-    width: 100%;
-    text-align: right;
-}
 section {
     padding:1rem 0;
 }
@@ -108,7 +103,7 @@ section:nth-of-type(1) {
     background: transparent;
 }
 section:nth-of-type(2) {
-    background: transparent;
+    background: linear-gradient(to bottom, black, rgba(10, 50, 60, 1));
     position: relative;
 }
 section h3 {
@@ -117,7 +112,6 @@ section h3 {
     margin: 1rem 0;
 }
 h1 {
-        font-size:6rem;
         font-weight:900;
 }
 #jump2juke {
@@ -257,15 +251,67 @@ h1 {
 }
 
 
+/* Twinkle Phase: The expression method is per-star phase staggering without layer travel. */
+.motion-starfield-twinkle {
+  --motion-duration: 6.0s;
+  --motion-intensity: 0.60;
+  position: absolute;
+  z-index:-2;
+  top:-3rem;
+  width: 100%;
+  min-height: 9rem;
+  height:100%;
+  height:stretch;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #02061779;
+}
+
+.motion-starfield-twinkle__star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 0 14px color-mix(in srgb, #67e8f9 58%, transparent);
+  animation: starfield-twinkle-phase var(--motion-duration) ease-in-out infinite;
+}
+
+.motion-starfield-twinkle__star:nth-child(1) { left: 18%; top: 26%; animation-delay: 0ms; }
+.motion-starfield-twinkle__star:nth-child(2) { left: 34%; top: 62%; animation-delay: -420ms; }
+.motion-starfield-twinkle__star:nth-child(3) { left: 58%; top: 32%; animation-delay: -920ms; }
+.motion-starfield-twinkle__star:nth-child(4) { left: 76%; top: 70%; animation-delay: -1380ms; }
+.motion-starfield-twinkle__star:nth-child(5) { left: 84%; top: 20%; animation-delay: -1860ms; }
+
+@keyframes starfield-twinkle-phase {
+  0%, 100% { opacity: .22; transform: scale(.62); }
+  50% { opacity: 1; transform: scale(calc(1.25 * var(--motion-intensity))); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-starfield-twinkle__star { animation: none; opacity: .72; }
+}
+
 @media screen and (max-width: 500px) {
 
+.video-clip {
+    margin-bottom: -100px;
+}
+.video-clip h2 {
+    font-size: 1.875rem;
+    margin-bottom: .5em;
+}
 .jukebox {
     margin-top:240px;
 }
-video {
-    scale: 1;
-    left:-100%;
-    position: fixed;
+#myVideo {
+    position: relative;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    left: 0;
+    top: 0;
+    scale: none;
 }
 
 header.header-lg h1 {
@@ -313,8 +359,9 @@ video {
 }
 @media screen and (min-width: 768px) {
 
-h1 {
-    font-size:9rem;
+.video-clip {
+    min-height: min(600px, calc(100vw * 480 / 854));
+    margin-bottom: -100px;
 }
 section h3 {
     font-size: 2rem;
@@ -338,15 +385,33 @@ section h3 {
 }
 }
 @media screen and (min-width: 1200px) {
+    .video-clip {
+        min-height: calc(100vw * 480 / 854);
+        max-height: none;
+    }
+    #videos {
+        margin-top: -270px;
+        padding-top: 150px;
+        background: linear-gradient(to bottom, transparent, rgba(10, 50, 60, 1));
+    }
+    #videos > div {
+        position: relative;
+        margin-top: -150px;
+    }
     .card-bg, .card-bg.card-bg-xs {
         min-height: 300px;
     }
 
-    h1 {
-        font-size:30rem;
-    }
 }
 @media screen and (min-width: 1600px) {
+.video-clip {
+    min-height: min(900px, calc(100vw * 480 / 854));
+}
+#myVideo {
+    width: 100%;
+    height: min(900px, calc(100vw * 480 / 854));
+    object-fit: cover;
+}
 .auto-grid-4 {
     --auto-grid-min-size: 17rem;
 }
@@ -356,6 +421,7 @@ section h3 {
 
 }
 </style>
+<link rel="stylesheet" href="../css/ghostfood-icon.css">
 </head>
 <body class="banner-music-home" class="music">
 <header class="header-lg w-100 music-section-header">
@@ -364,7 +430,7 @@ section h3 {
 <!-- Shared section header: start -->
 <div class="col header-details">
   <div class="text-uppercase d-flex align-items-center">
-    <a href="/index.html" class="header-home-link text-dark fw-bold d-flex align-items-center"><img src="../img/icon-ghostfood.png" alt="" class="me-1"><span>ghostfood.uk</span></a><span class="text-muted"><span class="mx-1">/</span>Music</span>
+    <a href="/index.html" class="header-home-link text-dark fw-bold d-flex align-items-center"><span class="ghostfood-icon me-1"><img src="../img/icon-ghostfood.png" alt=""></span><span>ghostfood.uk</span></a><span class="text-muted"><span class="mx-1">/</span>Music</span>
   </div>
   <div id="nav-inner" class="d-flex align-items-end text-end p-0">
     <label for="show-menu" class="show-menu ms-auto me-0"></label>
@@ -372,9 +438,9 @@ section h3 {
     <ul id="menu">
       <!-- <li><a href="#videos">Videos</a></li> -->
       <li><a href="#favourites">FAVOURITES</a></li>
-      <li><a href="ukcharthits/">UK Chart hits</a></li>
+      <li><a href="/music/ukcharthits/">UK Chart hits</a></li>
       <li><a href="/ultramix">Ultramix</a></li>
-      <li><a href="#playindex">Playlists</a></li>
+      <li><a href="/music/tracks/">Tracks</a></li>
       <li><a href="#more">More</a></li>
     </ul>
   </div>
@@ -385,7 +451,7 @@ section h3 {
 </div>
 </header>
   
-<section class="video-clip p-0 position-relative" style="max-height:600px;">
+<section class="video-clip p-0 position-relative">
     <div class="position-absolute start-0 top-0 w-100">
         <video autoplay muted loop id="myVideo">
 <source src="videos/src/mp4/gfm2112a.mp4" type="video/mp4">
@@ -394,7 +460,7 @@ section h3 {
 <div class="position-relative align-center width-100" style="top: 0;
   left: 0;
   transform: translate(0, 0);max-height:600px;">
-<h1 class="px-4">MUSIC</h1>
+<h1 class="px-4">This is MUSIC</h1>
 <h2 class="px-4">Playlists, mixes, videos and more</h2>
 
 </div>
@@ -402,97 +468,364 @@ section h3 {
 
 <section id="videos" class="align-center ">
 <div class="width-100-then-50 align-center">
-	<p class="lead px-4">Watch great music videos old and new from over 20 <a href="https://www.youtube.com/channel/UCY_890xi6SeeQs-fxlbAKhw?view_as=subscriber">YouTube playlists</a>, many adapted from their <a href="#playindex">Spotify and Apple Music</a> equivalents.</p>
+	<p class="lead px-4">Watch great music videos old and new from over 20 <a href="https://www.youtube.com/channel/UCY_890xi6SeeQs-fxlbAKhw?view_as=subscriber">YouTube playlists</a>, many adapted from their <a href="/music/tracks/">Spotify and Apple Music</a> equivalents.</p>
     <a role="button" href="videos/" class="align-center btn btn-lg btn-primary my-3">Watch Music Videos</a>
 </div>
 
 </section>
-<section class="align-center" id="favourites">
-<!-- <h3>Favourites</h3> -->
-<div class="width-max pan">
-<div class="container container-xl">
-    <div class="row pb-5">
-      <h3 class="my-4">Favourites decade by decade</h3>
-<div class="auto-grid auto-grid-3 grid-gap-sm">
-        <a href="faves/20s/" class="p-0 card card-bg position-relative bg-2020-2029">
-            <div class="card-body position-absolute bottom-0 w-100">
-    <h4 class="card-title display-6">2020-2029</h4>
-        </div>
-        </a>
-        <a href="faves/10s/" class="p-0 card card-bg position-relative bg-2010-2019">
-            <div class="card-body position-absolute bottom-0 w-100">
-    <h4 class="card-title display-6">2010-2019</h4>
-        </div>
-        </a>
-        <a href="faves/00s/" class="p-0 card card-bg position-relative bg-2000-2009">
-            <div class="card-body position-absolute bottom-0 w-100">
-    <h4 class="card-title display-6">2000-2009</h4>
-        </div>
-        </a>
-        <a href="faves/90s/" class="p-0 card card-bg position-relative bg-favourites-ukcharthits-nineties">
-            <div class="card-body position-absolute bottom-0 w-100">
-    <h4 class="card-title display-6">1990-1999</h4>
-        </div>
-        </a>
-        <a href="faves/80s/" class="p-0 card card-bg position-relative bg-favourites-ukcharthits-eighties">
-            <div class="card-body position-absolute bottom-0 w-100">
-    <h4 class="card-title display-6">1980-1989</h4>
-        </div>
-        </a>
-        <a href="faves/70s/" class="p-0 card card-bg position-relative bg-favourites-ukcharthits-seventies">
-            <div class="card-body position-absolute bottom-0 w-100">
-    <h4 class="card-title display-6">1970-1979</h4>
-        </div>
-        </a>
-</div>
+<section class="align-center" id="music-collections">
+  <nav class="container container-xl py-5" aria-label="Music collections">
+    <div class="row">
+    <div class="col-12 text-center pb-4">
+      <h3>Incredible music resources</h3>
+    </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/tracks/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">Cross the<br>Tracks</div>
+                <div class="d-flex my-2 text-faint w-50"><p>A searchable index of this site's playlists and the tracks they contain.</p></div>
+
           </div>
-        </div>
-      </div><!--inner -->
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/ukcharthits/" class="card box-pictorial">
+          <div id="uk-chart-hits-card-background" class="box-pictorial-bg bg-music-0000"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">UK Chart Hits<br>1952-2019</div>
+            <div class="d-flex my-2 text-faint w-50"><p>Playlists year by year of every available UK Chart Hit in order of entry.</p></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/ultramix" class="card box-pictorial">
+          <div id="ultramix-card-background" class="box-pictorial-bg bg-music-0000 bg-avatar-ultramix-00"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">Presenting the<br>Ultramix</div>
+            <div class="d-flex my-2 text-faint w-50"><p>An epic series of year-by-year mixes featuring dance music between 1990 and 2009.</p></div>
+          </div>
+        </a>
+      </div>
     </div>
-</div>       
-      </div><!--inner -->
+  </nav>
+</section>
+<section class="align-center" id="favourites">
+<nav class="container container-xl py-5" aria-label="Favourites decade by decade">
+  <div class="row">
+    <div class="col-12 text-center pb-4">
+      <h3>Favourites decade by decade</h3>
     </div>
-</div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/20s/" class="card box-pictorial box-pictorial-unfiltered">
+          <div class="box-pictorial-bg bg-2020-2029"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>2020-2029</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/10s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-2010-2019"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>2010-2019</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/00s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-2000-2009"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>2000-2009</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/90s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-favourites-ukcharthits-nineties"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>1990-1999</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/80s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-favourites-ukcharthits-eighties"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>1980-1989</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/70s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-favourites-ukcharthits-seventies"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>1970-1979</span>
+        </a>
+      </div>
+  </div>
+</nav>
 </section>
 <section class="align-center" id="timezones">
 <div class="width-max pan hue-tanz">
   <div class="container container-xl">
-    <div class="row pb-5">
-      <h3 class="my-4">Time Zones</h3>
-      <div class="auto-grid auto-grid-3 grid-gap-sm">
-        <a href="https://open.spotify.com/user/stevem78/playlist/1iHyWwvNC7ScDpuquSI1ii?si=8qOtcLCmRbKUaGpl9mEcoA" class="p-0 card card-bg position-relative bg-music-0000">
-          <div class="card-body position-relative d-flex flex-column justify-content-end w-100">
-            <h4 class="card-title display-6">10s Disco</h4>
-            <p class="card-text">100-120 BPM</p>
+    <div class="row">
+      <div class="col-12"><h3 class="my-4">Time Zones</h3></div>
+    </div>
+    <div class="row pb-4" aria-label="2020s Time Zones">
+      <div class="col-12 pb-4"><h4>The 2020s</h4></div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/20s/#categories" class="card box-pictorial box-pictorial-unfiltered">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('https://i.discogs.com/Suv8reB0Qi8ygx2j6z_wfoSh6vM96OJXkflLFZXthRs/rs:fit/g:sm/q:90/h:423/w:499/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTE2MzI5/OTUyLTE3NjYxMDk1/NzAtOTg1Ni5qcGVn.jpeg');background-size:150%;background-position:center 40%;"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">Favourites by category<br>2020-2029</div>
           </div>
         </a>
-        <a href="https://open.spotify.com/user/stevem78/playlist/28HuqEMEe0ne3zQiUiztBH?si=LDNPVIXcTm-21gRULVxaHQ" class="p-0 card card-bg position-relative bg-music-0000">
-          <div class="card-body position-relative d-flex flex-column justify-content-end w-100">
-            <h4 class="card-title display-6">10s Disco</h4>
-            <p class="card-text">120-130 BPM</p>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a class="card box-pictorial box-pictorial-unfiltered" role="link" aria-disabled="true">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('https://i.discogs.com/MWcHVMl1eaqk4vOdX0K4olas_qZ9pYxWeaoCg4o_7_Q/rs:fit/g:sm/q:90/h:436/w:436/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTM1NjU5/NDktMTUyNDEwNDYy/OS04NTc3LmpwZWc.jpeg');background-size:150%;background-position:35% 45%;"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">Index of Tracks<br>2020-2029</div>
           </div>
         </a>
-        <a href="https://open.spotify.com/user/stevem78/playlist/1r2wMSctzfa0TQZXGeAdnz?si=DzpbZQhzTLCNxGlFikTmcQ" class="p-0 card card-bg position-relative bg-music-0000">
-          <div class="card-body position-relative d-flex flex-column justify-content-end w-100">
-            <h4 class="card-title display-6">10s Techno</h4>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/20s/#abigdig" class="card box-pictorial box-pictorial-unfiltered">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('https://i.discogs.com/KFwGloi0d8L9n2UFlYrdQVFjeHxAmBR7uuR4GlEUEmU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTMzODU4/MDUtMTY4MzczMTM4/NS0yNzE3LnBuZw.jpeg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">A 20s<br>Big Dig</div>
           </div>
         </a>
-        <a href="https://open.spotify.com/playlist/6XXX3fsk8qGIf90CCV6jHE?si=09bde97f809148ec" class="p-0 card card-bg position-relative bg-music-0000">
-          <div class="card-body position-relative d-flex flex-column justify-content-end w-100">
-            <h4 class="card-title display-6">90s Extended Hits</h4>
-            <p class="card-text">Extended mixes of various hits between 1990 and 1999 including B.T., Faithless, Orbital, Primal Scream and Underworld.</p>
+      </div>
+    </div>
+    <div class="row pb-4" aria-label="2010s Time Zones">
+      <div class="col-12 pb-4"><h4>The 2010s</h4></div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/10s/#top-tracks" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-2010-2019"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">100 Favourite Tracks<br>2010-2019</div>
           </div>
         </a>
-        <a href="https://open.spotify.com/user/stevem78/playlist/0I0OiTZwKzBhwbzjTujjgl?si=QK95GPd5ROOhRAdSecaI1Q" class="p-0 card card-bg position-relative bg-music-0000">
-          <div class="card-body position-relative d-flex flex-column justify-content-end w-100">
-            <h4 class="card-title display-6">80s Extended Hits</h4>
-            <p class="card-text">Extended mixes of various hits between 1980 and 1989 including Art of Noise, Frankie Goes to Hollywood, New Order, Sisters of Mercy and Soft Cell.</p>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/10s/#categories" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-laurelhalo.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">Favourites by category<br>2010-2019</div>
           </div>
         </a>
-        <a href="https://open.spotify.com/user/stevem78/playlist/6z6E9eHBkkX4JUk9idZUbo?si=hIWqIdHBTEGtS5WnydMOyA" class="p-0 card card-bg position-relative bg-music-0000">
-          <div class="card-body position-relative d-flex flex-column justify-content-end w-100">
-            <h4 class="card-title display-6">70s Extended Hits</h4>
-            <p class="card-text">Extended mixes of various hits between 1970 and 1979 including Curtis Mayfield, Jimi Hendrix, Kraftwerk, Stevie Wonder and Television.</p>
+      </div>
+      <!-- <div class="col-12 col-sm-6 col-md-4">
+        <a class="card box-pictorial" role="link" aria-disabled="true">
+          <div class="box-pictorial-bg bg-music-0000"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">Index of Tracks<br>2010-2014</div>
+            <div class="d-flex my-2 text-faint"><p>Coming soon</p></div>
+          </div>
+        </a>
+      </div> -->
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/10s/#abigdig" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-grace.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">A 10s<br>Big Dig</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="row pb-4" aria-label="2000s Time Zones">
+      <div class="col-12 pb-4"><h4>The 2000s</h4></div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/00s/#top-tracks" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-theknife.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">100 Favourite Tracks<br>2000-2009</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/00s/#categories" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-daftpunk01.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">Favourites by category<br>2000-2009</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/00s/#favourites0509" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-rihanna.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">100 Favourite Hits<br>2005-2009</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/00s/#favourites0004" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-beyonce.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">100 Favourite Hits<br>2000-2004</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/00s/#atoz" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">Index of Tracks<br>2000-2004</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/00s/#abigdig" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">A 00s<br>Big Dig</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="row pb-4" aria-label="1990s Time Zones">
+      <div class="col-12 pb-4"><h4>The 1990s</h4></div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/90s/#top-tracks" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-saintetienne92.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">100 Favourite Tracks<br>1990-1999</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/90s/#categories" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-underworld96.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">Favourites by category<br>1990-1999</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/90s/#favourites9599" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-massiveattack98.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">100 Favourite Hits<br>1995-1999</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/90s/#favourites9094" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-depechemode90.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">100 Favourite Hits<br>1990-1994</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/90s/#atoz" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-klf.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">Index of Tracks<br>1990-1994</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/90s/#abigdig" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-juanatkins90.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">A 90s<br>Big Dig</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="row pb-4" aria-label="1980s Time Zones">
+      <div class="col-12 pb-4"><h4>The 1980s</h4></div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/80s/#top-tracks" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-petshopboys86.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">100 Favourite Tracks<br>1980-1989</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/80s/#categories" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-softcell.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">Favourites by category<br>1980-1989</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/80s/#favourites8589" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-madonna.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">100 Favourite Hits<br>1985-1989</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/80s/#favourites8084" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-prince84.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">100 Favourite Hits<br>1980-1984</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/80s/#atoz" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-adam.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">Index of Tracks<br>1980-1989</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/80s/#abigdig" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-808state90.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">An 80s<br>Big Dig</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="row pb-4" aria-label="1970s Time Zones">
+      <div class="col-12 pb-4"><h4>The 1970s</h4></div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/70s/#top-tracks" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">100 Favourite Tracks<br>1970-1979</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/70s/#categories" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-bowie75.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">Favourites by category<br>1970-1979</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a class="card box-pictorial" role="link" aria-disabled="true">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-donna.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">100 Favourite Hits<br>1975-1979</div>
+            <div class="d-flex my-2 text-faint"><p>In progress</p></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a class="card box-pictorial" role="link" aria-disabled="true">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-jones.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">100 Favourite Hits<br>1970-1974</div>
+            <div class="d-flex my-2 text-faint"><p>In progress</p></div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/70s/#atoz" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000" style="background-image:url('../img/music/faces/face-diana.jpg');"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">Index of Tracks<br>1970-1974</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/70s/#abigdig" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-music-0000"></div>
+          <div class="card-img-overlay content-caption start-0 top-0 p-2">
+            <div class="subject-title">A 70s<br>Big Dig</div>
           </div>
         </a>
       </div>
@@ -500,1052 +833,21 @@ section h3 {
   </div>
 </div>
 </section>
-
-<section class="align-center" id="playindex">
-<h3>Playlists archive</h3>
-<div class="width-max pan hue-tanz">
-
-    <div class="container container-xl">
-        <div class="row">
-            <div class="col-12">
-<div class="table-responsive shade-50 border-round-sm mvm">
-<table id="playlists-index" class="table table-hover table-striped mvm">
-<thead> 
-<tr>
-<th style="width:100px;min-width:48px !important;">First published <a href="__" class="sort active"></a></th>
-<th style="width:40%;min-width:150px;">Title <a href="__" class="sort"></a></th>
-<th style="width:100px;">Tracks <a href="__" class="sort"></a></th>
-<th style="width:20%;">Type <a href="__" class="sort"></a></th>
-<th style="width:20%;">Notes <a href="__" class="sort"></a></th>
-</tr> 
-</thead> 
-<tbody>
-    <tr>
-    <td data-order="2020-08-26"><div class="my-1">2020-08-26</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/2kQR91ercgnCdegX82LxZ5?si=4de2b9720f884011">Open</a></td>
-    <td><div class="align-left text-left p-1">More Instrumentals 2010-2019</div></td>
- <td>15+</td>
- <td>Specific to decade</td>
- <td>A varied selection of instrumental tracks from the 10s that were not included in the Favourites list</td>
-</tr>
-    <tr>
-    <td data-order="2020-08-26"><div class="my-1">2020-08-26</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/2BZ8U0PqeipfGbNVWbKQuc?si=a734e961ed954718">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Tracks 2010-2019</div></td>
- <td>100</td>
- <td>RANKED; Specific to decade</td>
- <td></td>
-</tr>
-    <tr>
-    <td data-order="2020-09-22"><div class="my-1">2020-09-22</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/6I727U6slBlPPyHvQwGmpE?si=38fe0ec635714643">Open</a></td>
-    <td><div class="align-left text-left p-1">Favourite under-rated hits of the 90s</div></td>
- <td>250</td>
- <td>Specific to decade</td>
- <td></td>
-</tr>
-    <tr>
-    <td data-order="2020-03-02"><div class="my-1">2020-03-02</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/3QXHiwHDALGUG6DzwqW7Wg?si=d0b9f5a3d47243c5">Open</a></td>
-    <td><div class="align-left text-left p-1">More Non Singles 2010-2019</div></td>
- <td>15+</td>
- <td>Specific to decade</td>
- <td>A varied selection of tracks from the 10s that were not released as singles nor included in the Favourites list</td>
-</tr>
-    <tr>
-    <td data-order="2020-10-12"><div class="my-1">2020-10-12</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/0fsvLR8iJgtgzt3g2LD6QZ?si=f026634e746f4799">Open</a></td>
-    <td><div class="align-left text-left p-1">More Non-Singles 2000-2009</div></td>
- <td>20+</td>
- <td>Specific to decade</td>
- <td>A varied selection of tracks from the 00s that were not released as singles nor included in the Favourites list</td>
-</tr>
-<tr>
-    <td data-order="2022-07-31"><div class="my-1">2022-07-31</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/5yeCAFEXgDWSlEKJBZxNub?si=3fd8790de45a4f10">Open</a></td>
-    <td><div class="align-left text-left p-1">2010s Late Bloomers and New Finds</div></td>
- <td>200+</td>
- <td>Specific to decade</td>
- <td>A varied selection of under-rated tracks from the 2010s</td>
-</tr>
-<tr>
-    <td data-order="2020-08-26"><div class="my-1">2020-08-26</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/5JSZqbJUKwG2NZW6lCoqJQ?si=wQ1EM3lYR-2Ra5z6BG_8Hg">Open</a></td>
-    <td><div class="align-left text-left p-1">More Instrumentals 2000-2009</div></td>
- <td>30+</td>
- <td>Specific to decade</td>
- <td>A varied selection of instrumental tracks from the 00s that were not included in the Favourites list</td>
-</tr>
-<tr>
-    <td data-order="2020-07-29"><div class="my-1">2020-07-29</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/6oWgki4ekOph1GHC1wGLhy?si=9I5MD21EQVuCYFBuZBh__Q">Open</a></td>
-    <td><div class="align-left text-left p-1">Lockdown Blues</div></td>
- <td>43</td>
- <td>Vaguely thematic</td>
- <td>A varied selection of music for the time</td>
-</tr>
-<tr>
-    <td data-order="2020-07-29"><div class="my-1">2020-07-29</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/3rBvBuh0lcTsTj8RzgynqM?si=mUWDfqqFTYewezProj8dmA">Open</a></td>
-    <td><div class="align-left text-left p-1">Saint Etienne presents: Songs For A Central Park Picnic</div></td>
- <td>23</td>
- <td>Conceptual</td>
- <td>Based on the compilation released in 2013</td>
-</tr>
-<tr>
-    <td data-order="2019-12-31"><div class="my-1">2019-12-31</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/6yX04HCtWMEfo95swoK7KU?si=23EQo4xJSba0HaqsyhkEcg">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Hit Singles 1990-1999</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td>Favourite hits (UK singles peaking within the Top 75 chart) of the decade in reverse order</td>
-</tr>
-<tr>
-    <td data-order="2019-12-31"><div class="my-1">2019-12-31</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/32fB3663zFTqYaazO60o1L?si=m-XEOJzzRjaitwDE5fIQ1Q">Open</a></td>
-    <td><div class="align-left text-left p-1">Earcatchers 2019</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to year</div></td>
- <td>Favourite tracks of the year in reverse order</td>
-</tr>
-
-<tr>
-    <td data-order="2019-12-23"><div class="my-1">2019-12-23</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/28upgTOgSdXkiAkojgJ99t?si=_0Dn4K5HTQyEefesYxVN8w">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite hits of 1999</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to year</div></td>
- <td>In descending order, singles that spent one or more weeks in the UK Top 75 in 1999 on their first release including AA sides, EP tracks and 12" mixes or other extended versions. </td>
-</tr>
-
-<tr>
-    <td data-order="2019-12-23"><div class="my-1">2019-12-23</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/2C90CKQOwUzGFsJkhJiBub?si=Pwzp2ADGTkuAun14i1RKSg">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite hits of 1998</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to year</div></td>
- <td>In descending order, singles that spent one or more weeks in the UK Top 75 in 1998 on their first release including AA sides, EP tracks and 12" mixes or other extended versions. </td>
-</tr>
-<tr>
-    <td data-order="2019-10-01"><div class="my-1">2019-10-01</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/5f0zuJYOmAnA59p1A7rWXc?si=WKMLF_oeQtCnl28RQpZhgQ">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite hits of 1997</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to year</div></td>
- <td>In descending order, singles that spent one or more weeks in the UK Top 75 in 1997 on their first release including AA sides, EP tracks and 12" mixes or other extended versions. </td>
-</tr>
-<tr>
-    <td data-order="2019-07-27"><div class="my-1">2019-07-27</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/5gCg4RW0WssWxNwsdQXtWy?si=vQUBMREEQcOTN3PlTyZxIw">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite hits of 1996</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to year</div></td>
- <td>In descending order, singles that spent one or more weeks in the UK Top 75 in 1996 on their first release including AA sides, EP tracks and 12" mixes or other extended versions. </td>
-</tr>
-<tr>
-    <td data-order="2019-05-25"><div class="my-1">2019-05-25</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/4CAm9BBbi8MEwgCo2eVxWN?si=59SJwSpiTlOjdU2vRbksdg">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite hits of 1995</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to year</div></td>
- <td>In descending order, singles that spent one or more weeks in the UK Top 75 in 1995 on their first release including AA sides, EP tracks and 12" mixes or other extended versions. </td>
-</tr>
-
-<tr>
-    <td data-order="2019-02-22"><div class="my-1">2019-02-22</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/2RtAqWoNtt2tuEgHvoB1HP?si=doJT9RWbQhWBmAbHRpg3ww">Open</a></td>
-    <td><div class="align-left text-left p-1">Made Inside 2 Minutes</div></td>
- <td>150+</td>
- <td><div class="align-left text-left p-1">Specific to criteria</div></td>
- <td>Tracks no more than 2 minutes long</td>
-</tr>
-<tr>
-    <td data-order="2019-01-22"><div class="my-1">2019-01-22</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/0VAiGAIY8OKX1Pg6B5BUM9?si=wKzW_XFtQkGalZ15PSA5hA">Open</a></td>
-    <td><div class="align-left text-left p-1">BOLERODROME</div></td>
- <td>30+</td>
- <td><div class="align-left text-left p-1">Specific to track</div></td>
- <td>Different performances of the classical composer Ravel's piece 'Bolero'</td>
-</tr>
-<tr>
-    <td data-order="2018-12-31"><div class="my-1">2018-12-31</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/32fB3663zFTqYaazO60o1L?si=m-XEOJzzRjaitwDE5fIQ1Q">Open</a></td>
-    <td><div class="align-left text-left p-1">Earcatchers 2018</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to year</div></td>
- <td>Favourite tracks of the year in reverse order</td>
-</tr>
-<tr>
-    <td data-order="2018-12-01"><div class="my-1">2018-12-01</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/1g1sByldxY0xj9hpBzwFca?si=zFG-4ZZ0Q9W3SQ0vpgpLhw">Open</a></td>
-    <td><div class="align-left text-left p-1">Nextstep 2010-2019</div></td>
- <td>15+</td>
- <td><div class="align-left text-left p-1">Specific to genre/style</div></td>
- <td></td>
-</tr>
-
-<tr>
-    <td data-order="2018-11-04"><div class="my-1">2018-11-04</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/47nyuRCQEkpfEkmEpwv9JN?si=Ip0v9JkjStqMhDC3g3jnXA">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite hits of 1994</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to year</div></td>
- <td>In descending order, singles that spent one or more weeks in the UK Top 75 in 1994 on their first release including AA sides, EP tracks and 12" mixes or other extended versions. </td>
-</tr>
-<tr>
-    <td data-order="2018-10-14"><div class="my-1">2018-10-14</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/47nyuRCQEkpfEkmEpwv9JN?si=Ip0v9JkjStqMhDC3g3jnXA">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite hits of 1993</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to year</div></td>
- <td>In descending order, singles that spent one or more weeks in the UK Top 75 in 1993 on their first release including AA sides, EP tracks and 12" mixes or other extended versions. </td>
-</tr>
-<tr>
-    <td data-order="2018-09-14"><div class="my-1">2018-09-14</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/16eO3RcjSxOJtHxuNL763p?si=Iq11ITayShyXf2K4rXKpyw">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite hits of 1992</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to year</div></td>
- <td>In descending order, singles that spent one or more weeks in the UK Top 75 in 1992 on their first release including AA sides, EP tracks and 12" mixes or other extended versions. </td>
-</tr>
-<tr>
-    <td data-order="2018-09-02"><div class="my-1">2018-09-02</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/6TG2jm2NCeBDt6ENP5mCGk?si=SHc6Q5F_REGbDBb37ijM7A">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite hits of 1991</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to year</div></td>
- <td>In descending order, singles that spent one or more weeks in the UK Top 75 in 1991 on their first release including AA sides, EP tracks and 12" mixes or other extended versions. </td>
-</tr>
-
-
-
-<tr>
-    <td data-order="2018-06-02"><div class="my-1">2018-06-02</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/1iHyWwvNC7ScDpuquSI1ii?si=SbOhTTBNQG2svFObmfVF7w">Open</a></td>
-    <td><div class="align-left text-left p-1">Disco 2010-2019: BPM 100-120</div></td>
- <td>50+</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2018-06-02"><div class="my-1">2018-06-02</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/28HuqEMEe0ne3zQiUiztBH?si=fs8nCOalRsCg2gsMOj9yOg">Open</a></td>
-    <td><div class="align-left text-left p-1">Disco 2020-2019: BPM 120-130</div></td>
- <td>80+</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2018-05-29"><div class="my-1">2018-05-29</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/1r2wMSctzfa0TQZXGeAdnz?si=15YRNNUBTlaNXitdfwvGMw">Open</a></td>
-    <td><div class="align-left text-left p-1">Techno 2010-2019</div></td>
- <td>30+</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2018-05-01"><div class="my-1">2018-05-01</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/7eoVTI3oBLmDliqCs1PCrs?si=OKz-ieXuTIiqh9-Y-YO_BQ">Open</a></td>
-    <td><div class="align-left text-left p-1">Steve's Top 40th</div></td>
- <td>40</td>
- <td><div class="align-left text-left p-1">Specific to criteria</div></td>
- <td>Favourite track in the UK Top 40 singles chart for each week of each birthday of each year from 1979 to 2018</td>
-</tr>
-<!--
-<tr>
-<td data-order="2018-03-29"><div class="my-1">2018-03-29</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/4Xml5V9vaoejfnkcL2mzue?si=KeAiYZapSJqY-zkXPvKEUA">Open</a></td>
-<td><div class="align-left text-left p-1">Yes But...</div></td>
- <td>10</td>
- <td></td>
- <td>Interesting tracks but challenging listening</td>
- </tr>
--->
-
-
-<tr>
-    <td data-order="2018-01-30"><div class="my-1">2018-01-30</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/3IMwVNiVLFnWB0atySEq8s?si=Ws5CpikrR2Gj_L81DqNzpA">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite hits of 1990</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to year</div></td>
- <td>In descending order, singles that spent one or more weeks in the UK Top 75 in 1990 on their first release including AA sides, EP tracks and 12" mixes or other extended versions. </td>
-</tr>
-
-<tr>
-    <td data-order="2018-01-04"><div class="my-1">2018-01-04</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/1qH2ae2LgmQzRQ8K27DGlY?si=fLVdMfQDRlCRdZL-_iWl5A">Open</a></td>
-    <td><div class="align-left text-left p-1">GHOST.FM LITE</div></td>
- <td>1515</td>
- <td><div class="align-left text-left p-1">Compendium</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-12-31"><div class="my-1">2017-12-31</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/3JtZQ7pRCXwpUE20rOslvi?si=elaB8ieAST6vJcLMMbidLw">Open</a></td>
-    <td><div class="align-left text-left p-1">Earcatchers 2017</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to year</div></td>
- <td>Favourite tracks of the year in reverse order</td>
-</tr>
-<tr>
-    <td data-order="2017-11-26"><div class="my-1">2017-11-26</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/7LO68RuliCIjsMyfdZVJkM?si=iy6DYfWPTwKVTriMUgGgpw">Open</a></td>
-    <td><div class="align-left text-left p-1">A23</div></td>
- <td>38</td>
- <td></td>
- <td>Travel inspired</td>
-</tr>
-<tr>
-    <td data-order="2017-11-12"><div class="my-1">2017-11-12</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/7tmT0OZAXkEaDQ8ZmpEEix?si=V6CveJdPRB-CezBG7zwiIg">Open</a></td>
-    <td><div class="align-left text-left p-1">80s HOUSE</div></td>
- <td>19</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-11-05"><div class="my-1">2017-11-05</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/44645jRbjemXzJ631PNgiz?si=DKQ1tyQJThO0n-9YZml4ew">Open</a></td>
-    <td><div class="align-left text-left p-1">Disco 1978</div></td>
- <td>19</td>
- <td><div class="align-left text-left p-1">Specific to genre, year</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-11-05"><div class="my-1">2017-11-05</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/3VZxdlNEtdKifGvI7YwGy2?si=rFoRfW1CRTSifHUIk1LYzg">Open</a></td>
-    <td><div class="align-left text-left p-1">Disco 1979</div></td>
- <td>141</td>
- <td><div class="align-left text-left p-1">Specific to genre, year</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-11-05"><div class="my-1">2017-11-05</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/0ythPPXQ9ysZua3wE2cdNY?si=9MfPXBcjS8Gdo8KUCI0P5g">Open</a></td>
-    <td><div class="align-left text-left p-1">Disco 1980</div></td>
- <td>19</td>
- <td><div class="align-left text-left p-1">Specific to genre, year</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-11-05"><div class="my-1">2017-11-05</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/6v3L4itqHVhoyvQ6ke43UF?si=Q_lR5fIxRguj5hPteviXzg">Open</a></td>
-    <td><div class="align-left text-left p-1">Disco 1981</div></td>
- <td>21</td>
- <td><div class="align-left text-left p-1">Specific to genre, year</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-11-05"><div class="my-1">2017-11-05</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/4pngK1AyqZ36hBMuzucgaP?si=L1AOYjTfT6mOvDg0g7LEug">Open</a></td>
-    <td><div class="align-left text-left p-1">Disco 1982</div></td>
- <td>15</td>
- <td><div class="align-left text-left p-1">Specific to genre, year</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-11-05"><div class="my-1">2017-11-05</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/1Ke6HIO8KZRfJkRDEf2PY6?si=Cl5RfUb6RN-CU4i8wY51HQ">Open</a></td>
-    <td><div class="align-left text-left p-1">Disco 1983</div></td>
- <td>27</td>
- <td><div class="align-left text-left p-1">Specific to genre, year</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-11-05"><div class="my-1">2017-11-05</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/40abwqOeeyB2DqlOTxAwja?si=lEP07TxcQjqxhM0cheTTUA">Open</a></td>
-    <td><div class="align-left text-left p-1">Disco 1984</div></td>
- <td>17</td>
- <td><div class="align-left text-left p-1">Specific to genre, year</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-10-22"><div class="my-1">2017-10-22</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/7JY63UBPmoFiwV5ZpJBNN6?si=HZupaf1vRk6D4wlF1UWuPw">Open</a></td>
-    <td><div class="align-left text-left p-1">90s TECHNO</div></td>
- <td>18</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-10-11"><div class="my-1">2017-10-11</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/6z6E9eHBkkX4JUk9idZUbo?si=vi2dTpIGQC60WR1QMcfgYA">Open</a></td>
-    <td><div class="align-left text-left p-1">70s Extended Hits</div></td>
- <td>35</td>
- <td><div class="align-left text-left p-1">Specific to decade</div></td>
- <td>Longer versions of 70s classics</td>
-</tr>
-<tr>
-    <td data-order="2017-10-11"><div class="my-1">2017-10-11</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/7bI56GcZb6sIFc1RdTCN41?si=Q8019SpnTyeM6cGMm6GiJA">Open</a></td>
-    <td><div class="align-left text-left p-1">Favourites: Indie Rock & Alternative Pop hits 1985-1989</div></td>
- <td>35</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade half</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-10-11"><div class="my-1">2017-10-11</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/4oPq3Epzae1jA458lEmjEG?si=0cF4kvSBTjK_8x2wsVwmmA">Open</a></td>
-    <td><div class="align-left text-left p-1">Favourites: Soul & RnB hits 1985-1989</div></td>
- <td>77</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade half</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-10-11"><div class="my-1">2017-10-11</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/5oV4vjQwhxsbUFq9iPpLIQ?si=xJTTDmWXTxGWmCz8KCNwcA">Open</a></td>
-    <td><div class="align-left text-left p-1">Favourites: Synth Pop hits 1980-1989</div></td>
- <td>103</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-10-11"><div class="my-1">2017-10-11</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/1N8Nypx9A4rwnTfcI43DqD?si=bbMj-BgETKqNiw7qnzTvzw">Open</a></td>
-    <td><div class="align-left text-left p-1">Favourites: Electro, House & Techno hits 1980-1989</div></td>
- <td>69</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-09-21"><div class="my-1">2017-09-21</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/30LWxTjcTCMAAYgT1hsSFh?si=GEZBbMzrQkqzIUjmpZdKYg">Open</a></td>
-    <td><div class="align-left text-left p-1">Favourites: MOR & AOP hits 1980-1989</div></td>
- <td>151</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-09-21"><div class="my-1">2017-09-21</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/24kHHI8q7q1K8qzYwEVqiO?si=QjjRZpehRbywC-ATr96bNA">Open</a></td>
-    <td><div class="align-left text-left p-1">Favourites: Rock hits 1980-1989</div></td>
- <td>37</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-09-21"><div class="my-1">2017-09-21</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/6NYEw1YdSwUv7vPoekU0sr?si=CtXtCk-NQAulnEwsVPAP4g">Open</a></td>
-    <td><div class="align-left text-left p-1">Favourites: Power Pop & Rock hits 1980-1989</div></td>
- <td>97</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-09-21"><div class="my-1">2017-09-21</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/6gV7wFA3VDMluNd6dV8Hbd?si=rxWCkii8R9Wz18KDxS58Ag">Open</a></td>
-    <td><div class="align-left text-left p-1">Favourites: Pop hits 1980-1989</div></td>
- <td>193</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-09-21"><div class="my-1">2017-09-21</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/2R8RyKah9lDP8VufIBF6Mn?si=SeVa6gXeR6Kg5kVy_CBAxA">Open</a></td>
-    <td><div class="align-left text-left p-1">Favourites: Rap hits 1980-1989</div></td>
- <td>34</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-09-21"><div class="my-1">2017-09-21</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/6rlCybLkrTvtDxqrWDB06x?si=eCz1w74gRCS9CaM_xLyy_w">Open</a></td>
-    <td><div class="align-left text-left p-1">Favourites: Reggae & Related hits 1980-1989</div></td>
- <td>32</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-09-21"><div class="my-1">2017-09-21</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/3O4LFzY86sXYJXFw23baBO?si=yttGDrBgQbmNG63S-TUn_w">Open</a></td>
-    <td><div class="align-left text-left p-1">Favourites: New wave hits 1980-1984</div></td>
- <td>81</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade half</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-09-21"><div class="my-1">2017-09-21</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/2ThMflmEICINZ27lDFEI0S?si=flspg7hnRsqJb-e4LZiouQ">Open</a></td>
-    <td><div class="align-left text-left p-1">Favourites: Disco-Dance hits 1980-1984</div></td>
- <td>67</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade half</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-09-21"><div class="my-1">2017-09-21</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/2JkI0lLCTdgd5SYkapj1oh?si=ytWNLVnkSvKucaOEzPR0Qg">Open</a></td>
-    <td><div class="align-left text-left p-1">Favourites: Funk, Groove & Boogie hits 1980-1984</div></td>
- <td>89</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade half</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-09-21"><div class="my-1">2017-09-21</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/2G1ZacBglqAOihae9Qsjal?si=bbiEpqVERMC3rGiEgamaEw">Open</a></td>
-    <td><div class="align-left text-left p-1">Favourites: Soul & RnB hits 1980-1984</div></td>
- <td>20</td>
- <td><div class="align-left text-left p-1">Specific to genre, decade half</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-09-05"><div class="my-1">2017-09-05</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/7KMVJNanPVbCLqKU4FoZBL?si=70bhpP11SSOZGaGeMtX6kg">Open</a></td>
-    <td><div class="align-left text-left p-1">GHOST.FM LATE</div></td>
- <td>1620</td>
- <td></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-07-30"><div class="my-1">2017-07-30</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/7diR4zgMvUha2yj9BPqlR7?si=p_oyTkBuTVekSkQB6ESSPA">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Non-Singles 1990-1999</div></td>
- <td>50+</td>
- <td><div class="align-left text-left p-1">Specific to decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-07-26"><div class="my-1">2017-07-26</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/2UFNkRnFuEHdcGH6jOYpPj?si=oBUk4Te4SZmPbWwUPM8w4Q">Open</a></td>
-    <td><div class="align-left text-left p-1">Earcatchers Instrumental Dance</div></td>
- <td>105</td>
- <td></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-07-19"><div class="my-1">2017-07-19</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/0oFTb88T3oeySVXmYoUmse?si=AP_MvyfRTgKOJv2RbtXydw">Open</a></td>
-    <td><div class="align-left text-left p-1">Noughties Nook</div></td>
- <td>270</td>
- <td><div class="align-left text-left p-1">Specific to decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-07-19"><div class="my-1">2017-07-19</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/06IipOctcFprOGEnDcBlNW?si=M_1FVWMLSYSYiRNAcxRhrw">Open</a></td>
-    <td><div class="align-left text-left p-1">Nineties Nook</div></td>
- <td>68</td>
- <td><div class="align-left text-left p-1">Specific to decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-07-17"><div class="my-1">2017-07-17</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/7gBa9RbpikZX0SW1L4RrQA?si=MXwIy6eqTe6tjHhojZCazw">Open</a></td>
-    <td><div class="align-left text-left p-1">GHOST.FM DARK</div></td>
- <td>568</td>
- <td></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-07-17"><div class="my-1">2017-07-17</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/4b63eimZUrzLlTnbPWgfkN?si=KbKCGi_wSUGLy743fFmQqw">Open</a></td>
-    <td><div class="align-left text-left p-1">Big Bangers 00-09</div></td>
- <td>235</td>
- <td></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-07-17"><div class="my-1">2017-07-17</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/04YrWBNXKJfMkPcd7ewHoG?si=knF6CD3cSGelg3Rwgl3u8g">Open</a></td>
-    <td><div class="align-left text-left p-1">Bailiwick Beats 00-09</div></td>
- <td>19</td>
- <td><div class="align-left text-left p-1">Specific to decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-07-14"><div class="my-1">2017-07-14</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/0CIodA3HP8KAvMHVxuD0kl?si=r8hSTQ-PRfC6vCsX1xMZNg">Open</a></td>
-    <td><div class="align-left text-left p-1">80s GROOVES</div></td>
- <td>243</td>
- <td><div class="align-left text-left p-1">Specific to decade</div></td>
- <td></td>
-</tr>
-
-
-<tr>
-    <td data-order="2017-06-30"><div class="my-1">2017-06-30</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/0gLXfzW2msGlSTl2vSzj3O?si=CfYRDEYVTSCr4GkKlU9bkQ">Open</a></td>
-    <td><div class="align-left text-left p-1">Bailiwick Beats 90-99</div></td>
- <td>75</td>
- <td><div class="align-left text-left p-1">Specific to decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-06-27"><div class="my-1">2017-06-27</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/5IT2MHpw9b4eoWR1OBSqOO?si=uDO1WzgCQIOmGwIBs6zedA">Open</a></td>
-    <td><div class="align-left text-left p-1">Long Distance Disco</div></td>
- <td>31</td>
- <td></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-06-27"><div class="my-1">2017-06-27</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/7bVtEdQqaohMv3Vy5WwEr9?si=EZIdpuG9SiG3JpkJJqEmVA">Open</a></td>
-    <td><div class="align-left text-left p-1">Bailiwick Breaks 90-09</div></td>
- <td>60</td>
- <td><div class="align-left text-left p-1">Specific to decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-06-27"><div class="my-1">2017-06-27</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/02CUmvuSB7m8ImbFrZdX24?si=LXOQQl82Sl6IfRoXCUiBlw">Open</a></td>
-    <td><div class="align-left text-left p-1">GHOST.FM CLUB</div></td>
- <td>218</td>
- <td></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-06-27"><div class="my-1">2017-06-27</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/5Au9uGFWpqCxAJvxNFo3oi?si=-c9nh2RUSnqoLt8pfnusGg">Open</a></td>
-    <td><div class="align-left text-left p-1">FUKDAGLITZNGLAMMA</div></td>
- <td>84</td>
- <td></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-06-19"><div class="my-1">2017-06-19</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/0IaAtoy6E8vYglvNYcebAE?si=OGQ6IaBTTl-Os2IMhqx8tA">Open</a></td>
-    <td><div class="align-left text-left p-1">Favourite under-rated hits of the 80s</div></td>
- <td>120</td>
- <td><div class="align-left text-left p-1">Specific to decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-06-11"><div class="my-1">2017-06-11</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/6jN1P5qXnSkhkqDd7CzSaU?si=joYPVzSAToWeGgy87yiPTQ">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Hit Singles 1980-1989</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-06-06"><div class="my-1">2017-06-06</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/2DAWBV4EpCNNreBfImeQVA?si=83ggxbWXSAy1w-zpMR_8lA">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Instrumentals 1990-1999</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td>Finalised in late 2020</td>
-</tr>
-<tr>
-    <td data-order="2017-05-26"><div class="my-1">2017-05-26</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/5l7yQU6qUkpcXFrgpmd6pt?si=ZjoWVhDLQQi1mkFgjf6Kyg">Open</a></td>
-    <td><div class="align-left text-left p-1">80s DANCE HITS</div></td>
- <td>313</td>
- <td><div class="align-left text-left p-1">Specific to decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-05-26"><div class="my-1">2017-05-26</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/0I0OiTZwKzBhwbzjTujjgl?si=PGLYMHd0S6eGgSJEW48nfQ">Open</a></td>
-    <td><div class="align-left text-left p-1">80s EXTENDED HITS</div></td>
- <td>142</td>
- <td><div class="align-left text-left p-1">Specific to decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2017-05-17"><div class="my-1">2017-05-17</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/5BZTcgBElw1NHC6v7BlCel?si=COTIXiMNQwCKXicyjBd1gA">Open</a></td>
-    <td><div class="align-left text-left p-1">Earcatchers Mobile</div></td>
- <td>50</td>
- <td></td>
- <td>Mostly for older tunes as they are re/discovered, only the 50 most recent are listed with previous additions transferred to the appropriate 'A Big Dig' year-by-year playlists.</td>
-</tr>
-
-<!--
-<tr>
-<td data-order="2017-00-00"><div class="my-1">2017-00-00</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/5fXAGJXMLIpU9Q2Qrdf1kb?si=0zy_0eU8SsWYwCG4fi3u9w">Open</a></td>
-<td><div class="align-left text-left p-1">DePartYaLounj</div></td>
- <td>51</td>
- <td></td>
- <td></td>
- </tr>
--->
-
-<tr>
-    <td data-order="2016-12-31"><div class="my-1">2016-12-31</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/5M4dPDhaccCcnUyo3qKaDd?si=PUXcsIHWSC2rkGxMrZRaFA">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Hit Singles 2010-2019</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td>Finalised in January 2020</td>
-</tr>
-<tr>
-    <td data-order="2016-12-31"><div class="my-1">2016-12-31</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/1C4mImOevS5gDYT5OF65eI?si=-_lDU7YHT-O5mlMWfbF_xA">Open</a></td>
-    <td><div class="align-left text-left p-1">Earcatchers 2016</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to year</div></td>
- <td>Favourite tracks of the year in reverse order</td>
-</tr>
-
-
-<tr>
-    <td data-order="2016-12-28"><div class="my-1">2016-12-28</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/2N4M7GpjdAucJK4ZDuMSxP?si=t-xQ7FsRRXyjjnKoixz9Vg">Open</a></td>
-    <td><div class="align-left text-left p-1">Tracks from Speculator's Short Bus Radio 2006-2009</div></td>
- <td>75</td>
- <td></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2016-11-20"><div class="my-1">2016-11-20</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/3mYPJVvGPSfe3uZt0yF9QP?si=Q0PFuN1ITsKbUlPXo-NKdQ">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Instrumentals 1980-1989</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td>Finalised in late 2020</td>
-</tr>
-<tr>
-    <td data-order="2016-11-20"><div class="my-1">2016-11-20</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/58pVr1Gl3u9kAlkE1cqWUw?si=XkP9_SUwQm6mP7Kne6X9mw">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Instrumentals 1970-1979</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td>Finalised in 2020, a vaguely ranked 'pop leaning' list of instrumentals (some with brief vocals) in reverse order. Some instrumentals that entered the UK Top 40 chart instead appear in 100 Favourite Hit Singles 1970-1979.</td>
-</tr>
-<tr>
-    <td data-order="2016-11-17"><div class="my-1">2016-11-17</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/3iqlInhv97lTsbQwthNlaY?si=83klXOK6SkG67eAwE_8Lmg">Open</a></td>
-    <td><div class="align-left text-left p-1">pOptiMists O tIME</div></td>
- <td>428</td>
- <td></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2016-11-17"><div class="my-1">2016-11-17</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/21yMTDHzYFdSeoJK3MQepa?si=b-FZTQsLRMSFTWoeyjaS9w">Open</a></td>
-    <td><div class="align-left text-left p-1">Big Bangers 90-99</div></td>
- <td>126</td>
- <td><div class="align-left text-left p-1">Specific to decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2016-11-02"><div class="my-1">2016-11-02</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/4cixro8WLyM4NreadHYCW8?si=eVFCmKJqTkCaQxBEIe4kJw">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Hit Singles 1970-1979</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td>See <a href="faves/70s/">the full list</a> in the FAVOURITES section</td>
-</tr>
-<tr>
-    <td data-order="2016-10-06"><div class="my-1">2016-10-06</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/7Kts2AsXYgnCdbbzdjsxFW?si=SHxJyPuUT5OhrwQ4GprIIQ">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Instrumentals 2010-2019</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td>Finalised in January 2020</td>
-</tr>
-<tr>
-    <td data-order="2016-10-06"><div class="my-1">2016-10-06</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/5ZmjLILhUts7sglYpqirqp?si=BKqJpcWYQqO6LSUh3Ri-Ig">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Non-Singles 2010-2019</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td>Finalised in January 2020</td>
-</tr>
-<tr>
-    <td data-order="2016-10-06"><div class="my-1">2016-10-06</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/32sMJRksf7jyYBRONWlJ3l?si=iXnihKmQS3alZ9wniSCAKA">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Non-Hit Singles 2010-2019</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td>Finalised in January 2020</td>
-</tr>
-<tr>
-    <td data-order="2016-09-05"><div class="my-1">2016-09-05</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/56gaMwYKTya35NfaNYqGGh?si=YHqkOB6pTqqMNH2LNaatgg">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Hit Singles 2010-2014 </div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to half-decade</div></td>
- <td>Finalised in January 2015</td>
-</tr>
-<tr>
-    <td data-order="2016-09-05"><div class="my-1">2016-09-05</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/26BEVknumaA4QtuVuLtUBT?si=tEL4e7rFShuYkf46XApYWg">Open</a></td>
-    <td><div class="align-left text-left p-1">UK chart hits 10-14</div></td>
- <td>2143</td>
- <td><div class="align-left text-left p-1">Specific to half-decade</div></td>
- <td>Excludes re-entries of hits released before 2010</td>
-</tr>
-<tr>
-    <td data-order="2016-03-16"><div class="my-1">2016-03-16</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/5vWsldipyN3znTsQcmTUaM?si=dGxlXPTySu6y-zzrj4z2CQ">Open</a></td>
-    <td><div class="align-left text-left p-1">500 UK chart favourites 1970-1979</div></td>
- <td>503</td>
- <td><div class="align-left text-left p-1">Specific to decade</div></td>
- <td>Compiled from the <a href="ukcharthits-1970-1974.html">UK Chart hits</a> lists</td>
-</tr>
-<tr>
-    <td data-order="2016-02-27"><div class="my-1">2016-02-27</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/73YYpqKsg4UkI2KPx9v12t?si=dZ4L9YBYR6SUzIHrFw9r6Q">Open</a></td>
-    <td><div class="align-left text-left p-1">80s MELLOW</div></td>
- <td>264</td>
- <td></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2015-12-31"><div class="my-1">2015-12-31</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/2jKPbokF9YqkA6RHfchgdw?si=UVtwhcsrTiWZYRrpydeIEQ">Open</a></td>
-    <td><div class="align-left text-left p-1">Earcatchers 2015</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">Specific to year</div></td>
- <td>Favourite tracks of the year in reverse order</td>
-</tr>
-<tr>
-    <td data-order="2015-12-15"><div class="my-1">2015-12-15</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/3QR0cjWpjZmeqbgEzAcMPO?si=7K8IcjgmRqiZS_ZBY70-vQ">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Remixes & Edits 2010-2019</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td>Finalised in January 2020</td>
-</tr>
-<tr>
-    <td data-order="2015-12-15"><div class="my-1">2015-12-15</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/0PGnFKAA8FF3uy1DHXZVub?si=a0DKDLsCT_GK47-m_1bLng">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Remixes & Edits 1990-1999</div></td>
- <td>55</td>
- <td></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2015-06-10"><div class="my-1">2015-06-10</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/6PKZ669NZ02n285MHWpFWn?si=b28bS5rFSk-xJ3V4gurmkQ">Open</a></td>
-    <td><div class="align-left text-left p-1">41 singles that peaked at #41 in the UK chart</div></td>
- <td>41</td>
- <td></td>
- <td></td>
-</tr>
-
- <tr>
-    <td data-order="2014-12-31"><div class="my-1">2014-12-31</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/2KtI9UJkazECWlOauRzzop?si=CKWOYetTQSCToL531enGXQ">Open</a></td>
-    <td><div class="align-left text-left p-1">Earcatchers 2014</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">Specific to year</div></td>
- <td>Favourite tracks of the year in reverse order</td>
-</tr>
-<tr>
-    <td data-order="2014-02-16"><div class="my-1">2014-02-16</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/10AuvbWAVC6EkXQXqMFXwa?si=UhxMESR8QVC-EPJ83-OnNg">Open</a></td>
-    <td><div class="align-left text-left p-1">HIPPOS IN TANKS</div></td>
- <td>23</td>
- <td><div class="align-left text-left p-1">Specific to record label</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2014-02-16"><div class="my-1">2014-02-16</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/4wKQ2kJEXsUTva5T8XVSeI?si=F7Cwk136S_6T8f1_2bIjDg">Open</a></td>
-    <td><div class="align-left text-left p-1">Software Records</div></td>
- <td>20</td>
- <td><div class="align-left text-left p-1">Specific to record label</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2013-12-31"><div class="my-1">2013-12-31</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/3yApIB3amThSxty27ycf3p?si=0RruzH2sS3COpYlnBiP5ww">Open</a></td>
-    <td><div class="align-left text-left p-1">Earcatchers 2013</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">Specific to year</div></td>
- <td>Favourite tracks of the year in reverse order</td>
-</tr>
-<tr>
-    <td data-order="2013-10-13"><div class="my-1">2013-10-13</div>
- <a class="d-inline-flex btn btn-xs btn-primary mvs" href="https://open.spotify.com/playlist/4YlI9ZuspmKyaHEoAJDaW1?si=Z-c5ibsPQQujlHVMljfXoQ">Open</a></td>
-    <td><div class="align-left text-left p-1">Last.fm loved tracks</div></td>
- <td>827</td>
- <td></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2013-01-20"><div class="my-1">2013-01-20</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/17Sb78vHTTCiltRgBMwGH1?si=VPBc7NFfS7eu3NbebjoRuQ">Open</a></td>
-    <td><div class="align-left text-left p-1">Prince UK singles</div></td>
- <td>37</td>
- <td><div class="align-left text-left p-1">Specific to artist; chronological</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2012-12-31"><div class="my-1">2012-12-31</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/4gT5pS0SNvwpIOpZI4hQxt?si=JefcZzCaTLabL0Xdyj4gNQ">Open</a></td>
-    <td><div class="align-left text-left p-1">Earcatchers 2012</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">Specific to year</div></td>
- <td>Favourite tracks of the year in reverse order</td>
-</tr>
-<tr>
-    <td data-order="2012-04-05"><div class="my-1">2012-04-05</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/6SIE3wnzqoGw4TB0CZZOtX?si=EH1koMlqTPe3_H4uVUd-mg">Open</a></td>
-    <td><div class="align-left text-left p-1">ILM (I Love Music online community) Top 100 Tracks Of The 1970s</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2012-04-05"><div class="my-1">2012-04-05</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/5r0OGFExzXd0tygjFCg8Rh?si=PlLELzShQzOBakOFqerU3w">Open</a></td>
-    <td><div class="align-left text-left p-1">ILM (I Love Music online community) Top 100 Tracks Of The 1980s</div></td>
- <td>99</td>
- <td></td>
- <td></td>
-</tr>
-
-<tr>
-    <td data-order="2011-12-31"><div class="my-1">2011-12-31</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/62KiJ5ybA2gRv0Nu3ySJpW?si=kBsNsbDLS62dehi7giswAg">Open</a></td>
-    <td><div class="align-left text-left p-1">Earcatchers 2011</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">Specific to year</div></td>
- <td>Favourite tracks of the year in reverse order</td>
-</tr>
-<tr>
-    <td data-order="2011-12-31"><div class="my-1">2011-12-31</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/3fiXUTvtqlP8QQiDss4ZUn?si=P7beC4x3QxukN6-6wXZ60A">Open</a></td>
-    <td><div class="align-left text-left p-1">Earcatchers 2010</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">Specific to year</div></td>
- <td>Favourite tracks of the year in reverse order</td>
-</tr>
-<tr>
-    <td data-order="2011-11-06"><div class="my-1">2011-11-06</div>
- <a class="d-inline-flex btn btn-xs btn-primary mvs" href="https://open.spotify.com/playlist/1Xq2JkgDGfwiokGKVdouwz?si=8i_pixfHRhq-Pa-cDD7z-g">Open</a></td>
-    <td><div class="align-left text-left p-1">1976 50 Great Hits</div></td>
- <td>54</td>
- <td></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2011-09-25"><div class="my-1">2011-09-25</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/52G7duBBVvW2MgGIEUhfYU?si=_dGVqvfJQCa5eV3piJERXw">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Non-Hit Singles 2000-2009</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td>Favourite singles of the decade that failed to reach the UK Top 40 chart - in reverse order</td>
-</tr>
-<tr>
-    <td data-order="2011-09-25"><div class="my-1">2011-09-25</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/58DJCwfTFo94Gr2o0LXc8D?si=ypWJH_PeRWyrj-jy9ENk-A">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Hit Singles 2000-2009</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td>Favourite singles of the decade that reached the UK Top 40 chart - in reverse order</td>
-</tr>
-<tr>
-    <td data-order="2011-09-25"><div class="my-1">2011-09-25</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/0J06wkBCe676bEociGE8Cl?si=Jl0Jcuf6THyLijgkI-5OlQ">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Remixes & Edits 2000-2009</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td>Favourite remixes, edits and mash-ups of the decade in reverse order</td>
-</tr>
-<tr>
-    <td data-order="2011-09-25"><div class="my-1">2011-09-25</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/51X0WLmp3wxMTOqByrR0qF?si=_QOgY-ijSjWOW7nub9Zzbg">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Non-Singles 2000-2009</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td>Favourite tracks of the decade that were not released as singles in the UK - in reverse order</td>
-</tr>
-<tr>
-    <td data-order="2011-09-04"><div class="my-1">2011-09-04</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/1gAoskR9COKtKjc6C9tSDg?si=4JNMZoeHTDOzcOa9Jd00FQ">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Instrumentals 2000-2009</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td>Favourite instrumental tracks of the decade in reverse order</td>
-</tr>
-
-<tr>
-    <td data-order="2011-04-25"><div class="my-1">2011-04-25</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/62swzZoVDqy684QcVn1GSM?si=kLFPwpvyTgq-90aPmD0-UA">Open</a></td>
-    <td><div class="align-left text-left p-1">Hangover Lounge 110515</div></td>
- <td>30</td>
- <td></td>
- <td></td>
-</tr>
-
-<tr>
-    <td data-order="2010-12-16"><div class="my-1">2010-12-16</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/65xEYlnm1HHLATU6Lt70WJ?si=IxbguhRZQhSxMLzvMUQDqQ">Open</a></td>
-    <td><div class="align-left text-left p-1">Sample Parking Day And Night </div>
-</td>
- <td>150+</td>
- <td> </td>
- <td>Tracks sampled in other tracks</td>
-</tr>
-<tr>
-    <td data-order="2010-11-28"><div class="my-1">2010-11-28</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/1zjp5H7Fn6kwg5MPevQFmq?si=WG6Dc4PlQ7KzMG29S2QHqQ">Open</a></td>
-    <td><div class="align-left text-left p-1">The Mighty Robyn</div></td>
- <td>39</td>
- <td><div class="align-left text-left p-1">Specific to artist</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2010-11-26"><div class="my-1">2010-11-26</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/7FDnaI3s4OV1gyeySqUumH?si=DOhjfwQ8TaK98WC0CWsyXA">Open</a></td>
-    <td><div class="align-left text-left p-1">As sampled by Kanye West</div></td>
- <td>98</td>
- <td><div class="align-left text-left p-1">Specific to artist; criteria</div></td>
- <td></td>
-</tr>
-<tr>
-    <td data-order="2010-08-31"><div class="my-1">2010-08-31</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/2gtYVsVUVjWUHFy58xpaCf?si=JMYD1kSESGSB15sV-PozdA">Open</a></td>
-    <td><div class="align-left text-left p-1">The Scenic Route: Saint Etienne</div></td>
- <td>30</td>
- <td><div class="align-left text-left p-1">Specific to artist</div></td>
- <td>Favourite tracks excluding "A-side" hits</td>
-</tr>
-<tr>
-    <td data-order="2010-05-17"><div class="my-1">2010-05-17</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/4jA2ELeLzDUrcNvi2Z6GU0?si=LpIjYNn9Sv60Y_UBmY40XQ">Open</a></td>
-    <td><div class="align-left text-left p-1">The Brit Box: Dance '88-'99</div></td>
- <td>68</td>
- <td><div class="align-left text-left p-1">Specific to genres, time period</div></td>
- <td>An equivalent of the 'Brit Box' compilation of UK Indie rock and pop, covering British strains of House, Techno, Rap and Breakbeat from the end of the 20th century.</td>
-</tr>
-<tr>
-    <td data-order="2010-00-00"><div class="my-1">2010-00-00</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/7zGFFtixytmpusjQ3A2Ii2?si=U5eEDTBSTISqgMsY34uYMA">Open</a></td>
-    <td><div class="align-left text-left p-1">Origins of Big Beat (1988-1994)</div></td>
- <td>16</td>
- <td><div class="align-left text-left p-1">Specific to genre, time period</div></td>
- <td><div class="badge complete"></div><span class="small align-left pad-all-xs">COMPLETE</span></td>
-</tr>
-<tr>
-    <td data-order="2010-00-00"><div class="my-1">2010-00-00</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/12XrmOzxDJmXEGAeq2Ts5H?si=muZB9dogThOLdjYA8XOtQg">Open</a></td>
-    <td><div class="align-left text-left p-1">As sampled by Saint Etienne</div><div class="align-right align-inline width-100"></td>
- <td>50+</td>
- <td><div class="align-left text-left p-1">Specific to artist; criteria</div></td>
- <td>Also includes tracks that provided clear inspiration for specific Saint Etienne tracks without being sampled directly</td>
-</tr>
-<tr>
-    <td data-order="2010-00-00"><div class="my-1">2010-00-00</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/user/stevem78/playlist/225NqFz14N8017EeCQmUWW?si=dC3QuAWNSqyOEei26YP7qw">Open</a></td>
-    <td><div class="align-left text-left p-1">The Scenic Route: Pet Shop Boys</div></td>
- <td>40+</td>
- <td><div class="align-left text-left p-1">Specific to artist</div></td>
- <td>Favourite tracks excluding "A-side" hits</td>
-</tr>
-<tr>
-    <td data-order="2010-00-00"><div class="my-1">2010-00-00</div>
- <a class="d-flex btn btn-xs btn-primary max icon-spotify pe-4" href="https://open.spotify.com/playlist/2l5hZlWEIuaft3kBuEXuSb?si=_CeWb3mvTSuP1hNYNOxbHQ">Open</a></td>
-    <td><div class="align-left text-left p-1">100 Favourite Tracks 2000-2009</div></td>
- <td>100</td>
- <td><div class="align-left text-left p-1">RANKED; Specific to decade</div></td>
- <td>Favourite tracks of the decade in reverse order</td>
-</tr>
-</tbody> 
-</table>
-</div>
-</div>
-</div>
-</div>
-</div>
-</section>
 <footer>
+    <div class="position-absolute motion-starfield-twinkle" aria-label="Twinkle Phase">
+  <span class="motion-starfield-twinkle__star"></span>
+  <span class="motion-starfield-twinkle__star"></span>
+  <span class="motion-starfield-twinkle__star"></span>
+  <span class="motion-starfield-twinkle__star"></span>
+  <span class="motion-starfield-twinkle__star"></span>
+</div>
+    <div class="position-absolute motion-starfield-twinkle" aria-label="Twinkle Phase" style="transform: rotate(180deg);">
+  <span class="motion-starfield-twinkle__star"></span>
+  <span class="motion-starfield-twinkle__star"></span>
+  <span class="motion-starfield-twinkle__star"></span>
+  <span class="motion-starfield-twinkle__star"></span>
+  <span class="motion-starfield-twinkle__star"></span>
+</div>
     <div class="align-center" id="more">
         <h3>Out There</h3>
         <div class="width-max pan hue-tanz">
@@ -1576,7 +878,7 @@ section h3 {
 </div>
 </div>
 </div>
-<a href="https://ghostfood.uk"><img src="../img/icon-ghostfood.png" class="swing"></a><br/>
+<a href="https://ghostfood.uk"><span class="ghostfood-icon swing"><img src="../img/icon-ghostfood.png"></span></a><br/>
    <span class="small">  
 © Ghost Food Productions
    </span>
@@ -1588,10 +890,8 @@ section h3 {
 
 <!-- popper required to enable randomised first slide -->
 <script src="../js/functions-general.js"></script>
-<script src='../js/jquery.dataTables.min.js'></script>
-<!-- enables table with pagination, sorting and filtering -->
-<script src="../js/table-sort-numeric.js"></script>
-<!-- enables correct numerical sorting only AFTER datatables script -->
+<script src="../js/uk-chart-hits-background.js"></script>
+<script src="../js/ultramix-card-background.js"></script>
 <script>
 
 const video = document.getElementById("myVideo");
@@ -1618,16 +918,6 @@ document.getElementById("player").src=newSrc;
         var randomNumIndex = randomNum - 1;
         $('.carousel').carousel( randomNumIndex );
         $('.carousel-item').removeClass('');
-    $('#playlists-index').DataTable({
-        dom: '<"top"lfp>t<"bottom"i>',
-        order: [[0, 'desc']],
-        iDisplayLength: 25,
-        aLengthMenu: [
-            [25, 50, 100, -1],
-            [25, 50, 100, 'All']
-        ]
-    });
-    
 } );
 
 </script>

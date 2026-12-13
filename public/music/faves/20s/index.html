@@ -8,43 +8,784 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
     <link rel="stylesheet" href="../../../css/ghostfood.css" />
     <link rel="stylesheet" href="../../../css/ghostfood-music-2018.css" />
+    <link rel="stylesheet" href="../../../css/ghostfood-music.css" />
+    <link rel="stylesheet" href="../../../css/music-section-header.css" />
     <link rel="stylesheet" type="text/css" href="../../../css/grid-auto.css">
     <link rel="stylesheet" type="text/css" href="../../../css/mod-data-table.css">
     <link href="https://fonts.googleapis.com/css?family=Barlow+Condensed:100,400,700,900|Roboto:300,400,700|Roboto+Condensed:300,400,700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900" rel="stylesheet">
-  </head>
+  <link rel="stylesheet" href="../../../css/ghostfood-icon.css">
+
+</head>
   <body id="background2029" class="music banner-music-2029">
-    <header>
+    <header class="header-lg w-100 music-section-header">
       <div class="container">
         <div class="row">
-          <div class="col-xs-12 align-center-then-left">
-            <div class="mam">
-            <a href="index.html" class="px-1">GHOSTFOOD.UK</a> / <a href="/music" class="px-1">MUSIC</a>
-              <h1>FAVOURITES <br/>
-              2020-2029</h1>
-            </div>
-          </div>
-
+<!-- Shared section header: start -->
+<div class="col header-details">
+  <div class="text-uppercase d-flex align-items-center">
+    <a href="/index.html" class="header-home-link text-dark fw-bold d-flex align-items-center"><span class="ghostfood-icon me-1"><img src="../../../img/icon-ghostfood.png" alt=""></span><span>ghostfood.uk</span></a><span class="text-muted"><span class="mx-1">/</span><a href="/music">Music</a></span>
+  </div>
+  <nav id="nav-inner" class="music-subpage-menu d-flex align-items-end text-end p-0" aria-label="Music sections">
+    <label for="show-menu" class="show-menu ms-auto me-0"></label>
+    <input type="checkbox" id="show-menu" aria-label="Show music menu">
+    <ul id="menu">
+      <li><a href="/music/faves/artists/">Artists</a></li>
+      <li><a href="/music/faves/">Faves</a></li>
+      <li><a href="/music/tracks/">Tracks</a></li>
+      <li><a href="/music/videos/">Videos</a></li>
+    </ul>
+  </nav>
+</div>
+<!-- Shared section header: end -->
         </div>
       </div>
     </header>
     <div class="container">
       <div class="row">
+        <div class="col-xs-12 align-center-then-left">
+          <h1 class="music-page-title">Favourites<br/>2020-2029</h1>
+        </div>
+      </div>
+      <div class="row">
         <div class="col-xs-12">
           <div id="tabs">
             <ul class="nav nav-pills nav-justified align-center pvm">
-            <li class="d-none"><a href="#abigdig" data-toggle="tab">A Big Dig</a>
-            <div class="tri-down mar-auto"></div>
-            </li>
-          <li><a href="#categories" class="active" data-toggle="tab">Favourites by category</a>
+          <li><a href="#top-tracks" class="active" data-toggle="tab">100 Favourite Tracks 2020-2024</a>
           <div class="tri-down mar-auto"></div>
           </li>
+          <li><a href="#categories" data-toggle="tab">Favourites by category</a>
+          <div class="tri-down mar-auto"></div>
+          </li>
+            <li><a href="#abigdig" data-toggle="tab">A Big Dig</a>
+            <div class="tri-down mar-auto"></div>
+            </li>
 
         </ul>
-      <!-- <p class="py-4 m-auto text-center">* Tracks with asterisks appeared on EP (Extended Play) single releases. Only tracks released between January 2010 and December 2019 are eligible. Playlists are in descending order (100-1) but not all tracks listed may be playable in the playlists.</p> -->
+      <!-- <p class="py-4 m-auto text-center width-100-then-50">* Tracks with asterisks appeared on EP (Extended Play) single releases. Only tracks released between January 2010 and December 2019 are eligible. Playlists are in descending order (100-1) but not all tracks listed may be playable in the playlists.</p> -->
         <div class="tab-content w-100 py-4">
 
-          <div class="tab-pane d-none" id="abigdig">
+          <div class="tab-pane active" id="top-tracks">
+            <div class="row phm">
+              <div class="col-12 box box-dark rounded-sm">
+                <div class="auto-grid auto-grid-2">
+                  <div class="text-center-then-left">
+                    <p class="mx-2">A combined list of favourite tracks in progress.</p>
+                  </div>
+                </div>
+                <div class="track-summaries mb-3">
+                  <div id="track-year-summary" class="track-summary p-3 card m-0 shade-50" aria-label="Tracks by year and category" data-start-year="2020" data-categories="HIT SINGLE|NON-HIT SINGLE|NON-SINGLE|REMIX|INSTRUMENTAL|TBC"></div>
+                  <div id="track-artist-summary" class="track-summary p-3 m-0 box box-dark" aria-label="Tracks by artist"></div>
+                  <noscript><small class="text-muted">Enable JavaScript to see the track counts.</small></noscript>
+                </div>
+                <ol class="boxed auto-grid auto-grid-3 grid-gap-1">
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Secrets (Your Fire)</span><p class="text-muted m-0 p-0 py-1">Magdalena Bay</p><div class="mt-1 text-muted">2021</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Long Road Home</span><p class="text-muted m-0 p-0 py-1">Oneohtrix Point Never</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>The Magnificent Dance</span><p class="text-muted m-0 p-0 py-1">Thakzin</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Lick in Heaven</span><p class="text-muted m-0 p-0 py-1">Jessy Lanza</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Thing</span><p class="text-muted m-0 p-0 py-1">Au Suisse</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Rotting Hills</span><p class="text-muted m-0 p-0 py-1">Avalon Emerson</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>An Oral History Of My First Kiss</span><p class="text-muted m-0 p-0 py-1">Real Lies, Zoee</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Follow the Leader</span><p class="text-muted m-0 p-0 py-1">Magdalena Bay</p><div class="mt-1 text-muted">2021</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanzlite">Non-Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>4 American Dollars</span><p class="text-muted m-0 p-0 py-1">U.S. Girls</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Time (You and I)</span><p class="text-muted m-0 p-0 py-1">Khruangbin</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>In My Heart</span><p class="text-muted m-0 p-0 py-1">Mark Pritchard</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Moon Rider</span><p class="text-muted m-0 p-0 py-1">Ada</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>A Place To Lie</span><p class="text-muted m-0 p-0 py-1">Art School Girlfriend</p><div class="mt-1 text-muted">2023</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Lotus</span><p class="text-muted m-0 p-0 py-1">Lxury</p><div class="mt-1 text-muted">2021</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Better</span><p class="text-muted m-0 p-0 py-1">Joy Orbison, Lea Sen</p><div class="mt-1 text-muted">2021</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Just Do</span><p class="text-muted m-0 p-0 py-1">Stealing Sheep</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>I Want Blood (Ikonika Remix)</span><p class="text-muted m-0 p-0 py-1">Badlands</p><div class="mt-1 text-muted">2023</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-chamlite">Remix</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Oh Me, Oh My (Nicotine Patch)</span><p class="text-muted m-0 p-0 py-1">Real Lies</p><div class="mt-1 text-muted">2021</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Experience</span><p class="text-muted m-0 p-0 py-1">Victoria Monét, Khalid</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Valleys</span><p class="text-muted m-0 p-0 py-1">Working Men's Club</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Through Water</span><p class="text-muted m-0 p-0 py-1">Låpsley</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Times</span><p class="text-muted m-0 p-0 py-1">Buffalo Daughter</p><div class="mt-1 text-muted">2021</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Play What You Feel</span><p class="text-muted m-0 p-0 py-1">Fred P</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Continuum - Barker Remix</span><p class="text-muted m-0 p-0 py-1">Tangerine Dream</p><div class="mt-1 text-muted">2021</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-chamlite">Remix</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Dangerous Love</span><p class="text-muted m-0 p-0 py-1">Tiwa Savage</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Do It Without You</span><p class="text-muted m-0 p-0 py-1">Jacques Green</p><div class="mt-1 text-muted">2019</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>The Thrill</span><p class="text-muted m-0 p-0 py-1">Georgia, Maurice</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Let's Do It Again</span><p class="text-muted m-0 p-0 py-1">Jamie xx</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Will You Follow Me Home?</span><p class="text-muted m-0 p-0 py-1">Meg Baird</p><div class="mt-1 text-muted">2023</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>On the Floor</span><p class="text-muted m-0 p-0 py-1">Perfume Genius</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Bunker</span><p class="text-muted m-0 p-0 py-1">PVA</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanzlite">Non-Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Dream On</span><p class="text-muted m-0 p-0 py-1">Real Lies</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Selfish Soul</span><p class="text-muted m-0 p-0 py-1">Sudan Archives</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Home Maker</span><p class="text-muted m-0 p-0 py-1">Sudan Archives</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>We Will Always Love You</span><p class="text-muted m-0 p-0 py-1">The Avalanches, Blood Orange</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Paranoid</span><p class="text-muted m-0 p-0 py-1">Zora Jones</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Control</span><p class="text-muted m-0 p-0 py-1">Au Suisse</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanzlite">Non-Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Sandrail Silhouette</span><p class="text-muted m-0 p-0 py-1">Avalon Emerson</p><div class="mt-1 text-muted">2023</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>In Your Sleep</span><p class="text-muted m-0 p-0 py-1">Daniel Avery</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Both Of Us</span><p class="text-muted m-0 p-0 py-1">Jayda G</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Surface</span><p class="text-muted m-0 p-0 py-1">Lxury</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Dreamcatching</span><p class="text-muted m-0 p-0 py-1">Magdalena Bay</p><div class="mt-1 text-muted">2021</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>She Noticed</span><p class="text-muted m-0 p-0 py-1">Pregnant</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Fearless</span><p class="text-muted m-0 p-0 py-1">Sault</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanzlite">Non-Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Numb</span><p class="text-muted m-0 p-0 py-1">Sylvan Esso</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanzlite">Non-Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Miles' Lullaby</span><p class="text-muted m-0 p-0 py-1">Washed Out</p><div class="mt-1 text-muted">2021</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Dotknij Mnie</span><p class="text-muted m-0 p-0 py-1">Better Person</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanzlite">Non-Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Enter Exit</span><p class="text-muted m-0 p-0 py-1">Daniel Avery</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>I Had To Slow It Down</span><p class="text-muted m-0 p-0 py-1">Galcher Lustwerk</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanzlite">Non-Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Free</span><p class="text-muted m-0 p-0 py-1">Sault</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Anybody (Portico Quartet Remix)</span><p class="text-muted m-0 p-0 py-1">Ultraísta</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-chamlite">Remix</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>It’s All So Incredibly Loud (Kelly Lee Owens Remix)</span><p class="text-muted m-0 p-0 py-1">Glass Animals</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-chamlite">Remix</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Bet You Never</span><p class="text-muted m-0 p-0 py-1">Sbtrkt</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>How It Feels</span><p class="text-muted m-0 p-0 py-1">Barry Can’t Swim</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Spotlight</span><p class="text-muted m-0 p-0 py-1">Jessie Ware</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>American Gurl</span><p class="text-muted m-0 p-0 py-1">Kilo Kish</p><div class="mt-1 text-muted">2021</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Dancing Away In Tears</span><p class="text-muted m-0 p-0 py-1">Yola</p><div class="mt-1 text-muted">2021</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>A L’ombre Des Cypres</span><p class="text-muted m-0 p-0 py-1">Klo Pelgag</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Up And Away</span><p class="text-muted m-0 p-0 py-1">Ztella &amp; Redenho</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Boss Trick</span><p class="text-muted m-0 p-0 py-1">Real Lies</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Helm (Tony Njoku Remix)</span><p class="text-muted m-0 p-0 py-1">Art School Girlfriend</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-chamlite">Remix</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Mothra</span><p class="text-muted m-0 p-0 py-1">Leon Vynehall</p><div class="mt-1 text-muted">2021</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Call For Help</span><p class="text-muted m-0 p-0 py-1">Pearly Drops</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Eisa Dancers</span><p class="text-muted m-0 p-0 py-1">Mice Parade</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Tendril</span><p class="text-muted m-0 p-0 py-1">Alif Hilal</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Sihlobo Sami</span><p class="text-muted m-0 p-0 py-1">Kenza, Ami Faku</p><div class="mt-1 text-muted">2021</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Cruel Joke</span><p class="text-muted m-0 p-0 py-1">Jam City</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanzlite">Non-Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>In Quiet Moments</span><p class="text-muted m-0 p-0 py-1">Lost Horizons, Ural Thomas</p><div class="mt-1 text-muted">2021</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Keep Moving</span><p class="text-muted m-0 p-0 py-1">Jungle</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>I Don’t Live Here Anymore</span><p class="text-muted m-0 p-0 py-1">The War On Drugs, Lucius</p><div class="mt-1 text-muted">2021</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Personal Message</span><p class="text-muted m-0 p-0 py-1">Melody’s Echo Chamber</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanzlite">Non-Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Phase One Million</span><p class="text-muted m-0 p-0 py-1">Vanishing Twin</p><div class="mt-1 text-muted">2021</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Kerosene!</span><p class="text-muted m-0 p-0 py-1">Yves Tumor</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Wondering</span><p class="text-muted m-0 p-0 py-1">Becky And The Birds</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Heaven</span><p class="text-muted m-0 p-0 py-1">Brothertiger</p><div class="mt-1 text-muted">2021</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Welcome To My Island</span><p class="text-muted m-0 p-0 py-1">Caroline Polachek</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Tears Can Be So Soft</span><p class="text-muted m-0 p-0 py-1">Christine &amp; The Queens</p><div class="mt-1 text-muted">2023</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Hello Echo</span><p class="text-muted m-0 p-0 py-1">Kiwi, Bestley</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Passionfruit</span><p class="text-muted m-0 p-0 py-1">Elkka, John Carroll Kirby</p><div class="mt-1 text-muted">2024</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Stay At Home DJ</span><p class="text-muted m-0 p-0 py-1">Alan Palomo</p><div class="mt-1 text-muted">2023</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Ghost With A Peach Skin</span><p class="text-muted m-0 p-0 py-1">Mui Zyu</p><div class="mt-1 text-muted">2023</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Signs</span><p class="text-muted m-0 p-0 py-1">Ms. Ray</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>For You</span><p class="text-muted m-0 p-0 py-1">Kadhja Bonet</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Breathe Deeper</span><p class="text-muted m-0 p-0 py-1">Tame Impala</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-spinlite">Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Need Your Love</span><p class="text-muted m-0 p-0 py-1">Tennis</p><div class="mt-1 text-muted">2020</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>American Coffee</span><p class="text-muted m-0 p-0 py-1">Jenny Hval</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanzlite">Non-Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>In This World</span><p class="text-muted m-0 p-0 py-1">Mondo Grosso, Ryuichi Sakamoto, Hikari Mitsushima</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Greyhound</span><p class="text-muted m-0 p-0 py-1">Foxing</p><div class="mt-1 text-muted">2022</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanzlite">Non-Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>I Can Wait</span><p class="text-muted m-0 p-0 py-1">Low</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanzlite">Non-Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Infinite Window</span><p class="text-muted m-0 p-0 py-1">Kuedo</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Mystery Boy</span><p class="text-muted m-0 p-0 py-1">Sassy 009</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Late Night People</span><p class="text-muted m-0 p-0 py-1">Yazmin Lacey</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Go</span><p class="text-muted m-0 p-0 py-1">Baby Rose</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Raat Ki Rani</span><p class="text-muted m-0 p-0 py-1">Arrow Aftab</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Sudestada</span><p class="text-muted m-0 p-0 py-1">Gendema</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-emerlite">Instrumental</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Edge Of The Horizon</span><p class="text-muted m-0 p-0 py-1">Groove Armada, She Keeps Bees</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanzlite">Non-Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Yes, And?</span><p class="text-muted m-0 p-0 py-1">Ariana Grande</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-spinlite">Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Here Comes The Night</span><p class="text-muted m-0 p-0 py-1">Agnes</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Pomegranate</span><p class="text-muted m-0 p-0 py-1">Deadmau5, The Neptunes</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-tanglite">Non-Hit Single</div></div>
+                    </div>
+                  </li>
+<li class="d-flex flex-row-reverse">
+                    <div class="width-50 d-inline-flex justify-content-end"><div class="img-track"><img src="../../../img/img-placeholder-indigo.svg" alt=""></div></div>
+                    <div class="width-50">
+                      <div><span>Genesis</span><p class="text-muted m-0 p-0 py-1">Raye</p><div class="mt-1 text-muted">TBC</div></div>
+                      <div class="mt-1"><div class="badge badge-xs ml-1 hue-outline-spinlite">Hit Single</div></div>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-pane" id="abigdig">
             <div class="row no-gutters phm">
               <div class="col-12 ">
                 <div class="row">
@@ -56,7 +797,8 @@
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 2026 <br>Big Dig</div>
                     <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Gelli Haha</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2026-big-dig/pl.u-EdAVVY4CN0NZk" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Spotify playlist link not yet available">Open</a>
+<a target="_blank" href="https://music.apple.com/gb/playlist/a-2026-big-dig/pl.u-EdAVVY4CN0NZk" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2" aria-label="Open in Apple Music">Open
 </a>
 </div>
                     </div>
@@ -68,9 +810,9 @@
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 2025 <br>Big Dig</div>
                     <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Oklou</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/6q050vnN9yw219H7kb3pNG?si=6ab2f8d7112943ef" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
+<a target="_blank" href="https://open.spotify.com/playlist/6q050vnN9yw219H7kb3pNG?si=6ab2f8d7112943ef" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" aria-label="Open in Spotify">Open
 </a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2025-big-dig/pl.u-MDAWWqWTXYX51" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
+<a target="_blank" href="https://music.apple.com/gb/playlist/a-2025-big-dig/pl.u-MDAWWqWTXYX51" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2" aria-label="Open in Apple Music">Open
 </a>
 </div>
                     </div>
@@ -82,9 +824,9 @@
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 2024 <br>Big Dig</div>
                     <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Elkka</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/0zOoPaM2EGGxqGbi9x5nR3?si=f9ef0d74c6554184" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
+<a target="_blank" href="https://open.spotify.com/playlist/0zOoPaM2EGGxqGbi9x5nR3?si=f9ef0d74c6554184" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" aria-label="Open in Spotify">Open
 </a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2024-big-dig/pl.u-06oxxNNTyzyvk" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
+<a target="_blank" href="https://music.apple.com/gb/playlist/a-2024-big-dig/pl.u-06oxxNNTyzyvk" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2" aria-label="Open in Apple Music">Open
 </a>
 </div>
                     </div>
@@ -96,9 +838,9 @@
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 2023 <br>Big Dig</div>
                     <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Fred P</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/5w3qvXCBEDQQP2HkiAcM9n?si=482c972816174cba" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
+<a target="_blank" href="https://open.spotify.com/playlist/5w3qvXCBEDQQP2HkiAcM9n?si=482c972816174cba" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" aria-label="Open in Spotify">Open
 </a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2023-big-dig/pl.u-XkD00ZrUW7WpM" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
+<a target="_blank" href="https://music.apple.com/gb/playlist/a-2023-big-dig/pl.u-XkD00ZrUW7WpM" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2" aria-label="Open in Apple Music">Open
 </a>
 </div>
                     </div>
@@ -110,9 +852,9 @@
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 2022 <br>Big Dig</div>
                     <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Magdalena Bay</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/27OERXX3zQbFsckUOxxDco?si=1b098253fe674fb5" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
+<a target="_blank" href="https://open.spotify.com/playlist/27OERXX3zQbFsckUOxxDco?si=1b098253fe674fb5" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" aria-label="Open in Spotify">Open
 </a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2022-big-dig/pl.u-06oxxmyTyzyvk" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
+<a target="_blank" href="https://music.apple.com/gb/playlist/a-2022-big-dig/pl.u-06oxxmyTyzyvk" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2" aria-label="Open in Apple Music">Open
 </a>
 </div>
                     </div>
@@ -124,9 +866,9 @@
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 2021 <br>Big Dig</div>
                     <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Khruangbin</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/5brV168NxBmX4TwgVrAtsd?si=a7eee08d438847d1" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
+<a target="_blank" href="https://open.spotify.com/playlist/5brV168NxBmX4TwgVrAtsd?si=a7eee08d438847d1" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" aria-label="Open in Spotify">Open
 </a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2021-big-dig/pl.u-EdAVVldtN0NZk" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
+<a target="_blank" href="https://music.apple.com/gb/playlist/a-2021-big-dig/pl.u-EdAVVldtN0NZk" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2" aria-label="Open in Apple Music">Open
 </a>
 </div>
                     </div>
@@ -138,9 +880,9 @@
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 2020 <br>Big Dig</div>
                     <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Jessy Lanza</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/2EYBGRFHSrKCKgFwIDxM6r?si=1d63cb2229374e6d" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
+<a target="_blank" href="https://open.spotify.com/playlist/2EYBGRFHSrKCKgFwIDxM6r?si=1d63cb2229374e6d" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" aria-label="Open in Spotify">Open
 </a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2020-big-dig/pl.u-MDAWWljCXYX51" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
+<a target="_blank" href="https://music.apple.com/gb/playlist/a-2020-big-dig/pl.u-MDAWWljCXYX51" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2" aria-label="Open in Apple Music">Open
 </a>
 </div>
                     </div>
@@ -150,7 +892,7 @@
               </div>
             </div>
           </div>
-            <div class="tab-pane active" id="categories">
+            <div class="tab-pane" id="categories">
               <div class="row">
                 <div class="width-100 align-center pvm mb-4 view-sm">
                   <div class="mas align-center d-flex flex-wrap align-items-stretch">
@@ -219,8 +961,54 @@
       </div>
     </div>
   </div>
+<!-- More Favourites: start -->
+<nav class="container py-5" aria-label="Favourites decade by decade">
+  <div class="row">
+    <div class="col-12 text-center">
+      <h3>Favourites decade by decade</h3>
+      <p class="py-2 m-auto text-center mb-4">Explore favourite tracks from every decade.</p>
+    </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/20s/" class="card box-pictorial box-pictorial-unfiltered">
+          <div class="box-pictorial-bg bg-2020-2029"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>2020-2029</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/10s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-2010-2019"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>2010-2019</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/00s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-2000-2009"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>2000-2009</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/90s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-favourites-ukcharthits-nineties"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>1990-1999</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/80s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-favourites-ukcharthits-eighties"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>1980-1989</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/70s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-favourites-ukcharthits-seventies"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>1970-1979</span>
+        </a>
+      </div>
+  </div>
+</nav>
+<!-- More Favourites: end -->
   <footer>
-  <a href="https://ghostfood.uk"><img src="../../../img/icon-ghostfood.png" class="swing"></a><br/>
+  <a href="https://ghostfood.uk"><span class="ghostfood-icon swing"><img src="../../../img/icon-ghostfood.png"></span></a><br/>
     <small>
       © Ghost Food Productions
     </small>
@@ -231,6 +1019,7 @@
 <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
 <script src="../../../js/functions-general.js"></script>
 <script src="../../../js/favourites-tabs.js"></script>
+<script src="../../../js/favourites-track-summaries.js"></script>
 <script type="text/javascript">
 	var images = $('.box-pictorial-bg').map(function () {
 		var m = /url\(['"]?(https?:[^'")]+)['"]?\)/.exec(this.style.backgroundImage);

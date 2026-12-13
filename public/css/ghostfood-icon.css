@@ -1,0 +1,54 @@
+.ghostfood-icon {
+  position: relative;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.ghostfood-icon img {
+  display: block;
+}
+
+.ghostfood-icon::before,
+.ghostfood-icon::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  width: 10%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #0cc;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ghostfood-icon::before {
+  top: 40%;
+  left: 32%;
+}
+
+.ghostfood-icon::after {
+  top: 40%;
+  left: 62%;
+}
+
+.ghostfood-icon:hover::before,
+.ghostfood-icon:hover::after,
+a:focus .ghostfood-icon::before,
+a:focus .ghostfood-icon::after {
+  animation: ghostfood-eyes 0.45s cubic-bezier(.45, 0, .55, 1) infinite;
+}
+
+@keyframes ghostfood-eyes {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ghostfood-icon:hover::before,
+  .ghostfood-icon:hover::after,
+  a:focus .ghostfood-icon::before,
+  a:focus .ghostfood-icon::after {
+    animation: none;
+    opacity: 1;
+  }
+}

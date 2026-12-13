@@ -275,16 +275,6 @@ div > .band-dark {
     max-width: 1200px;
 }
 
-.band-dark > p, h2 {
-  font-weight: lighter;
-  line-height: 1.65;
-
-}
-
-.center { 
-  margin: 0 auto; 
-  text-align: center;
-}
 
 .box {
   margin: 5px;

@@ -1178,6 +1178,7 @@ header {
 
 .hero-xl::before {
   opacity: .8;
+  background: linear-gradient(to bottom, #0cc, rgba(0, 204, 204, 0));
 }
 
 .isowrap-placement2 {
@@ -1186,9 +1187,24 @@ header {
 }
 
 }
+@media (width < 992px) {
+  header {
+    min-height: calc(100vw * 672 / 1584 + 40px);
+    padding-bottom: 40px;
+  }
+}
+
+@media (width < 480px) {
+  .hero-xl {
+    background-position: right 70px;
+  }
+}
 @media screen and (min-width: 1200px) {
   header {
     min-height: min(730px, calc(100vw * 672 / 1584));
+  }
+  .hero-box h1 {
+    font-size: 4rem;
   }
   .hero-xl {
     max-height: 730px;

@@ -1,3 +1,6 @@
+body.music:has(> .music-section-header) {
+  padding-top: 0;
+}
 .music-section-header {
   position: relative;
   isolation: isolate;
@@ -12,7 +15,7 @@
   width: 100%;
   height: 150px;
   background: linear-gradient(to bottom, #145a6e, rgba(20, 90, 110, 0));
-  opacity: .65;
+  opacity: 1;
   z-index: -1;
   pointer-events: none;
 }
@@ -24,28 +27,65 @@
 .music-section-header #nav-inner a {
   color: #fff !important;
 }
+.music-section-header .header-home-link {
+  font-weight: 700;
+}
+.music-section-header .header-home-link .ghostfood-icon {
+  margin-right: .25rem;
+}
+.music-section-header .music-subpage-menu .show-menu {
+  margin-left: auto;
+}
 .music-section-header .header-details > div:first-child {
   align-self: start;
+}
+.music-section-header ~ section h1,
+.music-section-header ~ .container h1 {
+  font-family: 'Inter Tight', sans-serif;
+  text-transform: none;
 }
 .music-page-title:first-line {
   font-weight: 700;
 }
 @media screen and (max-width: 767px) {
+  .music-page-title {
+    padding-top: 3rem;
+  }
   .music-section-header::before {
     opacity: .8;
+  }
+  .music-section-header #nav-inner.music-subpage-menu input[type=checkbox] {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .music-section-header .music-subpage-menu .show-menu:has(+ input:focus-visible) {
+    outline: 2px solid #0cc;
+    outline-offset: 2px;
   }
 }
 @media screen and (max-width: 480px) {
   .music-section-header {
     padding-top: .5em;
   }
+  .music-section-header .header-details:has(#nav-inner) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .music-section-header .header-details:has(#nav-inner) > div:first-child {
+    font-size: clamp(14px, 4vw, 16px);
+    white-space: nowrap;
+  }
+  .music-section-header #nav-inner {
+    width: auto;
+    margin-top: 0;
+  }
 }
 @media (width < 480px) {
   .music-section-header .header-details {
     padding-top: 0;
-  }
-  .music-section-header #nav-inner {
-    margin-top: .5rem;
   }
 }
 @media screen and (min-width: 768px) {

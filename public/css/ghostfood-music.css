@@ -1,6 +1,16 @@
+.btn.disabled[aria-disabled="true"][aria-label$="playlist link not yet available"] {
+  background-color: transparent;
+  border-color: rgba(255,255,255,.9);
+  color: rgba(255,255,255,.9);
+  opacity: .65;
+}
 
 .playlist-fail {
   color:#aaa !important;
+}
+
+body.music span.playlist-fail {
+  color: inherit !important;
 }
 
 .playlist-predate {

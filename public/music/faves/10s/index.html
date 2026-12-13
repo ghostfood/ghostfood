@@ -8,28 +8,45 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-SgOJa3DmI69IUzQ2PVdRZhwQ+dy64/BUtbMJw1MZ8t5HZApcHrRKUc4W0kG879m7" crossorigin="anonymous">
 <link rel="stylesheet" href="../../../css/ghostfood.css" />
 <link rel="stylesheet" href="../../../css/ghostfood-music-2018.css" />
+<link rel="stylesheet" href="../../../css/ghostfood-music.css" />
+<link rel="stylesheet" href="../../../css/music-section-header.css" />
 <link rel="stylesheet" type="text/css" href="../../../css/grid-auto.css">
 <link rel="stylesheet" type="text/css" href="../../../css/mod-data-table.css">
 <link href="https://fonts.googleapis.com/css?family=Barlow+Condensed:100,400,700,900|Roboto:300,400,700|Roboto+Condensed:300,400,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900" rel="stylesheet">
+<link rel="stylesheet" href="../../../css/ghostfood-icon.css">
 </head>
 <body class="music banner-music-1519">
   
-<header>
+<header class="header-lg w-100 music-section-header">
 <div class="container">
 <div class="row">
-<div class="col-xs-12 align-center-then-left">
-<div class="mam">
-<a href="index.html" class="px-1">GHOSTFOOD.UK</a> / <a href="/music" class="px-1">MUSIC</a>
-      <h1>FAVOURITES <br/>
-2010-2019</h1>       
+<!-- Shared section header: start -->
+<div class="col header-details">
+  <div class="text-uppercase d-flex align-items-center">
+    <a href="/index.html" class="header-home-link text-dark fw-bold d-flex align-items-center"><span class="ghostfood-icon me-1"><img src="../../../img/icon-ghostfood.png" alt=""></span><span>ghostfood.uk</span></a><span class="text-muted"><span class="mx-1">/</span><a href="/music">Music</a></span>
+  </div>
+  <nav id="nav-inner" class="music-subpage-menu d-flex align-items-end text-end p-0" aria-label="Music sections">
+    <label for="show-menu" class="show-menu ms-auto me-0"></label>
+    <input type="checkbox" id="show-menu" aria-label="Show music menu">
+    <ul id="menu">
+      <li><a href="/music/faves/artists/">Artists</a></li>
+      <li><a href="/music/faves/">Faves</a></li>
+      <li><a href="/music/tracks/">Tracks</a></li>
+      <li><a href="/music/videos/">Videos</a></li>
+    </ul>
+  </nav>
 </div>
-</div>
-
+<!-- Shared section header: end -->
 </div>
 </div>
   </header>
 <div class="container">
+<div class="row">
+<div class="col-xs-12 align-center-then-left">
+<h1 class="music-page-title">Favourites<br/>2010-2019</h1>
+</div>
+</div>
     <div class="row">
 <div class="col-xs-12">
 <div id="tabs">
@@ -49,10 +66,12 @@
 <!-- <li><a href="#atoz" data-toggle="tab">A-Z / INDEX</a>
   <div class="tri-down mar-auto"></div>
 </li> -->
-<li class="d-none"><a href="#abigdig" data-toggle="tab">A Big Dig</a><div class="tri-down mar-auto"></div>
+<li><a href="#abigdig" data-toggle="tab">A Big Dig</a><div class="tri-down mar-auto"></div>
 </li>
 </ul>
-<p class="py-4 m-auto text-center">* Tracks with asterisks appeared on EP (Extended Play) single releases. Only tracks released between January 2010 and December 2019 are eligible. Playlists are in descending order (100-1) but not all tracks listed may be playable in the playlists.</p>
+<div class="col-12 pb-4">
+            <p class="px-4 width-100-then-75 mx-4 m-auto text-center text-faint">* Tracks with asterisks appeared on EP (Extended Play) single releases. Only tracks released between January 2010 and December 2019 are eligible. Playlists are in descending order (100-1) but not all tracks listed may be playable in the playlists.</p>
+            </div>
 <div class="tab-content w-100">
 
 <div class="tab-pane active" id="top-tracks">
@@ -60,14 +79,19 @@
 <div class="col-12 box box-dark rounded-sm">
   <div class="auto-grid auto-grid-2">
 <div class="text-center-then-left">
-<p class="mx-2">This list consists of the highest-ranked tracks in the five other categorised lists arranged into an ultimate ranking which allows multiple tracks by any one artist (the most being three each by Kendrick Lamar, Laurel Halo (including one with Games), Neon Indian and Shura) including up to three from the same album.</p>
+<p class="mx-2">This list consists of the highest-ranked tracks across the five category lists (with some tracks eligible for more than one category) arranged into an ultimate ranking which allows multiple tracks by any one artist including up to three from the same album. Arrows indicate changes in position from the previous ranking or newly added tracks.<br><span class="winner-key">Stars mark tracks ranked first in a category list.</span></p>
 </div>
 <div class="text-center-then-right">
-<a target="_blank" href="https://music.apple.com/gb/playlist/100-favourite-tracks-2010-2019/pl.u-qxylVxMuJqJZo" class="btn btn-max m-2 icon-apple-music pe-5">Launch Apple Music playlist
+<a target="_blank" href="https://music.apple.com/gb/playlist/100-favourite-tracks-2010-2019/pl.u-qxylVxMuJqJZo" class="btn btn-max m-2 icon-apple-music pe-5" aria-label="Open in Apple Music">Open in Apple Music
 </a>
-<a target="_blank" href="https://open.spotify.com/playlist/2BZ8U0PqeipfGbNVWbKQuc?si=fb8124b9530a4ac9" class="btn btn-max m-2 icon-spotify pe-5">Launch Spotify playlist
+<a target="_blank" href="https://open.spotify.com/playlist/2BZ8U0PqeipfGbNVWbKQuc?si=fb8124b9530a4ac9" class="btn btn-max m-2 icon-spotify pe-5" aria-label="Open in Spotify">Open in Spotify
 </a>
 </div>
+</div>
+<div class="track-summaries mb-3">
+  <div id="track-year-summary" class="track-summary p-3 card m-0 shade-50" aria-label="Tracks by year and category" data-start-year="2010" data-categories="HIT SINGLE|NON-HIT SINGLE|NON-SINGLE|REMIX|INSTRUMENTAL"></div>
+  <div id="track-artist-summary" class="track-summary p-3 m-0 box box-dark" aria-label="Tracks by artist"></div>
+  <noscript><small class="text-muted">Enable JavaScript to see the track counts.</small></noscript>
 </div>
 <ol class="boxed auto-grid auto-grid-3 grid-gap-1">
 <li class="d-flex flex-row-reverse">
@@ -926,8 +950,8 @@
                   <div class="box box-dark rounded-sm">
 <div class="text-center">
     <h3 class="text-center">Hit Singles</h3>
-     <a href="https://music.apple.com/gb/playlist/100-favourite-hits-2010-19/pl.u-yZyVJZXt656ML" class="btn width-100 mvm align-center">Launch Apple Music playlist</a>
-     <a href="https://open.spotify.com/user/stevem78/playlist/5M4dPDhaccCcnUyo3qKaDd" class="btn width-100 mvm align-center">Launch Spotify playlist</a>
+     <a href="https://music.apple.com/gb/playlist/100-favourite-hits-2010-19/pl.u-yZyVJZXt656ML" class="btn width-100 mvm align-center" aria-label="Open in Apple Music">Open in Apple Music</a>
+     <a href="https://open.spotify.com/user/stevem78/playlist/5M4dPDhaccCcnUyo3qKaDd" class="btn width-100 mvm align-center" aria-label="Open in Spotify">Open in Spotify</a>
 <p class="text-sm">Compiled throughout the decade and then ranked in January 2020. To be eligible the track must have entered the UK Top 75 singles chart (as published on officialcharts.com) for the first time between 2010 and 2019.</p>
 </div>
 <ol>
@@ -1040,8 +1064,8 @@
                   <div class="box box-dark rounded-sm">
 <div class="text-center">
     <h3 class="text-center" id="instrumentals">Instrumentals</h3>
-     <a href="https://music.apple.com/gb/playlist/100-favourite-instrumentals-2010-19/pl.u-XkD03KEtW7WpM" class="btn width-100 mvm align-center">Launch Apple Music playlist</a>
-     <a href="https://open.spotify.com/playlist/7Kts2AsXYgnCdbbzdjsxFW?si=4m4esBvZSpG_-FFD4AtVwg" class="btn width-100 mvm align-center">Launch Spotify playlist</a>
+     <a href="https://music.apple.com/gb/playlist/100-favourite-instrumentals-2010-19/pl.u-XkD03KEtW7WpM" class="btn width-100 mvm align-center" aria-label="Open in Apple Music">Open in Apple Music</a>
+     <a href="https://open.spotify.com/playlist/7Kts2AsXYgnCdbbzdjsxFW?si=4m4esBvZSpG_-FFD4AtVwg" class="btn width-100 mvm align-center" aria-label="Open in Spotify">Open in Spotify</a>
    </div>
 <ol>
 <li><span> Hour Logic</span> Laurel Halo</li>
@@ -1152,7 +1176,7 @@
                   <div class="box box-dark rounded-sm">
 <div class="text-center">
     <h3 class="text-center" id="nonsingles">Non-Singles</h3>
-     <a href="https://music.apple.com/gb/playlist/100-favourite-non-singles-2010-19/pl.u-zPyLBPvT4b4mV" class="btn width-100 mvm align-center">Launch Apple Music playlist</a><a href="https://open.spotify.com/user/stevem78/playlist/5ZmjLILhUts7sglYpqirqp" class="btn width-100 mvm align-center">Launch Spotify playlist</a>
+     <a href="https://music.apple.com/gb/playlist/100-favourite-non-singles-2010-19/pl.u-zPyLBPvT4b4mV" class="btn width-100 mvm align-center" aria-label="Open in Apple Music">Open in Apple Music</a><a href="https://open.spotify.com/user/stevem78/playlist/5ZmjLILhUts7sglYpqirqp" class="btn width-100 mvm align-center" aria-label="Open in Spotify">Open in Spotify</a>
    </div>
 <ol>
 <li><span>E.V.P.</span> Blood Orange, Deborah Harry, BEA 1991</li>
@@ -1263,8 +1287,8 @@
                   <div class="box box-dark rounded-sm">
 
     <h3 class="text-center" id="remixes">Remixes & Edits</h3>
-     <a href="https://music.apple.com/gb/playlist/100-favourite-remixes-edits-2010-19/pl.u-zPyLAEPt4b4mV" class="btn width-100 mvm align-center">Launch Apple Music playlist</a>
-     <a href="https://open.spotify.com/user/stevem78/playlist/3QR0cjWpjZmeqbgEzAcMPO" class="btn width-100 mvm align-center">Launch Spotify playlist</a>
+     <a href="https://music.apple.com/gb/playlist/100-favourite-remixes-edits-2010-19/pl.u-zPyLAEPt4b4mV" class="btn width-100 mvm align-center" aria-label="Open in Apple Music">Open in Apple Music</a>
+     <a href="https://open.spotify.com/user/stevem78/playlist/3QR0cjWpjZmeqbgEzAcMPO" class="btn width-100 mvm align-center" aria-label="Open in Spotify">Open in Spotify</a>
 <ol>
 <li><span> Kuar - Olof Dreijer Remix</span> Emmanuel Jal</li>
 <li><span> Why Go To War? - JD Twitch Remix</span> William Onyeabor</li>
@@ -1376,8 +1400,8 @@
 
 <div class="text-center">
     <h3 class="text-center" id="nonhits">Non-Hit Singles</h3>
-     <a href="https://music.apple.com/gb/playlist/100-favourite-non-hits-2010-19/pl.u-yZyVDzAI656ML" class="btn width-100 mvm align-center">Launch Apple Music playlist</a>
-     <a href="https://open.spotify.com/playlist/32sMJRksf7jyYBRONWlJ3l?si=bzzKJLQtQDi-odCFREemJA" class="btn width-100 mvm align-center">Launch Spotify playlist</a>
+     <a href="https://music.apple.com/gb/playlist/100-favourite-non-hits-2010-19/pl.u-yZyVDzAI656ML" class="btn width-100 mvm align-center" aria-label="Open in Apple Music">Open in Apple Music</a>
+     <a href="https://open.spotify.com/playlist/32sMJRksf7jyYBRONWlJ3l?si=bzzKJLQtQDi-odCFREemJA" class="btn width-100 mvm align-center" aria-label="Open in Spotify">Open in Spotify</a>
 
      <p class="text-sm">To be eligible for this list the track had to have been released on an EP (Extended Play) release, as a single on one or more physical formats and/OR have had an official promotional video online but failed to reach the UK Top 40 singles chart</p>
    </div>
@@ -1504,7 +1528,7 @@
 <div class="col-xs-6 col-sm-4 col-md-3 col-lg-2 col-xl-2">
   <div class="box box-dark rounded-sm">
     <h3>Earcatchers 2019</h3>
-     <a href="https://open.spotify.com/playlist/32fB3663zFTqYaazO60o1L?si=JKyfSojNTAOP8_TH4NEpMg" class="btn btn-sm width-100 mar-ver-md align-center">Launch playlist</a>
+     <a href="https://open.spotify.com/playlist/32fB3663zFTqYaazO60o1L?si=JKyfSojNTAOP8_TH4NEpMg" class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify</a>
 <ol>
 <li><span> Pienso En Tu Mira - Cap.3: Celos*</span> Rosalía</li>
 <li><span> The Stage</span> Shura</li>
@@ -1616,7 +1640,7 @@
                   <div class="box box-dark rounded-sm">
 
     <h3 id="2018">Earcatchers 2018</h3>
-     <a href="https://open.spotify.com/user/stevem78/playlist/0VAiGAIY8OKX1Pg6B5BUM9?si=onJajUewTie8zLANsfp1XQ" class="btn btn-sm width-100 mar-ver-md align-center">Launch playlist</a>
+     <a href="https://open.spotify.com/user/stevem78/playlist/0VAiGAIY8OKX1Pg6B5BUM9?si=onJajUewTie8zLANsfp1XQ" class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify</a>
 <ol>
 <li><span>Rosebud</span> U.S. Girls</li>
 <li><span>At Least The Sky Is Blue</span> Ssion, Ariel Pink</li>
@@ -1728,7 +1752,7 @@
                   <div class="box box-dark rounded-sm">
 
     <h3 id="2017">Earcatchers 2017</h3>
-     <a href="https://open.spotify.com/user/stevem78/playlist/3JtZQ7pRCXwpUE20rOslvi" class="btn btn-sm width-100 mar-ver-md align-center">Launch playlist</a>
+     <a href="https://open.spotify.com/user/stevem78/playlist/3JtZQ7pRCXwpUE20rOslvi" class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify</a>
 <ol>
 <li><span>The Underside of Power</span>Algiers</li>
 <li><span>Yeah Right</span>Vince Staples, Kendrick Lamar, Kučka, SOPHIE</li>
@@ -1839,7 +1863,7 @@
                   <div class="box box-dark rounded-sm">
 
     <h3 id="2016">Earcatchers 2016</h3>
-     <a href="https://open.spotify.com/user/stevem78/playlist/1C4mImOevS5gDYT5OF65eI" class="btn btn-sm width-100 mar-ver-md align-center">Launch playlist</a>
+     <a href="https://open.spotify.com/user/stevem78/playlist/1C4mImOevS5gDYT5OF65eI" class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify</a>
 <ol>
 <li><span>Formation</span> Beyoncé</li>
 <li><span>Subways</span>The Avalanches </li>
@@ -1951,7 +1975,7 @@
 <div class="box box-dark rounded-sm">
 
     <h3 id="2015">Earcatchers 2015</h3>
-     <a href="https://open.spotify.com/user/stevem78/playlist/2jKPbokF9YqkA6RHfchgdw" class="btn btn-sm width-100 mar-ver-md align-center">Launch playlist</a>
+     <a href="https://open.spotify.com/user/stevem78/playlist/2jKPbokF9YqkA6RHfchgdw" class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify</a>
 <ol>
 <li><span>These Walls</span> Kendrick Lamar, Bilal, Anna Wise, Thundercat</li>
 <li><span>Out of the Dark*</span> Mr. Twin Sister</li>
@@ -2078,7 +2102,7 @@
          <div class="box box-dark rounded-sm">
 
   <h3>Earcatchers 2014</h3>
-  <a href="https://open.spotify.com/user/stevem78/playlist/2jKPbokF9YqkA6RHfchgdw" class="btn btn-sm width-100 mar-ver-md align-center">Launch playlist
+  <a href="https://open.spotify.com/user/stevem78/playlist/2jKPbokF9YqkA6RHfchgdw" class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify
 </a>
 <ol>
 <li><span>In The Meantime*</span>We Are KING</li>
@@ -2191,7 +2215,7 @@
   <div class="box box-dark rounded-sm">
 
   <h3 id="2013">Earcatchers 2013</h3>
-   <a href="https://open.spotify.com/user/stevem78/playlist/2jKPbokF9YqkA6RHfchgdw" class="btn btn-sm width-100 mar-ver-md align-center">Launch playlist
+   <a href="https://open.spotify.com/user/stevem78/playlist/2jKPbokF9YqkA6RHfchgdw" class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify
 </a>
 <ol>
 <li><span>Touch</span>Daft Punk, Paul Williams</li>
@@ -2303,7 +2327,7 @@
   <div class="box box-dark rounded-sm">
 
   <h3 id="2012">Earcatchers 2012</h3>
-   <a href="https://open.spotify.com/user/stevem78/playlist/2jKPbokF9YqkA6RHfchgdw" class="btn btn-sm width-100 mar-ver-md align-center">Launch playlist
+   <a href="https://open.spotify.com/user/stevem78/playlist/2jKPbokF9YqkA6RHfchgdw" class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify
 </a>
 <ol>
 <li><span>And I Will Kiss...</span>Underworld, Evelyn Glennie</li>
@@ -2408,7 +2432,7 @@
   <div class="box box-dark rounded-sm">
 
   <h3 id="2011">Earcatchers 2011</h3>
-    <a href="https://open.spotify.com/user/stevem78/playlist/2jKPbokF9YqkA6RHfchgdw" class="btn btn-sm width-100 mar-ver-md align-center">Launch playlist
+    <a href="https://open.spotify.com/user/stevem78/playlist/2jKPbokF9YqkA6RHfchgdw" class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify
 </a>
 <ol>
 <li><span>Aquifer</span>Laurel Halo</li>
@@ -2521,7 +2545,7 @@
   <div class="box box-dark rounded-sm">
 
   <h3 id="2010">Earcatchers 2010</h3>
-   <a href="https://open.spotify.com/user/stevem78/playlist/2jKPbokF9YqkA6RHfchgdw" class="btn btn-sm width-100 mar-ver-md align-center">Launch playlist
+   <a href="https://open.spotify.com/user/stevem78/playlist/2jKPbokF9YqkA6RHfchgdw" class="btn width-100 mvm align-center d-block" aria-label="Open in Spotify">Open in Spotify
 </a>
 <ol>
 <li><span>Royal T</span>Crookers, Róisín Murphy</li>
@@ -2630,149 +2654,111 @@
 </div>
 </div><!-- end row-->
 </div>
-          <div class="tab-pane d-none" id="abigdig">
+          <div class="tab-pane" id="abigdig">
             <div class="row no-gutters phm">
               <div class="col-12 ">
                 <div class="row">
                   <div class="col col-sm-6 col-md-4">
 
-                    <div class="card pos-rel box-pictorial bg-abigdig-2026">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/Suv8reB0Qi8ygx2j6z_wfoSh6vM96OJXkflLFZXthRs/rs:fit/g:sm/q:90/h:423/w:499/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTE2MzI5/OTUyLTE3NjYxMDk1/NzAtOTg1Ni5qcGVn.jpeg');background-size:150%;background-position:center 40%;">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 2019 <br>Big Dig</div>
                     <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Shura</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2026-big-dig/pl.u-EdAVVY4CN0NZk" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/5hnntzBGn8iqHirMaqgEr8?si=478ffaeaf7da469c" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2025">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/sCclLweVQo4AOXW1Pcobnr9Ly390jE4OtkQfLofRx3k/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTQ5NjEx/NjctMTYyNzQ2NDEy/My05NjE0LmpwZWc.jpeg');background-size:175%;background-position:center 15%;">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 2018 <br>Big Dig</div>
                     <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Rosalia</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/6q050vnN9yw219H7kb3pNG?si=6ab2f8d7112943ef" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2025-big-dig/pl.u-MDAWWqWTXYX51" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/4gR8VB6w0wB6i4aW7iyXN5?si=da510d7862cf44c0" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2024">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/hmVKTzG1Mw7kzHlhik1IZwdwLgNP1F7QxH71BHSPKwY/rs:fit/g:sm/q:90/h:396/w:395/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTM0MDA4/MjQtMTU4MTExMzk2/MC03MzgyLnBuZw.jpeg');">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 2017 <br>Big Dig</div>
                     <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Algiers</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/0zOoPaM2EGGxqGbi9x5nR3?si=f9ef0d74c6554184" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2024-big-dig/pl.u-06oxxNNTyzyvk" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/151jEgBH83jaGzwk7TH8Yb?si=f7a79883c33940bf" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2023">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/K7oA7wPkNAkTY0XXcQtAAQn1ESie-ZZhaxyMRij2rvQ/rs:fit/g:sm/q:90/h:600/w:552/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTkzNjY2/NS0xNjU3NjkyMzE5/LTE5MTEuanBlZw.jpeg');background-size:120%;background-position:0 30%;">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 2016 <br>Big Dig</div>
                     <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Beyonce</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/5w3qvXCBEDQQP2HkiAcM9n?si=482c972816174cba" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2023-big-dig/pl.u-XkD00ZrUW7WpM" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/1kqGyNUecwScscZonZsyk6?si=e4341a66840b474a" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2022">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/BnnbzRU2JZI7YgZdFmchc3IDh06NW4S9LDPsRRsyd00/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTU4MzUw/NjYtMTYzNTIwOTYy/My05ODg1LmpwZWc.jpeg');background-size:150%;background-position:15% 30%;">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 2015 <br>Big Dig</div>
                     <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Kendrick Lamar</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/27OERXX3zQbFsckUOxxDco?si=1b098253fe674fb5" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2022-big-dig/pl.u-06oxxmyTyzyvk" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/5m3jOnDFtNTjbdDzbNN5nO?si=81ab6aa2b76144e7" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2021">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/MWcHVMl1eaqk4vOdX0K4olas_qZ9pYxWeaoCg4o_7_Q/rs:fit/g:sm/q:90/h:436/w:436/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTM1NjU5/NDktMTUyNDEwNDYy/OS04NTc3LmpwZWc.jpeg');background-size:150%;background-position: 35% 45%;">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 2014 <br>Big Dig</div>
                     <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Jamie xx</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/5brV168NxBmX4TwgVrAtsd?si=a7eee08d438847d1" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2021-big-dig/pl.u-EdAVVldtN0NZk" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/3AprAR336CqSMsmoyr1BSE?si=a8e09df0faea449c" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2020">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/KFwGloi0d8L9n2UFlYrdQVFjeHxAmBR7uuR4GlEUEmU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTMzODU4/MDUtMTY4MzczMTM4/NS0yNzE3LnBuZw.jpeg');">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 2013 <br>Big Dig</div>
                     <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by We Are King</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/2EYBGRFHSrKCKgFwIDxM6r?si=1d63cb2229374e6d" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2020-big-dig/pl.u-MDAWWljCXYX51" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/1kxyEMYBlbrojr7B3cdBh6?si=28a2e37609264943" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
 
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2020">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/KFwGloi0d8L9n2UFlYrdQVFjeHxAmBR7uuR4GlEUEmU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTMzODU4/MDUtMTY4MzczMTM4/NS0yNzE3LnBuZw.jpeg');">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 2012 <br>Big Dig</div>
                     <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by School Of Seven Bells</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/2EYBGRFHSrKCKgFwIDxM6r?si=1d63cb2229374e6d" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2020-big-dig/pl.u-MDAWWljCXYX51" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/2SVlxHTAq6tWef8xLOPjrU?si=579cfeea7e794b2a" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
 
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2020">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/KFwGloi0d8L9n2UFlYrdQVFjeHxAmBR7uuR4GlEUEmU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTMzODU4/MDUtMTY4MzczMTM4/NS0yNzE3LnBuZw.jpeg');">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 2011 <br>Big Dig</div>
                     <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Laurel Halo</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/2EYBGRFHSrKCKgFwIDxM6r?si=1d63cb2229374e6d" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2020-big-dig/pl.u-MDAWWljCXYX51" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/1EXPl6lOrK0eKQB3Ydydrj?si=aa0a22829d644360" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
 
                   <div class="col col-sm-6 col-md-4">
-                    <div class="card pos-rel box-pictorial bg-abigdig-2020">
-                      <div class="box-pictorial-bg" style="background-image:url('https://i.discogs.com/KFwGloi0d8L9n2UFlYrdQVFjeHxAmBR7uuR4GlEUEmU/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTMzODU4/MDUtMTY4MzczMTM4/NS0yNzE3LnBuZw.jpeg');">
-                      </div>
+                    <div class="card pos-rel box-pictorial">
                     <div class="card-img-overlay content-caption start-0 top-0 p-2"><div class="subject-title">A 2010 <br>Big Dig</div>
                     <div class="d-flex w-50 my-2 text-faint"><p>Featuring music by Twin Shadow</p></div></div>
                     <div class="d-flex w-100 justify-content-between position-absolute bottom-0">
-<a target="_blank" href="https://open.spotify.com/playlist/2EYBGRFHSrKCKgFwIDxM6r?si=1d63cb2229374e6d" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2">Open
-</a>
-<a target="_blank" href="https://music.apple.com/gb/playlist/a-2020-big-dig/pl.u-MDAWWljCXYX51" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2">Open
-</a>
+<a href="https://open.spotify.com/playlist/6dbnMGmeTEG4RLy7zFBOFf?si=392d4bafaa314391" class="btn btn-sm btn-max btn-pill m-2 icon-spotify px-2" tabindex="-1" aria-label="Spotify playlist link">Open</a>
+<a href="#" class="btn btn-sm btn-max btn-pill m-2 icon-apple-music px-2 disabled" aria-disabled="true" tabindex="-1" aria-label="Apple Music playlist link not yet available">Open</a>
 </div>
                     </div>
                   </div>
@@ -2787,8 +2773,54 @@
 </div>
 </div>
 </div>
+<!-- More Favourites: start -->
+<nav class="container py-5" aria-label="Favourites decade by decade">
+  <div class="row">
+    <div class="col-12 text-center">
+      <h3>Favourites decade by decade</h3>
+      <p class="py-2 m-auto text-center mb-4">Explore favourite tracks from every decade.</p>
+    </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/20s/" class="card box-pictorial box-pictorial-unfiltered">
+          <div class="box-pictorial-bg bg-2020-2029"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>2020-2029</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/10s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-2010-2019"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>2010-2019</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/00s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-2000-2009"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>2000-2009</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/90s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-favourites-ukcharthits-nineties"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>1990-1999</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/80s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-favourites-ukcharthits-eighties"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>1980-1989</span>
+        </a>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4">
+        <a href="/music/faves/70s/" class="card box-pictorial">
+          <div class="box-pictorial-bg bg-favourites-ukcharthits-seventies"></div>
+          <span class="card-img-overlay content-caption subject-title">Favourites of<br>1970-1979</span>
+        </a>
+      </div>
+  </div>
+</nav>
+<!-- More Favourites: end -->
 <footer>
-<a href="https://ghostfood.uk"><img src="../../../img/icon-ghostfood.png" class="swing"></a><br/>
+<a href="https://ghostfood.uk"><span class="ghostfood-icon swing"><img src="../../../img/icon-ghostfood.png"></span></a><br/>
    <small>  
 © Ghost Food Productions
    </small>
@@ -2799,6 +2831,7 @@
 <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
 <script src="../../../js/functions-general.js"></script>
 <script src="../../../js/favourites-tabs.js"></script>
+<script src="../../../js/favourites-track-summaries.js"></script>
 
 </body>
 </html>

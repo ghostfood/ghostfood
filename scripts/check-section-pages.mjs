@@ -7,7 +7,7 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { availableSectionIcons, headerPages, replaceSectionHeader, resolveSectionIcon } from './section-header.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const sections = [...new Set([...headerPages.map(({ path }) => path), 'music/playlists', 'ultramix'])];
+const sections = [...new Set([...headerPages.map(({ path }) => path), 'music/faves/artists', 'music/playlists', 'ultramix'])];
 const sourcePages = new Map(
   await Promise.all(sections.map(async (section) => [
     section,

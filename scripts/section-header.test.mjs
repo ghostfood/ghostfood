@@ -44,7 +44,7 @@ test('renders a nested Music header with the subpage menu', () => {
   assert.match(header, /\/<\/span><a href="\/music">Music<\/a>/);
   assert.match(header, /aria-label="Music sections"/);
   assert.match(header, /id="show-menu" aria-label="Show music menu"/);
-  for (const [path, title] of [['faves/artists/', 'Artists'], ['faves/', 'Faves'], ['tracks/', 'Tracks'], ['videos/', 'Videos']]) {
+  for (const [path, title] of [['artists/', 'Artists'], ['faves/', 'Faves'], ['tracks/', 'Tracks'], ['videos/', 'Videos']]) {
     assert.ok(header.includes(`href="/music/${path}">${title}</a>`));
   }
   assert.doesNotMatch(header, /href="#favourites"|href="ukcharthits\/"/);
@@ -68,7 +68,7 @@ test('replaces only the marked header and rejects invalid markers', () => {
 });
 
 test('Music subpages use the shared nested header and title', async () => {
-  const paths = ['music/videos', 'music/tracks', 'music/faves', ...['70s', '80s', '90s', '00s', '10s', '20s', 'artists'].map((page) => `music/faves/${page}`), 'music/ukcharthits'];
+  const paths = ['music/videos', 'music/tracks', 'music/artists', 'music/faves', ...['70s', '80s', '90s', '00s', '10s', '20s'].map((page) => `music/faves/${page}`), 'music/ukcharthits'];
   const icon = resolveSectionIcon('music', await availableSectionIcons());
   for (const path of paths) {
     const config = headerPages.find((page) => page.path === path);
@@ -83,4 +83,21 @@ test('Music subpages use the shared nested header and title', async () => {
       assert.equal(new URL(`${config.imagePrefix}${icon}`, `https://example.test/${path}${suffix}`).pathname, `/img/${icon}`);
     }
   }
+});
+
+test('Artists page and data use the new location and the old page redirects', async () => {
+  const page = await readFile(new URL('../public/music/artists/index.html', import.meta.url), 'utf8');
+  const redirect = await readFile(new URL('../public/music/faves/artists/index.html', import.meta.url), 'utf8');
+  const json = JSON.parse(await readFile(new URL('../public/music/artists/array-artists.txt', import.meta.url), 'utf8'));
+  const artists = Array.isArray(json) ? json : json.data;
+  assert.ok(artists.length > 0);
+  assert.match(page, /const dataUrl = '\/music\/artists\/array-artists\.txt'/);
+  assert.doesNotMatch(page, /\.\.\/\.\.\/\.\.\//);
+  for (const artist of artists) {
+    if (artist.image && !/^https?:\/\//i.test(artist.image)) {
+      assert.equal(new URL(artist.image, 'https://example.test/music/artists/').pathname, '/img/img_placeholder.svg');
+    }
+  }
+  assert.match(redirect, /http-equiv="refresh" content="0; url=\/music\/artists\/"/);
+  assert.match(redirect, /href="\/music\/artists\/"/);
 });

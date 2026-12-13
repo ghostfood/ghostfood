@@ -798,3 +798,57 @@ td.dataTables_empty:first-of-type::before {
     width: 80%;
   }
 }
+
+:where(.tracks-page) .table.dataTable,
+:where(.tracks-page) .table.dataTable thead th,
+:where(.tracks-page) .table.dataTable tbody td {
+    background-color: rgba(0,0,0,.35);
+    color: rgba(255,255,255,.8);
+    border-color: rgba(255,255,255,.08);
+}
+:where(.tracks-page) .table.dataTable>thead>tr>th,
+:where(.tracks-page) .table.dataTable>tbody>tr>td {
+    padding: 2px 4px !important;
+    border-radius: 5px;
+    border: none !important;
+    color: rgba(255,255,255,.8);
+    font-size: .75rem;
+}
+:where(.tracks-page) .table.dataTable>tbody>tr>td > div {
+    line-height: 1.3;
+}
+:where(.tracks-page) .dataTables_wrapper .dataTables_length,
+:where(.tracks-page) .dataTables_wrapper .dataTables_filter,
+:where(.tracks-page) .dataTables_wrapper .dataTables_info,
+:where(.tracks-page) .dataTables_wrapper .dataTables_paginate {
+    color: rgba(255,255,255,.8);
+}
+:where(.tracks-page) .dataTables_wrapper .dataTables_filter input,
+:where(.tracks-page) .dataTables_wrapper .dataTables_filter input:focus,
+:where(.tracks-page) .dataTables_wrapper .dataTables_filter input:active,
+:where(.tracks-page) .dataTables_wrapper select,
+:where(.tracks-page) .dataTables_wrapper select:focus,
+:where(.tracks-page) .dataTables_wrapper select:active {
+    background: rgba(0,0,0,.45) !important;
+    color: rgba(255,255,255,.92) !important;
+    border: 1px solid rgba(255,255,255,.18);
+    box-shadow: none;
+    caret-color: rgba(255,255,255,.92);
+    -webkit-text-fill-color: rgba(255,255,255,.92);
+    margin: 4px !important;
+}
+:where(.tracks-page) .dataTables_wrapper .dataTables_filter input::placeholder {
+    color: rgba(255,255,255,.6);
+}
+:where(.tracks-page) #playlist-tracks td:nth-of-type(12) {
+    font-size: 9.5px !important;
+    text-transform: uppercase !important;
+    opacity: .75 !important;
+}
+:where(.tracks-page) #playlists-index_wrapper > .top .dataTables_paginate {
+    clear: both;
+}
+:where(.tracks-page) #playlists-index tbody td:nth-child(2) > .align-left {
+    display: flex;
+    float: none;
+}

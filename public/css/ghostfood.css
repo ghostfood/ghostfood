@@ -782,14 +782,12 @@ ul.nav li {
   margin:0;
 }
 
-
 /* styles for tabs and filterable tables with search, pagination, dropdowns etc. */
 
 #tabs {
-    margin-top: 5rem;
+    margin-top: 1rem;
     border-radius: .5em;
 }
-
 
 .nav-justified>li>a {
     margin: 5px;
@@ -825,9 +823,9 @@ ul.nav li {
   color: #0cc;
   height: 5px;
 }
-.table .sort.active {
+/* .table .sort.active {
   color: black;
-}
+} */
 
 .table>caption+thead>tr:first-child>th, 
 .table>colgroup+thead>tr:first-child>th, 
@@ -836,7 +834,8 @@ ul.nav li {
 .table>colgroup+thead>tr:first-child>td, 
 .table>thead:first-child>tr:first-child>td {
   font-family: 'Roboto', sans-serif;
-  font-weight: normal;
+  font-weight: 400 !important;
+  font-size: 1em;
   color:rgba(255,255,255,.75);
 }
 table, .table {
@@ -1633,6 +1632,10 @@ h5.card-title {
 }
 .view-sm {
   display:none !important;
+}
+
+#tabs {
+    margin-top: 5rem;
 }
 
 /*    p {

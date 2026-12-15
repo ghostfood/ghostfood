@@ -56,6 +56,8 @@ const musicSubpageMenu = `  <nav id="nav-inner" class="music-subpage-menu d-flex
       <li><a href="/music/artists/">Artists</a></li>
       <li><a href="/music/faves/">Faves</a></li>
       <li><a href="/music/tracks/">Tracks</a></li>
+      <li><a href="/music/ukcharthits/">UK Chart hits</a></li>
+      <li><a href="/ultramix">Ultramix</a></li>
       <li><a href="/music/videos/">Videos</a></li>
     </ul>
   </nav>`;

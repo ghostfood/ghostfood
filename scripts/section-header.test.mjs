@@ -44,10 +44,17 @@ test('renders a nested Music header with the subpage menu', () => {
   assert.match(header, /\/<\/span><a href="\/music">Music<\/a>/);
   assert.match(header, /aria-label="Music sections"/);
   assert.match(header, /id="show-menu" aria-label="Show music menu"/);
-  for (const [path, title] of [['artists/', 'Artists'], ['faves/', 'Faves'], ['tracks/', 'Tracks'], ['videos/', 'Videos']]) {
-    assert.ok(header.includes(`href="/music/${path}">${title}</a>`));
-  }
-  assert.doesNotMatch(header, /href="#favourites"|href="ukcharthits\/"/);
+  const links = [...header.matchAll(/<li><a href="([^"]+)">([^<]+)<\/a><\/li>/g)]
+    .map(([, href, title]) => [href, title]);
+  assert.deepEqual(links, [
+    ['/music/artists/', 'Artists'],
+    ['/music/faves/', 'Faves'],
+    ['/music/tracks/', 'Tracks'],
+    ['/music/ukcharthits/', 'UK Chart hits'],
+    ['/ultramix', 'Ultramix'],
+    ['/music/videos/', 'Videos'],
+  ]);
+  assert.doesNotMatch(header, /href="#favourites"|href="ukcharthits\/"|>More<\/a>/);
   const html = `before\n${headerStart}\nold\n${headerEnd}\nafter`;
   const result = replaceSectionHeader(html, 'music', 'icon-ghostfood-music.png', options);
   assert.equal(result, `before\n${header}\nafter`);

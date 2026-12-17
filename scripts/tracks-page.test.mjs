@@ -54,6 +54,25 @@ test('playlist tables and navigation are on the tracks page', () => {
   assert.match(tracks, /shown\.bs\.tab/);
 });
 
+test('supplied playlist links are enabled and placeholders remain disabled', () => {
+  const detailsTable = tracks.match(/<table id="playlists-index"[\s\S]*?<\/table>/)?.[0];
+  assert.ok(detailsTable);
+  const links = [...detailsTable.matchAll(/<a\b[^>]*class="[^"]*\bicon-(?:apple-music|spotify)\b[^"]*"[^>]*>/g)];
+  assert.ok(links.length);
+  for (const [link] of links) {
+    const href = link.match(/\bhref="([^"]*)"/)?.[1];
+    assert.ok(href, `playlist link has an href: ${link}`);
+    if (href === '#') {
+      assert.match(link, /\bdisabled\b/);
+      assert.match(link, /aria-disabled="true"/);
+      assert.match(link, /tabindex="-1"/);
+      assert.match(link, /playlist link not yet available/);
+    } else {
+      assert.doesNotMatch(link, /\bdisabled\b|aria-disabled|tabindex="-1"|playlist link not yet available/);
+    }
+  }
+});
+
 test('all three track tables show pagination above and below the table', () => {
   for (const id of ['playlists-index', 'playlist-tracks', 'weekly-tracks']) {
     const config = tracks.match(new RegExp(`\\$\\('#${id}'\\)\\.DataTable\\(\\{\\s*dom:\\s*'([^']+)'`));

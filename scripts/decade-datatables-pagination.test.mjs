@@ -14,7 +14,7 @@ test('decade DataTables show pagination above and below their tables', async () 
       assert.ok(dom.slice(0, tableIndex).includes('p'), `${decade} has pagination above`);
       assert.ok(dom.slice(tableIndex + 1).includes('p'), `${decade} has pagination below`);
     }
-    if (['70s', '80s', '90s', '00s'].includes(decade)) {
+    if (['70s', '80s', '90s', '00s', '10s'].includes(decade)) {
       assert.ok(configs.length > 0, `${decade} DataTable config is present`);
     } else {
       assert.equal(configs.length, 0, `${decade} has no DataTable`);

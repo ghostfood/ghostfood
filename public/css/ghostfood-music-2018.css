@@ -160,7 +160,7 @@ word-break: break-word;
 }
 
 
-a.btn.icon-apple-music, a.btn.icon-spotify, a.btn.icon-youtube {
+a.btn.icon-apple-music, a.btn.icon-spotify {
   background-position: 95% 50%;
   background-size: 16px;
   background-image: url(../img/music/icon-apple-music.png);
@@ -1746,14 +1746,14 @@ ol > li.rank-down > .visually-hidden {
   overflow-x: auto;
 }
 
-:is(#faves7079, #faves8089, #faves9099, #faves0009) tbody td:nth-of-type(3),
-:is(#faves7079, #faves8089, #faves9099, #faves0009) tbody td:nth-of-type(4),
-:is(#faves7079, #faves8089, #faves9099, #faves0009) tbody td:nth-of-type(5) {
+:is(#faves7079, #faves8089, #faves9099, #faves0009, #faves1019) tbody td:nth-of-type(3),
+:is(#faves7079, #faves8089, #faves9099, #faves0009, #faves1019) tbody td:nth-of-type(4),
+:is(#faves7079, #faves8089, #faves9099, #faves0009, #faves1019) tbody td:nth-of-type(5) {
   text-align: center;
 }
 
-:is(#faves7079, #faves8089, #faves9099, #faves0009) thead th:nth-of-type(4),
-:is(#faves7079, #faves8089, #faves9099, #faves0009) thead th:nth-of-type(5) {
+:is(#faves7079, #faves8089, #faves9099, #faves0009, #faves1019) thead th:nth-of-type(4),
+:is(#faves7079, #faves8089, #faves9099, #faves0009, #faves1019) thead th:nth-of-type(5) {
   width: 100px !important;
   min-width: 100px !important;
   max-width: 100px !important;

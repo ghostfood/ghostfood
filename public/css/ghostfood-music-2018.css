@@ -1054,10 +1054,7 @@ span.small {
   background-repeat: no-repeat;
   position: relative;
 }
-.card-img-overlay {
-  top:unset;
-  padding:.5em 1em;
-}
+
 .bg-music-0000::before {
   position: absolute;
   top: 0;
@@ -1109,7 +1106,7 @@ span.small {
     z-index: 1;
     background-image: linear-gradient(135deg, rgba(0, 200, 250, 0) 0%, rgba(40, 25, 40, .5) 75%);
     border-radius: inherit;
-    filter: saturate(3.5);
+    filter: saturate(3.5) hue-rotate(280deg);
 }
 .box-pictorial-bg {
   position:absolute;

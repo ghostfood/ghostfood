@@ -27,9 +27,8 @@ export function replaceFavouritesNavigation(html, current) {
   const navigation = `${start}
 <nav class="container py-5" aria-label="Favourites decade by decade">
   <div class="row">
-    <div class="col-12 text-center">
+    <div class="col-12 text-center py-4">
       <h3>Favourites decade by decade</h3>
-      <p class="py-2 m-auto text-center mb-4">Explore favourite tracks from every decade.</p>
     </div>
 ${cards}
   </div>

@@ -35,7 +35,7 @@ test('Time Zones links each decade to its available favourites tabs', async () =
       const [title, tab] = expected[index];
       assert.match(attributes, /class="card box-pictorial"/);
       assert.match(content, /class="box-pictorial-bg bg-music-0000"/);
-      assert.match(content, /class="card-img-overlay content-caption start-0 top-0 p-2"/);
+      assert.match(content, /class="card-img-overlay content-caption start-0 top-0"/);
       assert.ok(content.includes(`<div class="subject-title">${title}</div>`), `${decade} card ${index + 1} title`);
       if (tab) {
         assert.ok(attributes.includes(`href="/music/faves/${shortDecade}/#${tab}"`));

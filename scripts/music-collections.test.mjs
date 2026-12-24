@@ -16,7 +16,7 @@ test('Music collections has three pictorial links immediately before Favourites'
   cards.forEach(([, href, content], index) => {
     assert.equal(href, expected[index][0]);
     assert.match(content, /class="box-pictorial-bg bg-music-0000"/);
-    assert.match(content, /class="card-img-overlay content-caption start-0 top-0 p-2"/);
+    assert.match(content, /class="card-img-overlay content-caption start-0 top-0"/);
     assert.ok(content.includes(`<div class="subject-title">${expected[index][1]}</div>`));
   });
   const css = await readFile(new URL('../public/css/ghostfood-music-2018.css', import.meta.url), 'utf8');

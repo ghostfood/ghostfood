@@ -38,11 +38,11 @@ const sectionContent = {
     <label for="show-menu" class="show-menu ms-auto me-0"></label>
     <input type="checkbox" id="show-menu" role="button">
     <ul id="menu">
-      <!-- <li><a href="#videos">Videos</a></li> -->
-      <li><a href="#favourites">FAVOURITES</a></li>
+      <li><a href="/music/artists/">Artists</a></li>
+      <li><a href="/music/faves/">Faves</a></li>
+      <li><a href="/music/tracks/">Tracks</a></li>
       <li><a href="ukcharthits/">UK Chart hits</a></li>
       <li><a href="/ultramix">Ultramix</a></li>
-      <li><a href="/music/tracks/">Tracks</a></li>
       <li><a href="#more">More</a></li>
     </ul>
   </div>`,

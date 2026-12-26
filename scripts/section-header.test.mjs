@@ -19,7 +19,7 @@ test('renders the appropriate content for each section', () => {
   assert.match(music, /\/<\/span>Music/);
   assert.match(music, /id="nav-inner"/);
   assert.match(music, /href="ukcharthits\/"/);
-  assert.match(music, /href="\/music\/tracks\/">Tracks<\/a>/);
+  assert.match(music, /href="tracks\/">Tracks<\/a>/);
   assert.doesNotMatch(music, /protonmail/);
   assert.throws(() => renderSectionHeader('other'), /Unknown section/);
   assert.throws(() => renderSectionHeader('design', 'icon-ghostfood-music.png'), /Invalid header icon/);
@@ -71,6 +71,15 @@ test('replaces only the marked header and rejects invalid markers', () => {
   assert.equal(replaceSectionHeader(result, 'music', defaultIcon), result);
   for (const invalid of ['', headerStart, `${headerEnd}${headerStart}`, html + headerStart, html + headerEnd]) {
     assert.throws(() => replaceSectionHeader(invalid, 'music', defaultIcon), /Expected exactly one/);
+  }
+});
+
+test('all configured pages have an up-to-date shared header', async () => {
+  const icons = await availableSectionIcons();
+  for (const { path, section, ...options } of headerPages) {
+    const html = await readFile(new URL(`../public/${path}/index.html`, import.meta.url), 'utf8');
+    const icon = resolveSectionIcon(section, icons);
+    assert.equal(replaceSectionHeader(html, section, icon, options), html, `${path}: shared header`);
   }
 });
 

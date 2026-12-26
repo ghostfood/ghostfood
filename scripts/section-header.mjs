@@ -65,6 +65,7 @@ const musicSubpageMenu = `  <nav id="nav-inner" class="music-subpage-menu d-flex
 export const headerPages = [
   { path: 'design', section: 'design', imagePrefix: '../img/', includeDetails: true },
   { path: 'music', section: 'music', imagePrefix: '../img/', includeDetails: true },
+  { path: 'ultramix', section: 'music', imagePrefix: '../img/', includeDetails: false },
   { path: 'music/videos', section: 'music', imagePrefix: '../../img/', includeDetails: false },
   { path: 'music/tracks', section: 'music', imagePrefix: '../../img/', includeDetails: false },
   { path: 'music/artists', section: 'music', imagePrefix: '../../img/', includeDetails: false },

@@ -2165,5 +2165,7 @@ ol > li.rank-down > .visually-hidden {
       background-size: cover;
       background-position: center center;
     }
-
+    #background9099 {
+      background-position: center top;
+    }
   }

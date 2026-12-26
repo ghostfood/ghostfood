@@ -6,14 +6,15 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "predev": "node scripts/generate-face-images.mjs && npm run generate:section-headers && npm run generate:favourites-navigation",
+    "predev": "node scripts/generate-face-images.mjs && npm run generate:section-headers && npm run generate:favourites-navigation && npm run generate:ultramix-tables",
     "dev": "astro dev",
-    "prebuild": "node scripts/generate-face-images.mjs && npm run generate:section-headers && npm run generate:favourites-navigation",
+    "prebuild": "node scripts/generate-face-images.mjs && npm run generate:section-headers && npm run generate:favourites-navigation && npm run generate:ultramix-tables",
     "build": "astro build",
     "postbuild": "node scripts/check-section-pages.mjs --build-only",
     "check:routes": "node scripts/check-section-pages.mjs",
     "generate:section-headers": "node scripts/generate-section-headers.mjs",
     "generate:favourites-navigation": "node scripts/generate-favourites-navigation.mjs",
+    "generate:ultramix-tables": "node scripts/generate-ultramix-table-sources.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },

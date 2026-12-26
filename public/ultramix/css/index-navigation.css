@@ -1,0 +1,110 @@
+.ultramix-index-nav {
+  background-color: transparent;
+}
+
+.ultramix-index-nav a {
+  display: inline-block;
+  padding: .5rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, .35);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 4px 12px rgba(0, 0, 0, .2);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  text-decoration: none;
+}
+
+.ultramix-index-nav a:hover,
+.ultramix-index-nav a:focus-visible {
+  background: rgba(255, 255, 255, .25);
+  color: #fff;
+}
+
+.ultramix-index-nav a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+
+.ultramix-table table.dataTable {
+      border-radius: inherit;
+  min-height: 0;
+}
+
+.ultramix-table .dataTables_wrapper .dataTables_scrollHead,
+.ultramix-table .dataTables_wrapper .dataTables_scrollBody {
+  margin: 0;
+}
+
+.ultramix-table table.table.dataTable > thead:first-child > tr:first-child > th {
+  font-family: 'Inter Tight', sans-serif;
+  font-size: 1.5em;
+  font-weight: 700 !important;
+  font-style: italic;
+  letter-spacing: -.035em;
+}
+
+.ultramix-table table.table.dataTable > thead:first-child > tr:first-child > th.ultramix-year-heading {
+  color: var(--ultramix-year-colour);
+}
+
+.ultramix-year-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--ultramix-year-background);
+}
+
+.ultramix-table table.dataTable th:first-child,
+.ultramix-table table.dataTable td:first-child {
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+}
+
+.ultramix-table table.dataTable th:not(:first-child),
+.ultramix-table table.dataTable td:not(:first-child) {
+  box-sizing: border-box;
+  width: 60px !important;
+  min-width: 60px;
+  max-width: 60px;
+  text-align: center;
+}
+
+.ultramix-table table.dataTable td.text-muted {
+  opacity: .5 !important;
+}
+
+#ultramix-artists_wrapper .ultramix-artists-top-pagination {
+  clear: both;
+  display: flow-root;
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .ultramix-index-footer .swing:hover {
+    animation: none;
+    -webkit-animation: none;
+  }
+}
+
+@media (min-width: 768px) {
+  #ultramix-artists_wrapper .ultramix-artists-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+
+  #ultramix-artists_wrapper .ultramix-artists-footer .dataTables_info,
+  #ultramix-artists_wrapper .ultramix-artists-footer .dataTables_paginate {
+    float: none;
+    clear: none;
+    width: auto;
+    margin: 0;
+  }
+}

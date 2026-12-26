@@ -1,0 +1,78 @@
+.ultramix-tables {
+  max-width: 1200px;
+  min-width: 0;
+  margin: 3rem auto;
+  padding: 0 12px;
+  color: rgba(255, 255, 255, .85);
+}
+
+.ultramix-tables h2 {
+  margin-top: 2rem;
+  color: #fff;
+}
+
+.ultramix-tables > p {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.ultramix-tables .dataTables_wrapper {
+  max-width: 100%;
+  margin-bottom: 3rem;
+}
+
+.ultramix-tables .dataTables_scroll {
+  max-width: 100%;
+}
+
+.ultramix-tables table.dataTable {
+  width: 1200px !important;
+  min-height: 0;
+}
+
+.ultramix-tables th,
+.ultramix-tables td {
+  white-space: nowrap;
+}
+
+.ultramix-tables th:not(:first-child),
+.ultramix-tables td:not(:first-child) {
+  text-align: center;
+}
+
+.ultramix-table table.dataTable thead th.sorting,
+.ultramix-table table.dataTable thead th.sorting_asc,
+.ultramix-table table.dataTable thead th.sorting_desc {
+  position: relative;
+  padding-right: 16px;
+}
+
+.ultramix-table table.dataTable thead th.sorting_asc::before,
+.ultramix-table table.dataTable thead th.sorting_desc::before {
+  display: none;
+}
+
+.ultramix-table table.dataTable thead th.sorting::after,
+.ultramix-table table.dataTable thead th.sorting_asc::after,
+.ultramix-table table.dataTable thead th.sorting_desc::after {
+  content: "\2195";
+  position: absolute;
+  top: 50%;
+  right: 3px;
+  width: auto;
+  height: auto;
+  margin: 0 !important;
+  border: 0;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, .6);
+}
+
+.ultramix-table table.dataTable thead th.sorting_asc::after {
+  content: "\2191";
+  color: #ffff82;
+}
+
+.ultramix-table table.dataTable thead th.sorting_desc::after {
+  content: "\2193";
+  color: #ffff82;
+}

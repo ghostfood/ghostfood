@@ -19,7 +19,7 @@ test('renders the appropriate content for each section', () => {
   assert.match(music, /\/<\/span>Music/);
   assert.match(music, /id="nav-inner"/);
   assert.match(music, /href="ukcharthits\/"/);
-  assert.match(music, /href="\/music\/tracks\/">Tracks<\/a>/);
+  assert.match(music, /href="tracks\/">Tracks<\/a>/);
   assert.doesNotMatch(music, /protonmail/);
   assert.throws(() => renderSectionHeader('other'), /Unknown section/);
   assert.throws(() => renderSectionHeader('design', 'icon-ghostfood-music.png'), /Invalid header icon/);
@@ -74,6 +74,15 @@ test('replaces only the marked header and rejects invalid markers', () => {
   }
 });
 
+test('all configured pages have an up-to-date shared header', async () => {
+  const icons = await availableSectionIcons();
+  for (const { path, section, ...options } of headerPages) {
+    const html = await readFile(new URL(`../public/${path}/index.html`, import.meta.url), 'utf8');
+    const icon = resolveSectionIcon(section, icons);
+    assert.equal(replaceSectionHeader(html, section, icon, options), html, `${path}: shared header`);
+  }
+});
+
 test('Music subpages use the shared nested header and title', async () => {
   const paths = ['music/videos', 'music/tracks', 'music/artists', 'music/faves', ...['70s', '80s', '90s', '00s', '10s', '20s'].map((page) => `music/faves/${page}`), 'music/ukcharthits'];
   const icon = resolveSectionIcon('music', await availableSectionIcons());
@@ -89,6 +98,51 @@ test('Music subpages use the shared nested header and title', async () => {
     for (const suffix of ['', '/', '/index.html']) {
       assert.equal(new URL(`${config.imagePrefix}${icon}`, `https://example.test/${path}${suffix}`).pathname, `/img/${icon}`);
     }
+  }
+});
+
+test('Ultramix index uses the shared Music subpage header', async () => {
+  const config = headerPages.find((page) => page.path === 'ultramix');
+  assert.ok(config);
+  const html = await readFile(new URL('../public/ultramix/index.html', import.meta.url), 'utf8');
+  const icon = resolveSectionIcon('music', await availableSectionIcons());
+  assert.match(html, /<header class="header-lg w-100 music-section-header">/);
+  assert.match(html, /href="\.\.\/css\/music-section-header\.css"/);
+  assert.match(html, /href="\.\.\/css\/ghostfood-icon\.css"/);
+  assert.match(html, /href="\.\.\/css\/ghostfood\.css"/);
+  assert.match(html, /href="\.\.\/css\/ghostfood-music\.css"/);
+  assert.ok(html.indexOf('href="../css/ghostfood.css"') < html.indexOf('href="../ultramix/css/ultramix.css"'));
+  const inlineStyles = html.match(/<style\b[^>]*>([\s\S]*?)<\/style>/)?.[1];
+  assert.ok(inlineStyles);
+  assert.match(inlineStyles, /\.music-section-header #nav-inner ul\s*\{[^}]*font-size:\s*1rem;/);
+  assert.match(inlineStyles, /\.music-section-header #nav-inner li a\s*\{[^}]*text-align:\s*center;[^}]*border-radius:\s*50px;/);
+  assert.match(inlineStyles, /\.music-section-header #nav-inner li a:hover\s*\{[^}]*background-color:\s*rgba\(0,250,250,\.25\);[^}]*transition:\s*all \.5s ease;/);
+  assert.match(inlineStyles, /\.music-section-header > \.container > \.row,\s*\.ultramix-index-content > \.row\s*\{[^}]*max-width:\s*1200px;/);
+  assert.match(inlineStyles, /@media screen and \(min-width: 1600px\)\s*\{\s*\.music-section-header > \.container > \.row,\s*\.ultramix-index-content > \.row\s*\{[^}]*max-width:\s*1440px;/);
+  assert.match(html, /<div class="container container-xl ultramix-index-content">/);
+  assert.match(html, /<h1\b[^>]*>Ultramix<\/h1>/);
+  assert.equal(replaceSectionHeader(html, 'music', icon, config), html);
+  for (const suffix of ['', '/', '/index.html']) {
+    const url = `https://example.test/ultramix${suffix}`;
+    assert.equal(new URL(`${config.imagePrefix}${icon}`, url).pathname, `/img/${icon}`);
+    assert.equal(new URL('../ultramix/css/ultramix.css', url).pathname, '/ultramix/css/ultramix.css');
+    assert.equal(new URL('../css/music-section-header.css', url).pathname, '/css/music-section-header.css');
+    assert.equal(new URL('../css/ghostfood-icon.css', url).pathname, '/css/ghostfood-icon.css');
+  }
+});
+
+test('shared styles exclude Ultramix cards without excluding other cards', async () => {
+  const css = await readFile(new URL('../public/css/ghostfood.css', import.meta.url), 'utf8');
+  for (const selector of [
+    'a.card:not(:where(.ultramix-index-content .card))',
+    'a:not(:where(.ultramix-index-content .card)):hover',
+    '.card:not(:where(.ultramix-index-content .card))',
+    'p:not(:where(.ultramix-index-content .card p))',
+    '.card-body:not(:where(.ultramix-index-content .card-body))',
+    'p.card-text:not(:where(.ultramix-index-content .card-text))',
+    '.card-body:not(:where(.ultramix-index-content .card-body))::after'
+  ]) {
+    assert.ok(css.includes(selector), `${selector} is excluded only within Ultramix index content`);
   }
 });
 

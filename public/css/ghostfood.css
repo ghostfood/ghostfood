@@ -41,7 +41,7 @@ a, .btn:focus {
   text-decoration: none;
 }
 
-a:hover {
+a:not(:where(.ultramix-index-content .card)):hover {
   color: #0ff;
   text-decoration: none;
 }
@@ -52,15 +52,15 @@ a:active {
 a:focus {
 color: #cee;
 }
-a.card {
+a.card:not(:where(.ultramix-index-content .card)) {
   border:1px solid transparent;
 }
-a.card:hover {
+a.card:not(:where(.ultramix-index-content .card)):hover {
   text-decoration: inherit;
   border:1px solid;
   transition: all .25s ease-in;
 }
-p {
+p:not(:where(.ultramix-index-content .card p)) {
   font-size: .8rem;
   font-family: 'Inter Tight', 'Roboto', 'Roboto Condensed';
   line-height: 1.35;
@@ -266,7 +266,7 @@ div > .box-dark {
     width: 100%;
 }
 
-.box, .card {
+.box, .card:not(:where(.ultramix-index-content .card)) {
   margin: 5px 0;
   padding: 5px;
   background: rgba(0,0,0,.9);
@@ -277,7 +277,7 @@ div > .box-dark {
   font-family: 'Inter Tight', 'Roboto', 'Roboto Condensed';
 
 }
-.card {
+.card:not(:where(.ultramix-index-content .card)) {
   padding: 0;
   margin: 0 2px 5px;
       box-shadow: 2px 2px 2px rgb(0 0 0 / 50%);
@@ -416,12 +416,12 @@ li.small, li > span.small {
 }
 
 
-.card-body, p.card-text {
+.card-body:not(:where(.ultramix-index-content .card-body)), p.card-text:not(:where(.ultramix-index-content .card-text)) {
   padding: 2px 5px;
   margin-bottom: 4px;
   text-shadow: 1px 1px 4px rgb(0 0 0 / 90%);
 }
-.card-body, p.card-text.text-left {
+.card-body:not(:where(.ultramix-index-content .card-body)), p.card-text.text-left:not(:where(.ultramix-index-content .card-text)) {
     padding: 2px 30px 2px 5px;
   }
 p.card-text.text-left {
@@ -493,11 +493,11 @@ rgba(0,17,17,.7) 7%, rgba(0,102,153,.5) 70%, rgba(0,204,204,.3) 100%);
     font-family: 'Roboto';
     margin: 4px ;
 }
-.card-body {
+.card-body:not(:where(.ultramix-index-content .card-body)) {
   margin-bottom: 0;
   padding: 4px 8px;
 }
-.card-body::after {
+.card-body:not(:where(.ultramix-index-content .card-body))::after {
   position: absolute;
   left: 0;
   bottom: 0;

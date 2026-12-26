@@ -38,11 +38,11 @@ const sectionContent = {
     <label for="show-menu" class="show-menu ms-auto me-0"></label>
     <input type="checkbox" id="show-menu" role="button">
     <ul id="menu">
-      <!-- <li><a href="#videos">Videos</a></li> -->
-      <li><a href="#favourites">FAVOURITES</a></li>
+      <li><a href="/music/artists/">Artists</a></li>
+      <li><a href="/music/faves/">Faves</a></li>
+      <li><a href="/music/tracks/">Tracks</a></li>
       <li><a href="ukcharthits/">UK Chart hits</a></li>
       <li><a href="/ultramix">Ultramix</a></li>
-      <li><a href="/music/tracks/">Tracks</a></li>
       <li><a href="#more">More</a></li>
     </ul>
   </div>`,
@@ -65,6 +65,7 @@ const musicSubpageMenu = `  <nav id="nav-inner" class="music-subpage-menu d-flex
 export const headerPages = [
   { path: 'design', section: 'design', imagePrefix: '../img/', includeDetails: true },
   { path: 'music', section: 'music', imagePrefix: '../img/', includeDetails: true },
+  { path: 'ultramix', section: 'music', imagePrefix: '../img/', includeDetails: false },
   { path: 'music/videos', section: 'music', imagePrefix: '../../img/', includeDetails: false },
   { path: 'music/tracks', section: 'music', imagePrefix: '../../img/', includeDetails: false },
   { path: 'music/artists', section: 'music', imagePrefix: '../../img/', includeDetails: false },

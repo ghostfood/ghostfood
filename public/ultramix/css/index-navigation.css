@@ -28,7 +28,7 @@
 
 
 .ultramix-table table.dataTable {
-      border-radius: inherit;
+  border-radius: inherit;
   min-height: 0;
 }
 
@@ -43,8 +43,12 @@
   font-weight: 700 !important;
   font-style: italic;
   letter-spacing: -.035em;
-}
 
+}
+.ultramix-table table.table.dataTable > thead tr:first-child > th {
+    max-width: 60px;
+
+}
 .ultramix-table table.table.dataTable > thead:first-child > tr:first-child > th.ultramix-year-heading {
   color: var(--ultramix-year-colour);
 }
@@ -63,7 +67,10 @@
 .ultramix-table table.dataTable td:first-child {
   box-sizing: border-box;
   overflow-wrap: anywhere;
+  min-width:150px;
+  width:auto;
 }
+
 
 .ultramix-table table.dataTable th:not(:first-child),
 .ultramix-table table.dataTable td:not(:first-child) {

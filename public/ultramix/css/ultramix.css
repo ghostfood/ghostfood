@@ -170,10 +170,10 @@ margin: 0 0 .2em 0;
 .nav-pills .nav-link {
   border-radius: 100%;
   height:50px;
-  width: 52px;
+  width: 50px;
   padding: 5px;
-      font-weight: 700;
-    font-style: italic;
+  font-weight: 700;
+  font-style: italic;
 }
 nav ul li.inactive {
   color: #777;
@@ -765,7 +765,7 @@ body::before {
 }
 
 h3.card-title {
-	font-size:2.5rem !important;
+	font-size:38px !important;
   letter-spacing: -.02em;
   color: var(--card-heading-colour);
   display: flex;
@@ -782,11 +782,11 @@ h3.card-title {
   content: '';
     position: absolute;
     z-index: -1;
-    left: 5px;
-    top: 17px;
-    width: 11px;
-    height: 22px;
-    border-radius: 10px;
+    left: 7px;
+    top: 16px;
+    width: 8px;
+    height: 21px;
+    border-radius: 0 10px 10px 0;
     background-color: var(--card-year-background);
     transform: skew(-10deg, 0deg);
 }

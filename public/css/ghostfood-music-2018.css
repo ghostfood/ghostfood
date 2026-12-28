@@ -160,13 +160,16 @@ word-break: break-word;
 }
 
 
+a.btn.btn-max {
+  text-align: left;
+  font-size: .85em;
+}
+
 a.btn.icon-apple-music, a.btn.icon-spotify {
   background-position: 95% 50%;
   background-size: 16px;
   background-image: url(../img/music/icon-apple-music.png);
   background-repeat: no-repeat;
-  text-align: left;
-      font-size: .85em;
 }
 
 a.btn.icon-spotify {
@@ -175,7 +178,6 @@ a.btn.icon-spotify {
 
 a.btn.btn-max.icon-youtube {
   position: relative;
-  text-align: left;
 }
 
 a.btn.btn-max.icon-youtube > .youtube-video {
@@ -444,8 +446,6 @@ button:focus{
     display: inline-block;
   }
 
-
-
   select#plistmenu, input#playlist-info {
     background: rgba(0,0,0,.9);
     font-weight: 400;
@@ -472,7 +472,6 @@ button:focus{
     border-radius:20px;
   }
 
-}
 .bor-xl {
   border-radius:40px;
 }
@@ -1620,10 +1619,6 @@ td del,
 td del,
 td del {
   display: none;
-}
-
-.music {
-  background-position: center 30%;
 }
 
 ol > li.rank-up,

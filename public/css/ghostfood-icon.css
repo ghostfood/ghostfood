@@ -6,6 +6,7 @@
 
 .ghostfood-icon img {
   display: block;
+  margin-bottom:.5em;
 }
 
 .ghostfood-icon::before,

@@ -2038,7 +2038,7 @@ padding: .25rem .75rem;
 
 .homepage #section1 .img-wrapper {
   background-image: url('/img/bg-ghostfoodformat.jpg');
-  filter: contrast(1.5);
+  filter: contrast(1.25);
   transform: scale(1);
   background-position: 80%;
 }

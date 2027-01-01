@@ -18,16 +18,14 @@
   background: #0cc;
   opacity: 0;
   pointer-events: none;
-    top: 11px;
-    left: 31.5%;
-    width: 3px;
-    height: 3px;
-    zoom: .9;
+    top: 44%;
+    left: 8px;
+    width: 2px;
+    height: 2px;
 }
 
 .ghostfood-icon::after {
-    left: 60.5%;
-    width: 2.5px;
+    left: 61%;
 }
 
 .ghostfood-icon:hover::before,

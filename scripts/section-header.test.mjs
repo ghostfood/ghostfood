@@ -101,11 +101,10 @@ test('Music subpages use the shared nested header and title', async () => {
   }
 });
 
-test('Ultramix index uses the shared Music subpage header', async () => {
+test('Ultramix index maintains its own header without the Music menu', async () => {
   const config = headerPages.find((page) => page.path === 'ultramix');
-  assert.ok(config);
+  assert.equal(config, undefined);
   const html = await readFile(new URL('../public/ultramix/index.html', import.meta.url), 'utf8');
-  const icon = resolveSectionIcon('music', await availableSectionIcons());
   assert.match(html, /<header class="header-lg w-100 music-section-header">/);
   assert.match(html, /href="\.\.\/css\/music-section-header\.css"/);
   assert.match(html, /href="\.\.\/css\/ghostfood-icon\.css"/);
@@ -114,17 +113,17 @@ test('Ultramix index uses the shared Music subpage header', async () => {
   assert.ok(html.indexOf('href="../css/ghostfood.css"') < html.indexOf('href="../ultramix/css/ultramix.css"'));
   const inlineStyles = html.match(/<style\b[^>]*>([\s\S]*?)<\/style>/)?.[1];
   assert.ok(inlineStyles);
-  assert.match(inlineStyles, /\.music-section-header #nav-inner ul\s*\{[^}]*font-size:\s*1rem;/);
-  assert.match(inlineStyles, /\.music-section-header #nav-inner li a\s*\{[^}]*text-align:\s*center;[^}]*border-radius:\s*50px;/);
-  assert.match(inlineStyles, /\.music-section-header #nav-inner li a:hover\s*\{[^}]*background-color:\s*rgba\(0,250,250,\.25\);[^}]*transition:\s*all \.5s ease;/);
+  assert.doesNotMatch(html, /id="nav-inner"|id="show-menu"|class="music-subpage-menu/);
+  assert.doesNotMatch(inlineStyles, /#nav-inner|\.show-menu/);
+  assert.doesNotMatch(html, /Shared section header: (?:start|end)/);
+  assert.match(html, /class="header-home-link[^"]*"/);
   assert.match(inlineStyles, /\.music-section-header > \.container > \.row,\s*\.ultramix-index-content > \.row\s*\{[^}]*max-width:\s*1200px;/);
   assert.match(inlineStyles, /@media screen and \(min-width: 1600px\)\s*\{\s*\.music-section-header > \.container > \.row,\s*\.ultramix-index-content > \.row\s*\{[^}]*max-width:\s*1440px;/);
-  assert.match(html, /<div class="container container-xl ultramix-index-content">/);
-  assert.match(html, /<h1\b[^>]*>Ultramix<\/h1>/);
-  assert.equal(replaceSectionHeader(html, 'music', icon, config), html);
+  assert.match(html, /<div class="container container-xl ultramix-index-content\s*">/);
+  assert.match(html, /<h1\b[^>]*>Ultram<span class="ultramix-heading-i">ix<\/span><\/h1>/);
   for (const suffix of ['', '/', '/index.html']) {
     const url = `https://example.test/ultramix${suffix}`;
-    assert.equal(new URL(`${config.imagePrefix}${icon}`, url).pathname, `/img/${icon}`);
+    assert.equal(new URL('../img/icon-ghostfood.png', url).pathname, '/img/icon-ghostfood.png');
     assert.equal(new URL('../ultramix/css/ultramix.css', url).pathname, '/ultramix/css/ultramix.css');
     assert.equal(new URL('../css/music-section-header.css', url).pathname, '/css/music-section-header.css');
     assert.equal(new URL('../css/ghostfood-icon.css', url).pathname, '/css/ghostfood-icon.css');

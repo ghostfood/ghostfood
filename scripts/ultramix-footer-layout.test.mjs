@@ -13,10 +13,16 @@ test('Ultramix footer follows content and fills short viewports', async () => {
   assert.doesNotMatch(shade, /height:\s*100%/);
 });
 
-test('index footer centres its stacked content with Bootstrap utilities', async () => {
-  const html = await readFile(new URL('../public/ultramix/index.html', import.meta.url), 'utf8');
-  assert.match(html, /<footer class="d-flex flex-column align-items-center justify-content-center text-center">[\s\S]*?class="ghostfood-icon swing w-auto"><img src="\.\.\/img\/icon-ghostfood\.png" alt="" height="24" width="24">/);
-  assert.match(html, /<div class="d-flex w-100 justify-content-center text-center text-sm text-muted">© Ghost Food Productions<\/div>/);
-  assert.match(html, /id="top"[^>]*class="pos-rel shade-50 disc-sm nav-arrow top"/);
-  assert.match(html, /src="\.\.\/js\/functions-general\.js"/);
+test('all Ultramix footers have the home link, icon and working back-to-top control', async () => {
+  const years = Array.from({ length: 20 }, (_, i) => String((1990 + i) % 100).padStart(2, '0'));
+  for (const page of [...years, 'index']) {
+    const html = await readFile(new URL(`../public/ultramix/${page}.html`, import.meta.url), 'utf8');
+    const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer, `${page}: missing footer`);
+    assert.match(footer, /<footer class="d-flex flex-column align-items-center justify-content-center text-center">/);
+    assert.match(footer, /<a href="https:\/\/ghostfood\.uk" aria-label="Ghost Food home"><span class="ghostfood-icon swing w-auto mb-2"><img src="\.\.\/img\/icon-ghostfood\.png" alt="" height="24" width="24"><\/span><\/a>/);
+    assert.match(footer, /<span>© <a href="https:\/\/ghostfood\.uk">Ghost Food<\/a> Productions<\/span>/);
+    assert.match(footer, /id="top"[^>]*class="pos-rel shade-50 disc-sm nav-arrow top"/);
+    assert.equal((html.match(/src="\.\.\/js\/functions-general\.js"/g) || []).length, 1, `${page}: back-to-top script`);
+  }
 });

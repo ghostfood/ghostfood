@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../css/ghostfood-music.css">
 <link rel="stylesheet" href="../ultramix/css/ultramix.css">
 <link rel="stylesheet" href="../css/ghostfood-icon.css">
-<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700|Roboto+Condensed:300,400,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Barlow+Condensed:100,400,700,900|Roboto:300,400,700|Roboto+Condensed:300,400,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900" rel="stylesheet">
 <style type="text/css">
 
@@ -49,8 +49,13 @@ background-color: #6cf;
   <div class="container container-xl"><div class="row">
     <div id="top-banner-left" class="banner-year">
     <header>
-    <nav>
-      <ul>
+  <div class="ultramix-header-links">
+    <a href="../index.html" class="header-home-link fw-bold d-flex align-items-center"><span class="ghostfood-icon me-1"><img src="../img/icon-ghostfood.png" alt=""></span><span>ghostfood.uk</span></a><span class="ultramix-header-section"><span class="mx-1">/</span><a href="index.html">Ultramix</a></span>
+  </div>
+  <nav class="ultramix-year-nav" aria-label="Ultramix years">
+    <label for="show-year-menu" class="show-menu"></label>
+    <input type="checkbox" id="show-year-menu" aria-label="Show Ultramix year menu" aria-controls="ultramix-year-menu">
+    <ul id="ultramix-year-menu">
         <li><a href="90.html">90</a></li>
         <li><a href="91.html">91</a></li>
         <li><a href="92.html">92</a></li>
@@ -923,7 +928,7 @@ Daedalus <div class="debut-badge">Debut</div>
   <span class="tracktitle"> 
     Marble House - PTR Remix  
 </span>
-The Knife <div class="debut-badge">Debut</div>
+The Knife
   </li>
 <li>
 
@@ -1047,7 +1052,7 @@ Ellen Allien &amp; Apparat <div class="debut-badge">Debut</div>
   <span class="tracktitle"> 
     Bells 
 </span>
-Vitalic (ft. Linda Lamb) <div class="debut-badge">Debut</div>
+Vitalic (ft. Linda Lamb)
   </li>
 <li>
 
@@ -1304,7 +1309,7 @@ Klaxons <div class="debut-badge">Debut</div>
   <span class="tracktitle"> 
     Waters Of Nazareth - Erol Alkan's Durrr Durrr Durrrrrr Re-edit  
 </span>
-Justice <div class="debut-badge">Debut</div>
+Justice
   </li>
 <li>
 
@@ -1508,7 +1513,7 @@ Margaret Berger <div class="debut-badge">Debut</div>
   <span class="tracktitle"> 
     Lovelight - Dark Horse Remix  
 </span>
-Robbie Williams <div class="debut-badge">Debut</div>
+Robbie Williams
   </li>
 <li>
 
@@ -1696,7 +1701,7 @@ Sasse (ft. Kiki) <div class="debut-badge">Debut</div>
   <span class="tracktitle"> 
     Get Up - Acapella 
 </span>
-Ciara (ft. Chamillionaire) <div class="debut-badge">Debut</div>
+Ciara (ft. Chamillionaire)
   </li>
 <li>
 
@@ -1731,7 +1736,7 @@ The Black Dog <div class="debut-badge">Debut</div>
   <span class="tracktitle"> 
     Gravity's Rainbow - Van She Remix 
 </span>
-Klaxons <div class="debut-badge">Debut</div>
+Klaxons
   </li>
 <li>
 
@@ -1745,7 +1750,7 @@ Fred Falke
   <span class="tracktitle"> 
     I Know  
 </span>
-Sally Shapiro <div class="debut-badge">Debut</div>
+Sally Shapiro
   </li>
 <li>
 
@@ -1834,7 +1839,7 @@ The Bird &amp; The Bee <div class="debut-badge">Debut</div>
   <span class="tracktitle"> 
     What You Know - Acapella  
 </span>
-T.I. <div class="debut-badge">Debut</div>
+T.I.
   </li>
 <li>
 
@@ -2014,8 +2019,9 @@ Beyoncé (ft. Jay-Z)
 </div>
 <footer class="d-flex flex-column align-items-center justify-content-center text-center">
   <a href="https://ghostfood.uk" aria-label="Ghost Food home"><span class="ghostfood-icon swing w-auto mb-2"><img src="../img/icon-ghostfood.png" alt="" height="24" width="24"></span></a>
-  <div class="d-flex w-100 justify-content-center text-center text-sm text-muted">© Ghost Food Productions</div>
+  <div class="d-flex w-100 justify-content-center text-center text-sm text-muted"><span>© Ghost Food Productions</span></div>
   <a id="top" href="#" class="pos-rel shade-50 disc-sm nav-arrow top" title="Go to top of page" aria-label="Go to top of page"></a>
 </footer>
+<script src="../js/functions-general.js"></script>
 </body>
 </html>

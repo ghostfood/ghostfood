@@ -19,3 +19,29 @@
 .ultramix-index-content a.card[href="92.html"] { --card-heading-colour: #09f; --card-year-colour: #f90; --card-year-background: #f39; }
 .ultramix-index-content a.card[href="91.html"] { --card-heading-colour: #ed3d96; --card-year-colour: #411e74; --card-year-background: #00bab9; }
 .ultramix-index-content a.card[href="90.html"] { --card-heading-colour: #466f82; --card-year-colour: #e6e7e8; --card-year-background: #fcaf17; }
+
+.ultramix-heading-i { --heading-accent-colour: #fcaf17; }
+
+@keyframes ultramix-heading-colours {
+  0% { background-color: #fcaf17; }
+  5% { background-color: #00bab9; }
+  10% { background-color: #f39; }
+  15% { background-color: #ff3; }
+  20% { background-color: #f96; }
+  25% { background-color: #ccf; }
+  30% { background-color: #fc9; }
+  35% { background-color: #1072ba; }
+  40% { background-color: #9c3; }
+  45% { background-color: #1999FA; }
+  50% { background-color: #933; }
+  55% { background-color: #ebe728; }
+  60% { background-color: #68c082; }
+  65% { background-color: #673090; }
+  70% { background-color: #99C; }
+  75% { background-color: #EF4123; }
+  80% { background-color: #6cf; }
+  85% { background-color: #f69; }
+  90% { background-color: #cf0; }
+  95% { background-color: #f9cbdf; }
+  100% { background-color: #fcaf17; }
+}

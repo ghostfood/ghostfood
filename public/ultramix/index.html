@@ -64,96 +64,6 @@
       color: rgba(255,255,255,.75) !important;
     }
 
-    .music-section-header #nav-inner {
-      position: relative;
-      top: -1px;
-      width: 100%;
-      z-index: 100;
-      background: transparent;
-      border-radius: 0;
-      text-transform: uppercase;
-      font-family: 'Barlow Condensed', sans-serif;
-    }
-
-    .music-section-header #nav-inner ul {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      font-size: 1rem;
-      text-align: right;
-    }
-
-    .music-section-header #nav-inner li {
-      width: auto;
-      height: auto;
-      margin: 0;
-      padding: 0;
-      font-family: inherit;
-      font-size: 100%;
-      font-weight: normal;
-      letter-spacing: normal;
-    }
-
-    .music-section-header #nav-inner li a {
-      width: auto;
-      height: auto;
-      margin: 0;
-      line-height: 1.5;
-      text-align: center;
-      text-decoration: none;
-      border-radius: 50px;
-    }
-
-    .music-section-header #nav-inner li a:hover {
-      background-color: rgba(0,250,250,.25);
-      display: inline-block;
-      transition: all .5s ease;
-    }
-
-    .music-section-header #nav-inner input[type=checkbox] {
-      display: none;
-    }
-
-    .music-section-header .show-menu {
-      display: none;
-      width: 60px;
-      text-align: center;
-      cursor: pointer;
-      border-radius: 1rem;
-      background-color: rgba(0,0,0,.5);
-      color: #0cc;
-    }
-
-    .music-section-header .show-menu::after {
-      content: "MENU";
-    }
-
-    @media screen and (min-width: 768px) {
-      .music-section-header #nav-inner ul {
-        display: inline;
-        position: relative;
-        width: 100%;
-      }
-      .music-section-header #nav-inner li {
-        display: inline-block;
-      }
-      .music-section-header #nav-inner li a {
-        display: block;
-        padding: 0 5px;
-        letter-spacing: -.025em;
-        background: transparent;
-      }
-    }
-
-    @media screen and (min-width: 992px) {
-      .music-section-header #nav-inner li {
-        margin: 0 5px;
-      }
-      .music-section-header #nav-inner li a {
-        padding: 0 10px;
-      }
-    }
-
     @media screen and (min-width: 481px) {
       .music-section-header .header-details {
         padding: 0 .25rem .5rem;
@@ -185,45 +95,10 @@
       .music-section-header .header-details {
         padding-bottom: .5rem;
       }
-      .music-section-header .show-menu {
-        display: block;
-      }
-      .music-section-header #nav-inner ul {
-        display: none;
-        text-align: center;
-      }
-      .music-section-header #nav-inner li {
-        display: block;
-        margin-bottom: 5px;
-        font-size: 125%;
-      }
-      .music-section-header #nav-inner li a {
-        display: block;
-        min-width: 150px;
-        padding: 10px;
-        background-color: rgba(0,250,250,.15);
-      }
-      .music-section-header #nav-inner input[type=checkbox]:checked ~ #menu {
-        display: block;
-        position: absolute;
-        top: 0;
-        right: -22px;
-        z-index: -1;
-        width: auto;
-        margin: -50px 6px 0 0;
-        padding: 6em 1em 1em;
-        border-radius: 0 0 0 1.5rem;
-        background-color: rgba(0,0,0,.8);
-      }
-      .music-section-header .show-menu:hover,
-      .music-section-header .show-menu:active {
-        color: #fff;
-        background-color: rgba(0,0,0,.5);
-      }
     }
 
-
-    .main::before {
+    .main::before,
+    .main::after {
       position: absolute;
       content: '';
       display: block;
@@ -235,16 +110,12 @@
       filter:saturate(120%);
       z-index:-1;
     }
+
     .main::after {
-      position: absolute;
-      content: '';
-      display: block;
+      top:unset;
       bottom:0;
-      left:0;
-      width: 100%;
       height: 60%;
       background: linear-gradient(180deg, rgba(0, 0, 50, 0), rgba(0, 0, 50, 0.85));
-      z-index: -1;
     }
     .music-section-header::before {
       height: 330px;
@@ -259,41 +130,25 @@
     <header class="header-lg w-100 music-section-header">
       <div class="container container-xl">
         <div class="row">
-          <!-- Shared section header: start -->
 <div class="col header-details">
   <div class="text-uppercase d-flex align-items-center">
-    <a href="/index.html" class="header-home-link text-dark fw-bold d-flex align-items-center"><span class="ghostfood-icon me-1"><img src="../img/icon-ghostfood.png" alt=""></span><span>ghostfood.uk</span></a><span class="text-muted"><span class="mx-1">/</span><a href="/music">Music</a></span>
+    <a href="/index.html" class="header-home-link text-dark fw-bold d-flex align-items-center"><span class="ghostfood-icon me-1"><img src="../img/icon-ghostfood.png" alt=""></span><span>ghostfood.uk</span></a><span class="text-muted"><span class="mx-1">/</span>
+    <!-- <a href="/music">Music</a> -->
+  </span>
   </div>
-  <nav id="nav-inner" class="music-subpage-menu d-flex align-items-end text-end p-0" aria-label="Music sections">
-    <label for="show-menu" class="show-menu ms-auto me-0"></label>
-    <input type="checkbox" id="show-menu" aria-label="Show music menu">
-    <ul id="menu">
-      <li><a href="/music/artists/">Artists</a></li>
-      <li><a href="/music/faves/">Faves</a></li>
-      <li><a href="/music/tracks/">Tracks</a></li>
-      <li><a href="/music/ukcharthits/">UK Chart hits</a></li>
-      <li><a href="/ultramix">Ultramix</a></li>
-      <li><a href="/music/videos/">Videos</a></li>
-    </ul>
-  </nav>
 </div>
-<!-- Shared section header: end -->
-        </div>
-      </div>
-    </header>
-    <div class="container container-xl ultramix-index-content">
-      <div class="row">
-        <div class="col-12">
-          <header class="py-5">
-          <h1 data-splitting class="display-1 pt-3 text-white">Ultramix</h1>
+  <div class="col-12">
+          <h1 data-splitting class="display-1 pt-5 text-white">Ultram<span class="ultramix-heading-i">ix</span></h1>
           <h2>Epic music mixes covering dance and pop music between 1990 and 2009</h2>
             <nav class="ultramix-index-nav mt-5 d-flex flex-wrap justify-content-center gap-3" aria-label="Jump to tables">
             <a class="fw-bold fst-italic fs-5" href="#mix-statistics-heading">Mix statistics</a>
             <a class="fw-bold fst-italic fs-5" href="#artist-appearances-heading">Artist appearances</a>
             </nav>
-          </header>
+      </div>
         </div>
       </div>
+    </header>
+      <div class="container container-xl ultramix-index-content ">
       <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-5 pb-5">
         <div class="col d-flex align-items-stretch">
           <a href="90.html" class="card text-dark flex-fill">
@@ -471,7 +326,7 @@
             <div class="card-body card-00">
             <div class="card-year-98"></div>
             <h3 class="card-title p-0"><span>Ultram<span class="card-title-i">ix</span></span> <span class="card-year">98</span></h3>
-            <p class="card-text m-0 me-5 pb-3">First part released in 2013, the rest in 2026.</p>
+            <p class="card-text m-0 me-5 pb-3">First part released in 2013, the rest in 2026-2027.</p>
               <div class="d-flex flex-row align-items-center mb-1">
               <div class="fs-3 mix-figure ms-0 me-2">9</div><div>Chapters</div>
               </div>
@@ -724,7 +579,8 @@
             <section class="ultramix-table pb-0" aria-labelledby="mix-statistics-heading">
             <div id="ultramix-tables-status" role="status">Loading mix statistics and artist appearances&hellip;</div>
               <table id="ultramix-statistics" class="table table-hover table-striped table-center">
-              <thead><tr><th scope="col">Criteria</th></tr></thead>
+              <thead><tr><th scope="col">Criteria</th>
+                <th scope="col">Total</th></tr></thead>
               <tbody></tbody>
               </table>
             </section>
@@ -732,11 +588,26 @@
         </div>
         <div class="col-12 text-center pt-5">
         <h2 id="artist-appearances-heading" class="text-white display-5">Artist appearances</h2>
-        <p class="lead width-100-then-75 text-center m-auto p-2 mb-4">Provisional counts from the published chapter tracklists, including identifiable featured artists and remixers.</p>
+        <!-- <p class="lead width-100-then-75 text-center m-auto p-2 mb-4">Provisional counts from the published chapter tracklists, including identifiable featured artists and remixers.</p> -->
+        <h3 id="ultramix-shared-artists-90-09-heading" class="mt-4">Artists appearing on both Ultramix 90 and Ultramix 09</h3>
+          <ul class="ultramix-shared-artists mt-3" aria-labelledby="ultramix-shared-artists-90-09-heading">
+            <li><img src="https://i.discogs.com/Z1dJW9lUwIwzJuGW8Fnj6pUI-jDaUic1EJ-OqbgB6Ig/rs:fit/g:sm/q:40/h:300/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTI2NTct/MTc4NTI4NjY3My00/MzU1LmpwZWc.jpeg" alt="" loading="lazy">Andrew Weatherall</li>
+            <li><img src="https://i.discogs.com/Tag5g7RNatAwO-aQx7Jj8fKtT7FmSl0B6CVUgSHkzvg/rs:fit/g:sm/q:40/h:300/w:300/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTg5MS0x/MzA5Mjc0NzkyLmpw/ZWc.jpeg" alt="" loading="lazy">Beltram</li>
+            <li><img src="https://i.discogs.com/2QCY1_7iPD6IDhBMcEH-WkAB6Boe-aDKzxXiTOENCMg/rs:fit/g:sm/q:90/h:600/w:400/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTI3MjUt/MTMxOTcyMzIyMi5q/cGVn.jpeg" alt="" loading="lazy">Depeche Mode</li>
+            <li><img src="https://i.discogs.com/qmfm8IFpukutbMPlM3kZ24SaEQmJ9Pmc8UcJ5TJ2wj0/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTc1NTIt/MTUzNDIzMzI1OC04/NDM2LmpwZWc.jpeg" alt="" loading="lazy">Pet Shop Boys</li>
+            <li><img src="https://i.discogs.com/rfa9WT0iDJtejHAcWg4cJFD-H_drkk9XruRb9yq0VwU/rs:fit/g:sm/q:90/h:276/w:460/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTI4MDct/MTMzNjczMTUyMy01/Nzk1LmpwZWc.jpeg" alt="" loading="lazy">Saint Etienne</li>
+          </ul>
+          <h3 id="ultramix-shared-artists-90-08-heading">Artists appearing on both Ultramix 90 and Ultramix 08</h3>
+          <ul class="ultramix-shared-artists mt-3" aria-labelledby="ultramix-shared-artists-90-08-heading">
+            <li><img src="https://i.discogs.com/S2b12_aGFrVGxzTLntm_9IgwaXpCTk_AEhvJYwxeJgg/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTgwMjQt/MTYyODAzMTA2MS0y/MTM4LmpwZWc.jpeg" alt="" loading="lazy">Janet Jackson</li>
+            <li><img src="https://i.discogs.com/o55q4Hr2DfGAYG01qMb90-NyYBLwLpZrXrfld-HZdU8/rs:fit/g:sm/q:90/h:600/w:523/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTEzNjA4/LTE3OTA5NTQ4NTgt/ODEwNi5qcGVn.jpeg" alt="" loading="lazy">Kylie Minogue</li>
+            <li><img src="https://i.discogs.com/ANjGNvw8TXr8flM-_DcN-9zH0d36Kf8ViICb9mfaaOw/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTg3NjAt/MTc5MjMxNDg4My00/MjEwLnBuZw.jpeg" alt="" loading="lazy">Madonna</li>
+            <li><img src="https://i.discogs.com/Ud5oBHZnSzW1jXlgeLuLhe4O2QsyktPITP-IpAhfsPA/rs:fit/g:sm/q:90/h:600/w:501/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTM1ODQ4/LTE2NDc5NzMwNjIt/ODc5Mi5qcGVn.jpeg" alt="" loading="lazy">Q-Tip</li>
+          </ul>
           <div class="table-responsive">
             <section aria-labelledby="artist-appearances-heading" class="text-white ultramix-table pb-0">
               <table id="ultramix-artists" class="table table-hover table-striped table-center" aria-labelledby="artist-appearances-heading">
-              <thead><tr><th scope="col">Artists</th></tr></thead>
+              <thead><tr><th scope="col">Artists</th><th scope="col">Total</th></tr></thead>
               <tbody></tbody>
               </table>
             <noscript>JavaScript is required to calculate and display these tables.</noscript>
@@ -748,7 +619,7 @@
   </div>
   <footer class="d-flex flex-column align-items-center justify-content-center text-center">
   <a href="https://ghostfood.uk" aria-label="Ghost Food home"><span class="ghostfood-icon swing w-auto mb-2"><img src="../img/icon-ghostfood.png" alt="" height="24" width="24"></span></a>
-  <div class="d-flex w-100 justify-content-center text-center text-sm text-muted">© Ghost Food Productions</div>
+  <div class="d-flex w-100 justify-content-center text-center text-sm text-muted"><span>© Ghost Food Productions</span></div>
   <a id="top" href="#" class="pos-rel shade-50 disc-sm nav-arrow top" title="Go to top of page" aria-label="Go to top of page"></a>
   </footer>
 </body>

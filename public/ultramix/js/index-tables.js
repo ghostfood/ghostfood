@@ -3,6 +3,7 @@
 
   const years = Array.from({ length: 20 }, (_, i) =>
     String((2009 - i) % 100).padStart(2, '0'));
+  const completeYears = new Set(['09', '08', '06', '00', '97', '96', '95', '94', '93', '92', '91', '90']);
   // Original and revised release years are curated from each mix's About section.
   const releases = {
     '90': ['2005', '2010'], '91': ['2005', '2010'],
@@ -19,6 +20,7 @@
   const clean = value => value.replace(/\s+/g, ' ').trim();
   const artistKey = name => clean(name).toLowerCase();
   const artistAliases = new Map([
+    ['!!!', '!!! (Chk Chk Chk)'],
     ['vybz cartel', 'Vybz Kartel'],
     ['beyonce', 'Beyoncé'],
     ['captain hollywood', 'Captain Hollywood Project'],
@@ -52,7 +54,7 @@
       const versus = lead.split(/\s+vs\.?\s+/i);
       for (const part of versus) {
         if (/^a homeboy,\s*a hippie\s+(?:&|and)\s+a funki dred$/i.test(part)) {
-          artists.push('A Homeboy, A Hippie and A Funki Dred');
+          artists.push('A Homeboy, A Hippie & A Funki Dred');
           continue;
         }
         const inlineAliasCollaboration = /\baka\b/i.test(part) && !part.includes('(')
@@ -159,6 +161,14 @@
     return item ? clean(item.querySelector(':scope > .mix-figure').textContent) : '—';
   }
 
+  function earlierTrackCount(doc, sections) {
+    const published = statistic(doc, /tracks originally released before this year/i);
+    if (published !== '—') return published;
+    const count = sections.flatMap(section => [...section.querySelectorAll('.tracktitle')])
+      .filter(track => track.querySelector('.year-badge')).length;
+    return `${count}+`;
+  }
+
   function readMix(year, html) {
     const doc = new DOMParser().parseFromString(html, 'text/html');
     const sections = [...doc.querySelectorAll('section.tab-pane')];
@@ -183,7 +193,7 @@
       debuts: statistic(doc, /debuting artists/i),
       numberOne: statistic(doc, /UK number one hit singles/i),
       topForty: statistic(doc, /UK top 40 (?:hit )?singles/i),
-      earlier: statistic(doc, /tracks originally released before this year/i),
+      earlier: earlierTrackCount(doc, sections),
       returning: statistic(doc, /artists re-appearing from the previous year/i)
     };
   }
@@ -194,7 +204,32 @@
     return element.innerHTML;
   }
 
-  function initialiseTable(selector, data, yearColours, yearBackgrounds, options = {}) {
+  function artistRowsFor(mixes) {
+    const names = [...new Set(mixes.flatMap(mix => [...mix.artists.keys()]))]
+      .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
+    return names.map(name => {
+      const counts = mixes.map(mix => mix.artists.get(name) || 0);
+      return [name, counts.reduce((total, count) => total + count, 0), ...counts];
+    });
+  }
+
+  function statisticsTotal(values) {
+    let total = 0;
+    let incomplete = false;
+    for (const value of values) {
+      const figure = String(value).trim();
+      if (figure === '—') {
+        incomplete = true;
+        continue;
+      }
+      if (!/^\d+\+?$/.test(figure)) throw new Error(`Invalid statistic for total: ${figure}`);
+      total += Number(figure.replace(/\+$/, ''));
+      incomplete ||= figure.endsWith('+');
+    }
+    return incomplete ? `${total}+` : total;
+  }
+
+  function initialiseTable(selector, data, yearColours, yearBackgrounds, { hasTotal = false, ...options } = {}) {
     const table = document.querySelector(selector);
     const header = table.querySelector('thead tr');
     for (const year of years) {
@@ -211,7 +246,7 @@
     }
     $(table).DataTable({
       data,
-      columns: Array.from({ length: 21 }, (_, index) => ({
+      columns: Array.from({ length: 1 + years.length + Number(hasTotal) }, (_, index) => ({
         type: index === 0 ? 'string' : 'ultramix-number',
         orderable: true,
         render: index === 0 ? (value, type) => type === 'display' ? text(value) : value : undefined,
@@ -221,7 +256,7 @@
       })),
       ordering: true,
       scrollX: true,
-      scrollXInner: '1460px',
+      scrollXInner: hasTotal ? '1520px' : '1460px',
       autoWidth: false,
       deferRender: true,
       dom: 'lfrtip',
@@ -250,29 +285,31 @@
       });
       resolveMixArtists(mixes);
       const criteria = [
+        ['Complete', mix => completeYears.has(mix.year) ? 'Yes' : 'No'],
         ['Re-edited release', mix => releases[mix.year][1]],
         ['First release', mix => releases[mix.year][0]],
-        ['Chapters', mix => mix.chapters],
-        ['Minutes', mix => mix.minutes],
-        ['Tracks', mix => mix.tracks],
-        ['Artists', mix => mix.artists.size],
-        ['Artist debuts', mix => mix.debuts],
+        ['Chapters', mix => mix.chapters, true],
+        ['Minutes', mix => mix.minutes, true],
+        ['Tracks', mix => mix.tracks, true],
+        ['Artists', mix => mix.artists.size, true],
+        ['Artist debuts', mix => mix.debuts, true],
         ['Appearances (by artist)', mix => Math.max(0, ...mix.artists.values())],
-        ['UK #1 hits', mix => mix.numberOne],
-        ['UK Top 40 hits', mix => mix.topForty],
-        ['Tracks from previous year(s)', mix => mix.earlier],
+        ['UK #1 hits', mix => mix.numberOne, true],
+        ['UK Top 40 hits', mix => mix.topForty, true],
+        ['Tracks from previous year(s)', mix => mix.earlier, true],
         ['Artists re-appearing', (mix, index) => {
           if (mix.returning !== '—') return mix.returning;
           const previous = mixes[index + 1];
           return previous ? [...mix.artists.keys()].filter(name => previous.artists.has(name)).length : '—';
         }]
       ];
-      const statistics = criteria.map(([label, value]) => [label, ...mixes.map(value)]);
-      const names = [...new Set(mixes.flatMap(mix => [...mix.artists.keys()]))]
-        .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }));
-      const artistRows = names.map(name => [name, ...mixes.map(mix => mix.artists.get(name) || 0)]);
-      initialiseTable('#ultramix-statistics', statistics, yearColours, yearBackgrounds, { order: [], paging: false, searching: false, info: false, dom: 't' });
-      initialiseTable('#ultramix-artists', artistRows, yearColours, yearBackgrounds, { order: [[0, 'asc']], pageLength: 50, dom: 'lfr<"ultramix-artists-top-pagination"p>t<"ultramix-artists-footer"ip>' });
+      const statistics = criteria.map(([label, value, includeTotal]) => {
+        const values = mixes.map(value);
+        return [label, includeTotal ? statisticsTotal(values) : '—', ...values];
+      });
+      const artistRows = artistRowsFor(mixes);
+      initialiseTable('#ultramix-statistics', statistics, yearColours, yearBackgrounds, { hasTotal: true, order: [], paging: false, searching: false, info: false, dom: 't' });
+      initialiseTable('#ultramix-artists', artistRows, yearColours, yearBackgrounds, { hasTotal: true, order: [[0, 'asc']], pageLength: 50, dom: 'lfr<"ultramix-artists-top-pagination"p>t<"ultramix-artists-footer"ip>' });
       status.textContent = '';
     } catch (error) {
       console.error('Unable to build Ultramix tables:', error);

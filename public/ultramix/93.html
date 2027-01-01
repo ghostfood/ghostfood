@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../css/ghostfood-music.css">
 <link rel="stylesheet" href="../ultramix/css/ultramix.css">
 <link rel="stylesheet" href="../css/ghostfood-icon.css">
-<link href="https://fonts.googleapis.com/css?family=Roboto:300,400,700|Roboto+Condensed:300,400,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css?family=Barlow+Condensed:100,400,700,900|Roboto:300,400,700|Roboto+Condensed:300,400,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900" rel="stylesheet">
 <style type="text/css">
 
@@ -39,10 +39,13 @@ h2, h3, .debut-badge {color: #639;}
 <div class="main"><div class="container container-xl"><div class="row">
     <div id="top-banner-left" class="banner-year">
     <header>
-    
-    <nav>    
-    
-      <ul>
+  <div class="ultramix-header-links">
+    <a href="../index.html" class="header-home-link fw-bold d-flex align-items-center"><span class="ghostfood-icon me-1"><img src="../img/icon-ghostfood.png" alt=""></span><span>ghostfood.uk</span></a><span class="ultramix-header-section"><span class="mx-1">/</span><a href="index.html">Ultramix</a></span>
+  </div>
+  <nav class="ultramix-year-nav" aria-label="Ultramix years">
+    <label for="show-year-menu" class="show-menu"></label>
+    <input type="checkbox" id="show-year-menu" aria-label="Show Ultramix year menu" aria-controls="ultramix-year-menu">
+    <ul id="ultramix-year-menu">
         <li><a href="90.html">90</a></li>
         <li><a href="91.html">91</a></li>
         <li><a href="92.html">92</a></li>
@@ -424,7 +427,7 @@ Cocteau Twins
   <span class="tracktitle">
   One Day - Sabres Of Paradise Springs Eternal mix / Sabres Of Paradise Endorphin mix
 </span>
-Björk <div class="debut-badge">Debut</div>
+Björk
 </li>
             </ul>
            <ul class="mixdata d-flex justify-content-end">
@@ -483,7 +486,7 @@ Sunscreem
   <span class="tracktitle">
   Exterminate - D.G. mix <span class="year-badge">1992</span>
 </span>
-Snap! <div class="debut-badge">Debut</div>
+Snap!
 </li>
 <li>
   <span class="tracktitle">
@@ -495,7 +498,7 @@ Gloworm <div class="debut-badge">Debut</div>
   <span class="tracktitle">
   Lemon - Perfecto Remix / David Morales Bad Yard mix
 </span>
-U2 <div class="debut-badge">Debut</div>
+U2
 </li>
 <li>
   <span class="tracktitle">
@@ -926,7 +929,7 @@ Emanation & The Magi <div class="debut-badge">Debut</div>
   <span class="tracktitle">
   Atlantis (I Need You) - LTJ Bukem mix
 </span>
-Apollo Two <div class="debut-badge">Debut</div>
+Apollo Two
 </li>
 <li>
   <span class="tracktitle">
@@ -1028,7 +1031,7 @@ Omni Trio <div class="debut-badge">Debut</div>
   <span class="tracktitle">
   Soul Promenade - Nookie Remix
 </span>
-Omni Trio <div class="debut-badge">Debut</div>
+Omni Trio
 </li>
 <li>
   <span class="tracktitle">
@@ -1242,7 +1245,7 @@ The Sabres Of Paradise
   <span class="tracktitle">
   Can You Forgive Her? - MK Bicycle Dub
 </span>
-Pet Shop Boys <div class="debut-badge">Debut</div>
+Pet Shop Boys
 </li>
 <li>
   <span class="tracktitle">
@@ -1654,9 +1657,10 @@ DJ Shadow
 </div>
 <footer class="d-flex flex-column align-items-center justify-content-center text-center">
   <a href="https://ghostfood.uk" aria-label="Ghost Food home"><span class="ghostfood-icon swing w-auto mb-2"><img src="../img/icon-ghostfood.png" alt="" height="24" width="24"></span></a>
-  <div class="d-flex w-100 justify-content-center text-center text-sm text-muted">© Ghost Food Productions</div>
+  <div class="d-flex w-100 justify-content-center text-center text-sm text-muted"><span>© Ghost Food Productions</span></div>
   <a id="top" href="#" class="pos-rel shade-50 disc-sm nav-arrow top" title="Go to top of page" aria-label="Go to top of page"></a>
 </footer>
+<script src="../js/functions-general.js"></script>
 
 
 

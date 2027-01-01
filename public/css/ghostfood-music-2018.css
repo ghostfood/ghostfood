@@ -1157,6 +1157,28 @@ span.small {
   line-height:1;
 }
 
+
+#background7079, 
+#background8084,
+#background8089,
+#background9099,
+#background0009,
+#background1019,
+#background2029,
+#background5219 {
+  /* image is selected randomly from inline array */
+  background-size: 100%;
+  background-attachment: fixed;
+  background-position: center top;
+}
+.banner-music-9599 {
+  background-image: url(../img/music/faces/face-chemicalbrothers.jpg);
+  background-size: 100%;
+  background-position: top;
+  background-attachment: fixed;
+
+}
+
 .banner-ukhits-2015 {
   background-image: url(../img/music/faces/face-glee.jpg);
 
@@ -1204,9 +1226,7 @@ span.small {
   background-image: url(../img/music/faces/face-elvis.jpg);
 }
 
-.banner-music-7079 {
-  background-image: url(../img/music/faces/face-bowie75.jpg);
-}
+
 .banner-music-8084 {
   background-image: url(../img/music/faces/face-prince84.jpg);
 }
@@ -1214,65 +1234,35 @@ span.small {
   background-image: url(../img/music/faces/face-depechemode90.jpg);
 }
 
-
-#background7079, 
-#background8084,
-#background8089,
-#background9099,
-#background0009,
-#background1019,
-#background2029,
-#background5219 {
-  /* image is selected randomly from inline array */
-  background-size: 100%;
-  background-attachment: fixed;
-  background-position: center top;
-}
-.banner-music-9599 {
-  background-image: url(../img/music/faces/face-chemicalbrothers.jpg);
-  background-size: 100%;
-  background-position: top;
-  background-attachment: fixed;
-
-}
-
 .banner-music-0004 {
   background-image: url(../img/music/faces/face-daftpunk01.jpg);
   background-size: 100%;
-  background-position: center top;
-  background-attachment: fixed;
 }
 .banner-music-0009 {
   background-image: url(../img/music/faces/face-theknife.jpg);
   background-size: 100%;
   background-position: center top;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
 }
 
 .banner-music-0509 {
   background-image: url(../img/music/faces/face-beyonce.jpg);
   background-size: 150%;
   background-position: center top;
-  background-attachment: fixed;
 }
 
 .banner-music-1014 {
   background-image: url(../img/music/faces/face-laurelhalo.jpg);
   background-size: 150%;
   background-position: center top;
-  background-attachment: fixed;
 }
 
 .banner-music-1519 {
   background-image: url(../img/music/faces/face-kendrick.jpg);
   background-position: center top;
   background-size: 150%;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
 }
 
-
+.banner-music-7079,
 .bg-favourites-ukcharthits-seventies {
   background-image: url(../img/music/faces/face-bowie75.jpg);
   background-position: 45% 45% !important;
@@ -1290,12 +1280,6 @@ span.small {
   background-color: #033;
 }
 
-
-.bg-2017 {
-  background-image: url(../img/music/faces/face-grace.jpg);
-  background-position: center 20%;
-  background-size: cover;
-}
 
 .bg-2020-2029 {
   background-image: url('https://i.discogs.com/BnnbzRU2JZI7YgZdFmchc3IDh06NW4S9LDPsRRsyd00/rs:fit/g:sm/q:90/h:600/w:600/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9BLTU4MzUw/NjYtMTYzNTIwOTYy/My05ODg1LmpwZWc.jpeg');

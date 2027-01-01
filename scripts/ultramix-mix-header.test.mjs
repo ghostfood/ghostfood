@@ -8,6 +8,11 @@ test('every mix has home and Ultramix links beside its year navigation', async (
     const html = await readFile(new URL(`../public/ultramix/${year}.html`, import.meta.url), 'utf8');
     const header = html.match(/<div id="top-banner-left"[^>]*>\s*<header>([\s\S]*?)<\/header>/)?.[1];
     assert.ok(header, `${year}: missing mix header`);
+    const stylesheets = [...html.matchAll(/<link\b[^>]*\bhref="([^"]+)"[^>]*>/g)].map(([, href]) => href);
+    const sharedStyles = ['../css/ghostfood.css', '../css/ghostfood-music.css', '../ultramix/css/ultramix.css', '../css/ghostfood-icon.css'];
+    const start = stylesheets.indexOf(sharedStyles[0]);
+    assert.notEqual(start, -1, `${year}: missing shared styles`);
+    assert.deepEqual(stylesheets.slice(start, start + sharedStyles.length), sharedStyles, `${year}: shared stylesheet order`);
     assert.match(html, /family=Barlow\+Condensed:100,400,700,900/);
     assert.match(header, /href="\.\.\/index\.html" class="header-home-link[^"]*"/);
     assert.match(header, /<img src="\.\.\/img\/icon-ghostfood\.png" alt="">/);

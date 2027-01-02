@@ -15,6 +15,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900" rel="stylesheet">
 
 <style type="text/css">
+#artists-index {
+    table-layout: fixed;
+    width: max-content !important;
+    min-width: 0;
+    max-width: none;
+}
+
+#artists-index th {
+    box-sizing: border-box;
+}
+
 .artist-thumb {
     width: 100%;
     min-width: 100px;
@@ -126,16 +137,16 @@ display:none;
 <table id="artists-index" class="table table-hover table-striped">
 <thead>
 <tr>
-<th style="width:200px;">Artist <a href="#" class="sort active"></a></th>
-<th style="width:150px;">Photo</th>
-<th style="width:100px;">Score</th>
-<th style="width:150px;">2020s (or unsorted) Top Tracks<a href="#" class="sort"></a></th>
-<th style="width:150px;">2010s Top Tracks<a href="#" class="sort"></a></th>
-<th style="width:150px;">2000s Top Tracks<a href="#" class="sort"></a></th>
-<th style="width:150px;" class="align-center">Releasing since<a href="#" class="sort"></a></th>
-<th style="width:100px;">Origins</th>
-<th style="width:200px;">Associations</th>
-<th style="min-width:150px !important;">Notes</th>
+<th style="width:140px;" class="text-start">Artist <a href="#" class="sort active"></a></th>
+<th style="width:140px;">Photo</th>
+<th style="width:80px;">Score</th>
+<th style="width:150px;" class="text-start">2020s (or unsorted) Top Tracks<a href="#" class="sort"></a></th>
+<th style="width:150px;" class="text-start">2010s Top Tracks<a href="#" class="sort"></a></th>
+<th style="width:150px;" class="text-start">2000s Top Tracks<a href="#" class="sort"></a></th>
+<th style="width:140px;" class="align-center">Releasing since<a href="#" class="sort"></a></th>
+<th style="width:140px;" class="text-start">Origins</th>
+<th style="width:180px;" class="text-start">Associations</th>
+<th style="width:140px;" class="text-start">Notes</th>
 </tr>
 </thead>
         <tfoot>
@@ -179,6 +190,7 @@ display:none;
 
         $(tableSelector).DataTable({
             "dom": '<flip<t>ip>',
+            "autoWidth": false,
             "deferRender": true,
             "ajax": {
                 "url": dataUrl,
@@ -192,9 +204,8 @@ display:none;
                 }
             },
             "columns": [
-                { title: 'Artist', data: 'artist' },
+                { data: 'artist' },
                 {
-                    title: 'Photo',
                     data: 'image',
                     render: function(data, type, row) {
                         const imageSrc = (!data || data === '__' || data === '___' || String(data).trim() === '') ? placeholderImage : data;
@@ -202,14 +213,14 @@ display:none;
                         return '<img src="' + imageSrc + '" class="rounded brsm artist-thumb" alt="' + artistName + '" style="width:100%; min-width:100px; height:auto; display:block;">';
                     }
                 },
-                { title: 'Score', data: 'score' },
-                { title: 'Top track(s) #1', data: 'track1' },
-                { title: 'Top track(s) #2', data: 'track2' },
-                { title: 'Top track(s) #3', data: 'track3' },
-                { title: 'Releasing since', data: 'releasingSince' },
-                { title: 'Origins', data: 'origins' },
-                { title: 'Associations', data: 'associations' },
-                { title: 'Notes', data: 'notes' }
+                { data: 'score' },
+                { data: 'track1' },
+                { data: 'track2' },
+                { data: 'track3' },
+                { data: 'releasingSince' },
+                { data: 'origins' },
+                { data: 'associations' },
+                { data: 'notes' }
             ],
             order: [[2, 'desc']],
             iDisplayLength: 25,
@@ -223,7 +234,7 @@ display:none;
     buildTable();
 
 var images = ['face-kendrick.jpg', 'face-laurelhalo.jpg', 'face-saintetienne.jpg', 'face-daftpunk01.jpg', 'face-theknife.jpg'];
- $('#background0009').css({'background-image': 'url(../../img/music/faces/' + images[Math.floor(Math.random() * images.length)] + ')'});
+ $('#background0009').css('--music-background-image', 'url("' + new URL('../../img/music/faces/' + images[Math.floor(Math.random() * images.length)], document.baseURI).href + '")');
 })();
 </script>
 </body>

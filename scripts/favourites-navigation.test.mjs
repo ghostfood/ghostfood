@@ -12,11 +12,12 @@ test('every decade page has navigation to all six decades', async () => {
     assert.ok(html.indexOf(block) < html.indexOf('<footer>'));
     assert.match(block, /<nav[^>]*aria-label="Favourites decade by decade"/);
     assert.match(block, /<h3>Favourites decade by decade<\/h3>/);
-    assert.match(block, /href="\/music\/faves\/20s\/" class="card box-pictorial">\s*<div class="box-pictorial-bg bg-2020-2029">/);
+    assert.match(block, /href="\/music\/faves\/20s\/" class="card box-pictorial box-pictorial-unfiltered">\s*<div class="box-pictorial-bg bg-2020-2029">/);
     for (const other of decades) {
       assert.equal((block.match(new RegExp(`href="/music/faves/${other.path}/"`, 'g')) ?? []).length, 1);
     }
-    assert.equal((block.match(/class="card box-pictorial"/g) ?? []).length, 6);
+    assert.equal((block.match(/class="card box-pictorial"/g) ?? []).length, 5);
+    assert.equal((block.match(/class="card box-pictorial box-pictorial-unfiltered"/g) ?? []).length, 1);
   }
 });
 

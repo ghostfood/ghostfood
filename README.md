@@ -51,6 +51,8 @@ The effect remains visible without blinking when reduced motion is requested.
 The decade pages' Favourites decade by decade cards are generated from
 `scripts/favourites-navigation.mjs` during dev and build. Run
 `npm run generate:favourites-navigation` to update them separately.
+Configure card-specific options, including the 2020s card's unfiltered style,
+in the `decades` array in that script.
 
 ## Ultramix tables
 

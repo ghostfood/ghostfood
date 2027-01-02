@@ -31,7 +31,7 @@ html {
 
 body { 
   font: 16px 'Inter Tight', 'Roboto Condensed', sans-serif;
-  background-color: #034;
+  background-image: linear-gradient(to bottom, #034 0%, rgba(0,25,50,1) 75%);
   color: #eee;
   line-height: 1.6em;
 }

@@ -16,15 +16,15 @@ test('Tracks background is selected from its editable local image list', async (
   assert.equal(new Set(images).size, images.length);
   for (const [i, image] of images.entries()) {
     await access(new URL(`../public/img/music/faces/${image}`, import.meta.url));
-    const background = { style: {} };
+    const background = { style: { setProperty(name, value) { this[name] = value; } } };
     vm.runInNewContext(script, {
-      document: { getElementById: id => {
+      document: { baseURI: 'https://example.test/music/tracks/', getElementById: id => {
         assert.equal(id, 'background0009');
         return background;
       } },
-      Math: { floor: Math.floor, random: () => (i + 0.5) / images.length }
+      URL, Math: { floor: Math.floor, random: () => (i + 0.5) / images.length }
     });
-    assert.equal(background.style.backgroundImage, `url("../../img/music/faces/${image}")`);
+    assert.equal(background.style['--music-background-image'], `url("https://example.test/img/music/faces/${image}")`);
   }
 });
 
@@ -39,6 +39,23 @@ test('Tracks DataTable styling is shared and page-scoped', async () => {
   assert.doesNotMatch(inlineStyles, /\.table\.dataTable|\.dataTables_filter input|font-size:\s*9\.5px/);
   assert.match(inlineStyles, /#playlist-tracks td:nth-of-type\(2\)[\s\S]*?text-align:\s*left/);
   assert.match(inlineStyles, /#playlists-index tbody td:nth-child\(2\) > \.align-left\s*\{\s*width:\s*100%/);
+});
+
+test('playlist track order, duration, release date and tempo cells are centered', () => {
+  const styles = tracks.match(/<style type="text\/css">([\s\S]*?)<\/style>/)?.[1];
+  const table = tracks.match(/<table id="playlist-tracks"[\s\S]*?<\/table>/)?.[0];
+  assert.ok(styles && table);
+  const headings = [...table.matchAll(/<th\b[^>]*>([^<]*)<\/th>/g)].map(([, heading]) => heading.trim());
+  for (const heading of ['Order in list', 'Duration', 'Release date', 'Tempo']) {
+    const column = headings.indexOf(heading) + 1;
+    assert.ok(column, `${heading} column exists`);
+    const selector = `#playlist-tracks td:nth-of-type(${column})`;
+    const rules = [...styles.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+      .filter(([, selectors]) => selectors.split(',').some(value => value.trim() === selector))
+      .map(([, , declarations]) => declarations);
+    assert.equal(rules.length, 1, `${heading} has one alignment rule`);
+    assert.match(rules[0], /text-align:\s*center\s*!important/);
+  }
 });
 
 test('playlist tables and navigation are on the tracks page', () => {

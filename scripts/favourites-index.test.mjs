@@ -12,6 +12,7 @@ test('Favourites index uses the Music homepage decade cards without the old Data
   const cards = html => [...section(html).matchAll(/<a href="\/music\/faves\/[^"]+" class="card box-pictorial[^"]*">[\s\S]*?<\/a>/g)].map(match => match[0]);
   assert.equal(cards(index).length, 6);
   assert.deepEqual(cards(index), cards(home));
+  assert.match(cards(home)[0], /href="\/music\/faves\/20s\/" class="card box-pictorial box-pictorial-unfiltered"/);
   assert.doesNotMatch(index, /faves7019|music-faves\.txt|DataTable|dataTables|btn-show-all-children|btn-hide-all-children|details-control|row-media|medialinks/);
   assert.match(index, /href="\.\.\/\.\.\/css\/grid-auto\.css"/);
   assert.match(index, /href="https:\/\/cdn\.jsdelivr\.net\/npm\/bootstrap@5\.3\.5\/dist\/css\/bootstrap\.min\.css"/);
@@ -27,15 +28,15 @@ test('Favourites index selects only from its editable local background list', as
   assert.equal(new Set(images).size, images.length);
   for (const [i, image] of images.entries()) {
     await access(new URL(`../public/img/music/faces/${image}`, import.meta.url));
-    const background = { style: {} };
-    const document = { getElementById: id => {
+    const background = { style: { setProperty(name, value) { this[name] = value; } } };
+    const document = { baseURI: 'https://example.test/music/faves/', getElementById: id => {
       assert.equal(id, 'background9099');
       return background;
     } };
     vm.runInNewContext(script, {
-      document,
+      document, URL,
       Math: { floor: Math.floor, random: () => (i + 0.5) / images.length }
     });
-    assert.equal(background.style.backgroundImage, `url("../../img/music/faces/${image}")`);
+    assert.equal(background.style['--music-background-image'], `url("https://example.test/img/music/faces/${image}")`);
   }
 });

@@ -2077,7 +2077,7 @@
                       <li><span>Alejandro</span> Lady Gaga</li>
                       <li><span>Love, Sex, Magic</span> Ciara, Justin Timberlake</li>
                       <li><span>Who’s Loving’ You? {1969}</span> The Jackson 5</li>
-                      <li><span>I’ll Be There {1970}</span> The Jackson 5</li>
+                      <li><span>I'll Be There {1970}</span> The Jackson 5</li>
                       <li><span>December Song (I Dreamed Of Christmas)</span> George Michael</li>
                       <li><span>Must Be Santa</span> Bob Dylan</li>
                       <li><span>Desolation Row</span> My Chemical Romance</li>
@@ -17240,7 +17240,7 @@
       <h3>Favourites decade by decade</h3>
     </div>
       <div class="col-12 col-sm-6 col-md-4">
-        <a href="/music/faves/20s/" class="card box-pictorial">
+        <a href="/music/faves/20s/" class="card box-pictorial box-pictorial-unfiltered">
           <div class="box-pictorial-bg bg-2020-2029"></div>
           <span class="card-img-overlay content-caption subject-title">Favourites of<br>2020-2029</span>
         </a>
@@ -17307,8 +17307,8 @@
       ],
       iDisplayLength: 25
     });
-    var images = ['face-beyonce.jpg', 'face-daftpunk01.jpg', 'face-theknife.jpg'];
-    $('#background0009').css({ 'background-image': 'url(../../../img/music/faces/' + images[Math.floor(Math.random() * images.length)] + ')' });
+    var images = ['face-beyonce.jpg', 'face-daftpunk01.jpg'];
+    $('#background0009').css('--music-background-image', 'url("' + new URL('../../../img/music/faces/' + images[Math.floor(Math.random() * images.length)], document.baseURI).href + '")');
   </script>
   <script src="../../../js/favourites-track-summaries.js"></script>
 </body>

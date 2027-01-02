@@ -3898,7 +3898,7 @@
       <h3>Favourites decade by decade</h3>
     </div>
       <div class="col-12 col-sm-6 col-md-4">
-        <a href="/music/faves/20s/" class="card box-pictorial">
+        <a href="/music/faves/20s/" class="card box-pictorial box-pictorial-unfiltered">
           <div class="box-pictorial-bg bg-2020-2029"></div>
           <span class="card-img-overlay content-caption subject-title">Favourites of<br>2020-2029</span>
         </a>
@@ -3960,7 +3960,7 @@ aLengthMenu: [
 iDisplayLength: 25
 });
 var images = ['face-depechemode90.jpg', 'face-juanatkins90.jpg', 'face-808state90.jpg', 'face-klf.jpg', 'face-saintetienne92.jpg', 'face-bjork93.jpg', 'face-goldie94.jpg', 'face-tricky95.jpg', 'face-chemicalbrothers.jpg', 'face-underworld96.jpg', 'face-massiveattack.jpg'];
- $('#background9099').css({'background-image': 'url(../../../img/music/faces/' + images[Math.floor(Math.random() * images.length)] + ')'});
+ $('#background9099').css('--music-background-image', 'url("' + new URL('../../../img/music/faces/' + images[Math.floor(Math.random() * images.length)], document.baseURI).href + '")');
 
 
 </script>

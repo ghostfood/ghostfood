@@ -114,8 +114,8 @@
 <script>
 const images = ['face-bowie75.jpg', 'face-softcell.jpg', 'face-saintetienne92.jpg', 'face-theknife.jpg', 'face-laurelhalo.jpg'];
 const image = images[Math.floor(Math.random() * images.length)];
-document.getElementById('background9099').style.backgroundImage =
-  'url("../../img/music/faces/' + image + '")';
+document.getElementById('background9099').style.setProperty('--music-background-image',
+  'url("' + new URL('../../img/music/faces/' + image, document.baseURI).href + '")');
 </script>
 </body>
 </html>

@@ -16,16 +16,18 @@ test('UK Chart Hits page and card use the shared random face backgrounds', async
   for (const [index, image] of expected.entries()) {
     await access(new URL(`../public/img/music/faces/${image}`, import.meta.url));
     for (const base of ['https://example.com/', 'file:///site/']) {
-      const background = { style: {} };
+      const background = { id: 'background5219', style: { setProperty(name, value) { this[name] = value; } } };
+      const card = { id: 'uk-chart-hits-card-background', style: {} };
       const document = {
         currentScript: { src: `${base}js/uk-chart-hits-background.js` },
         querySelectorAll: selector => {
           assert.equal(selector, '#background5219, #uk-chart-hits-card-background');
-          return [background];
+          return [background, card];
         }
       };
       runInNewContext(script, { document, URL, Math: { floor: Math.floor, random: () => (index + 0.5) / expected.length } });
-      assert.equal(background.style.backgroundImage, `url("${base}img/music/faces/${image}")`);
+      assert.equal(background.style['--music-background-image'], `url("${base}img/music/faces/${image}")`);
+      assert.equal(card.style.backgroundImage, `url("${base}img/music/faces/${image}")`);
     }
   }
 });

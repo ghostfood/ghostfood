@@ -5,6 +5,10 @@
   backgrounds.forEach(function (background) {
     const image = images[Math.floor(Math.random() * images.length)];
     const url = new URL('../img/music/faces/' + image, document.currentScript.src);
-    background.style.backgroundImage = 'url("' + url.href + '")';
+    if (background.id === 'background5219') {
+      background.style.setProperty('--music-background-image', 'url("' + url.href + '")');
+    } else {
+      background.style.backgroundImage = 'url("' + url.href + '")';
+    }
   });
 }());

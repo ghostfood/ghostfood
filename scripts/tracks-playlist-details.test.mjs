@@ -2,6 +2,21 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 
+test('playlist type cells do not wrap their contents in a formatting div', async () => {
+  const html = await readFile(new URL('../public/music/tracks/index.html', import.meta.url), 'utf8');
+  const table = html.match(/<table id="playlists-index"[\s\S]*?<\/table>/)?.[0];
+  assert.ok(table);
+  const rows = [...table.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/g)];
+  let checked = 0;
+  for (const [, row] of rows) {
+    const cells = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)];
+    if (cells.length !== 5) continue;
+    assert.doesNotMatch(cells[3][1], /<div class="align-left text-left p-1 fs-6">/);
+    checked++;
+  }
+  assert.ok(checked > 0);
+});
+
 test('added playlist details match local track counts and earliest recorded dates', async () => {
   const html = await readFile(new URL('../public/music/tracks/index.html', import.meta.url), 'utf8');
   const { data } = JSON.parse(await readFile(new URL('../public/music/playlists/array-playlist-tracks.json', import.meta.url), 'utf8'));
